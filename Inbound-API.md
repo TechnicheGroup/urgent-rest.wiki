@@ -3,7 +3,7 @@
 This is documentation for the [Urgent](https://urgent.technichegroup.com) CMMS / Asset Management Platform REST API and is aimed at users who wish to integrate with the platform.
 
 # Content Type
-The API supports JSON payloads and responses, only.
+The API supports JSON payloads and responses.
 
 # Endpoints
 The endpoints for the staging and production systems will be supplied to you depending on your user & tenant that you are connecting to.
@@ -14,10 +14,10 @@ Authentication uses HMAC. Each API user has a token and secret associated to the
 Our specific HMAC digest implementation will require the following elements:
 | Item                   	| Purpose                                                                                                                                                                   	| Notes                                                                                                                                                                                                                                                                                                           	|
 |------------------------	|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
-| HTTP VERB              	| In conjunction with the HTTP URI prevents the digest from being used to access another method.                                                                            	| GET, POST, PUT, DELETE depending on the method being called. UPPERCASE                                                                                                                                                                                                                                          	|
-| HTTP URI               	| In conjunction with the HTTP Verb prevents the digest from being used to access another method.                                                                           	| URL path to the method without the protocol, domain and querystring. lowercase                                                                                                                                                                                                                                  	|
-| UTC Date & Time        	| Prevents  the digest being used in replay attacks. It is used in place of a  cryptographic nonce as it does not require us to maintain a list of  previously used nonces. 	| ISO-8601  format (yyyy-mm-ddThh:mm:ssZ). Requires that the server times are  accurate. There will be a grace window, which will be governed by a  setting. This increases the possibility that the method can be used in a  replay attack, but only within a small defined window, which is deemed  acceptable. 	|
-| The user's API secret. 	| Used as a component to identify the user.                                                                                                                                 	| Cannot be the password as the receiving party needs to know the secret in order to reconstruct the digest.                                                                                                                                                                                                      	|
+| HTTP VERB              	| In conjunction with the HTTP URI prevents the digest from being used to access another method.                                                                            	| GET, POST, PUT, DELETE depending on the method being called. In _UPPERCASE_                                                                                                                                                                                                                                          	|
+| HTTP URI               	| In conjunction with the HTTP Verb prevents the digest from being used to access another method.                                                                           	| URL path to the method without the protocol, domain and querystring. In _lowercase_                                                                                                                                                                                                                                  	|
+| UTC Date & Time        	| Reduces the window in which the digest can be used in replay attacks. It is used in place of a  cryptographic nonce as it does not require us to maintain a list of  previously used nonces. 	| ISO-8601  format (yyyy-mm-ddThh:mm:ssZ). Requires that the server times are  accurate. There will be a grace window, which will be governed by a  setting. This increases the possibility that the method can be used in a  replay attack, but only within a small defined window, which is deemed  acceptable. 	|
+| The user's API secret. 	| Used as a component to identify the user.                                                                                                                                 	| Rotated via the Urgent platform User Profile                                                                                                                                                                                                      	|
 
 The first three should be concatenated as a single string using UTF-8 with the "+" character as a seperator, and then hashed using HMAC-SHA256 with the API Secret as the key and base-64 encoded, which will create the digest.
 
@@ -41,7 +41,8 @@ The digest is formed of the following plain text: _POST+/rest/tasks/test%20tenan
 
 The headers are then set (note that this example will also include headers that are set automatically by the HTTP client)
 
-``` POST /rest/tasks/test%20tenant HTTP/1.1
+```
+POST /rest/tasks/test%20tenant HTTP/1.1
 Authorization: TCN usertoken:XeX760LnMKb4IgAK6ix/2seEJt34cQ3VaidP8/qyFbs=
 Content-Type: application/json
 X-Timestamp: 2020-05-21T13:59:13Z
@@ -49,7 +50,7 @@ X-Timestamp: 2020-05-21T13:59:13Z
 
 # HTTP Status Codes.
 The following HTTP Status Codes are used by the API
-| Code 	| Meaning            	| Notes                                                        	|
+| Code 	| Meaning            	| Typicall reasons                                                        	|
 |------	|--------------------	|--------------------------------------------------------------	|
 | 200  	| OK                 	| Success                                                      	|
 | 400  	| Bad Request        	| Data validation error, broken rules will have been returned. 	|
@@ -60,11 +61,11 @@ The following HTTP Status Codes are used by the API
 | 405  	| Method Not Allowed 	| Using an incorrect HTTP Verb when accessing a method.        	|
 
 # Rate Limiting
-For the health of the platform Rate Limiting is enabled on the API, with each method having its own setting. An HTTP 429 status code is returned if the user exceeds the rate limit.
+For the health of the platform rate limiting is enabled on the API, with each method having its own setting. An HTTP 429 status code is returned if the user exceeds the rate limit.
 The limits are system-wide and cannot be amended or disabled for a specific user or tenant.
 
 # Swagger
-A Swagger project is available for method and payload structure which can be accessed via the endpoint URL, which will be supplied to you by our support team.
+Swagger UI is available for method and payload structure which can be accessed via the endpoint URL, which will be supplied to you by our support team.
 
 # Uploading Documents
 Uploading documents is split into two separate API calls, metadata and the actual document. This is a similar to You Tube's API and is designed so that the bytes of a document can be directly uploaded without having to base64 encode the contents and passing it a JSON.
@@ -72,8 +73,9 @@ Uploading documents is split into two separate API calls, metadata and the actua
 The response for adding document metadata includes a document identifier which should be used when making the secondary call to the API to send the actual document bytes.
 
 # Common Responses
-For most methods that change data in the Urgent platform an HTTP 200 OK status code response with a blank response is returned for successful requests.
-For failures an HTTP 400 Bad Request status code is returned with details on the errors encountered.  
+For most methods that change data in the Urgent platform an HTTP 200 OK status code response with a blank response is returned for successful requests, and this is what is detailed in the Swagger documentation.
+
+For failures, an HTTP 400 Bad Request status code is returned with details on the errors encountered.  
 ```js
 {  
   "Messages": [{
