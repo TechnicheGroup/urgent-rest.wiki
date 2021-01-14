@@ -159,3 +159,42 @@ If document metadata is supplied when adding a quote then a document identifier 
     "Value": "The item failed the rule in the section"
   }]
 }```
+
+## Add Asset
+### Success Example
+```js
+{
+  "AssetIdentifier": "7e2fb9e5-cf78-4103-88e7-6f7d8272d282",
+  "Messages":null
+}
+```
+
+### Failure Example
+```js
+{
+  "AssetIdentifier": null,
+  "Messages": [{
+    "Key": "BrokenRule_Section_Item_RuleKey",
+    "Value": "The item broken the rule in section"
+  }]
+}
+```
+
+## Add Document Metadata
+### Success Example
+```js
+{
+  "DocumentIdentifier": "4e5c6b54-2c73-45ba-b0cc-4a6ab970723e",
+  "Messages": null
+}
+```
+
+### Failure Example
+```js
+{
+  "DocumentIdentifier": null,
+  "Messages": [{
+    "Key": "BrokenRule_Section_Item_RuleKey",
+    "Value": "The item broken the rule in section"
+  }]
+}```
