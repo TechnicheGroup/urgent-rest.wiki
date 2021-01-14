@@ -59,11 +59,12 @@ The following HTTP Status Codes are used by the API
 | 404  	| Not Found          	| The resource used in a GET request was not found             	|
 | 405  	| Method Not Allowed 	| Using an incorrect HTTP Verb when accessing a method.        	|
 
-#Rate Limiting
-Rate Limiting is enabled on the API, with each method having its own setting. An HTTP 429 status code is returned if the user exceeds the rate limit.
+# Rate Limiting
+For the health of the platform Rate Limiting is enabled on the API, with each method having its own setting. An HTTP 429 status code is returned if the user exceeds the rate limit.
+The limits are system-wide and cannot be amended or disabled for a specific user or tenant.
 
 # Swagger
-A Swagger project is available for method specifics which can be access via the endpoint URL, which will be supplied to you by our support team.
+A Swagger project is available for method and payload structure which can be accessed via the endpoint URL, which will be supplied to you by our support team.
 
 # Uploading Documents
 Uploading documents is split into two separate API calls, metadata and the actual document. This is a similar to You Tube's API and is designed so that the bytes of a document can be directly uploaded without having to base64 encode the contents and passing it a JSON.
