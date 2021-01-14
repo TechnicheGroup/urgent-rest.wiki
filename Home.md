@@ -26,8 +26,7 @@ The following HTTP headers should be submitted in addition to the standard ones.
 |---------------	|--------------------------------------------------------	|----------------------------------------------------------------------------------------------------------------------------------------	|
 | X-Timestamp   	| The UTC date & time used in construction of the digest 	| To allow the receiving party to reconstruct the digest.                                                                                	|
 | Authorization 	| TCN {API_TOKEN}:digest                                 	| TCN  is the service marker, {API_TOKEN} is user-specific, but is not the  username so that it can be revoked or rotated as applicable. 	|
-
-###Example
+### Example
 In this example the user is sending a request to create task for the tenant "Test Tenant". The user has the token _"usertoken"_ and the secret _"usersecret"_.
 
 | Parameter  	| Value                     	|
@@ -42,12 +41,121 @@ The digest is formed of the following plain text: POST+/rest/tasks/test%20tenant
 
 The headers are then set (note that this example will also include headers that are set automatically by the HTTP client)
 
-`POST /rest/tasks/test%20tenant HTTP/1.1
+``` POST /rest/tasks/test%20tenant HTTP/1.1
 Authorization: TCN usertoken:XeX760LnMKb4IgAK6ix/2seEJt34cQ3VaidP8/qyFbs=
 Content-Type: application/json
-X-Timestamp: 2020-05-21T13:59:13Z`
+X-Timestamp: 2020-05-21T13:59:13Z
+```
 
-If authentication or authorization fails, the following HTTP status codes will be returned, depending on the error:
-* 401 - Unauthorized. The user not recognised, digest badly formed etc.
-* 403 - Forbidden. User was recognised but does not have access to the attempted method
-* 405 - Method Not Allowed. An incorrect HTTP verb was used to access the method (POST vs PUT, etc)
+# HTTP Status Codes.
+The following HTTP Status Codes are used by the API
+| Code 	| Meaning            	| Notes                                                        	|
+|------	|--------------------	|--------------------------------------------------------------	|
+| 200  	| OK                 	| Success                                                      	|
+| 400  	| Bad Request        	| Data validation error, broken rules will have been returned. 	|
+| 403  	| Forbidden          	| User does not have role                                      	|
+| 401  	| Unauthorized       	| API heads or digest incorrect                                	|
+| 429  	| Too Many Requests  	| Used in rate limiting                                        	|
+| 404  	| Not Found          	| The resource used in a GET request was not found             	|
+| 405  	| Method Not Allowed 	| Using an incorrect HTTP Verb when accessing a method.        	|
+
+#Rate Limiting
+Rate Limiting is enabled on the API, with each method having its own setting. An HTTP 429 status code is returned if the user exceeds the rate limit.
+
+# Swagger
+A Swagger project is available for method specifics which can be access via the endpoint URL, which will be supplied to you by our support team.
+
+# Uploading Documents
+Uploading documents is split into two separate API calls, metadata and the actual document. This is a similar to You Tube's API and is designed so that the bytes of a document can be directly uploaded without having to base64 encode the contents and passing it a JSON.
+
+The response for adding document metadata includes a document identifier which should be used when making the secondary call to the API to send the actual document bytes.
+
+# Common Responses
+For most methods that change data in the Urgent platform an HTTP 200 OK status code response with a blank response is returned for successful requests.
+For failures an HTTP 400 Bad Request status code is returned with details on the errors encountered.  
+```js
+{  
+  "Messages": [{
+    "Key": "BrokenRule_Section_Item_RuleKey",
+    "Value": "This request broken the rule on item in section"
+  }]  
+}
+```
+
+# Method Specific Responses
+The following methods do not adhere the common responses due to their need to supply identifiers.
+
+## Add Task
+### Failure Example
+Indicates that the task was not created.
+```js
+{
+  "Messages": [{
+    "Key": "BrokenRule_CreateTask_SiteRequired",
+    "Value": " A site is required"
+  }],
+  "TaskReference": null,
+  "TaskIdentifier": null
+}
+```
+### Success Example
+Indicates that the task was sucessfully created and dispatched.
+```js
+{
+  "Messages": [],
+  "TaskReference": 800827,
+  "TaskIdentifier": "167e2c46-2670-44fb-a96d-a6ea0ee4a93e"
+}
+```
+
+### Success Example with conditions
+Indicates that the task was successfully created but was not automatically dispatched.
+```js
+{
+  "Messages": [{
+    "Key": "BrokenRule_CreateTask_NoSla",
+    "Value": "The task was successfull created, but remains in a New status as there was no Service Level assigned"
+  }],
+  "TaskReference": 800827,
+  "TaskIdentifier": "167e2c46-2670-44fb-a96d-a6ea0ee4a93e"
+}
+```
+
+## Add Note
+### Success Example
+```js
+{
+  "NoteIdentifier": "fbfa1dcf-ce9e-41e4-a4ea-9182a08a9925",
+  "Messages": null
+}
+```
+
+### Failure Example
+```js
+{
+  "NoteIdentifier": null,
+  "Messages": [{
+    "Key": "BrokenRule_Section_Item_RuleKey",
+    "Value": "The item failed the rule in the section"
+  }]
+}
+```
+
+## Add Quote
+If document metadata is supplied when adding a quote then a document identifier will be returned to allow you to attach the document to the quote.
+### Example Success
+```js
+{
+  "DocumentIdentifier": "ffb7bd81-1d2d-452e-91d4-ae59d60627c4",
+  "Messages": null
+}
+```
+### Example Failure
+```js 
+{
+  "DocumentIdentifier": null,
+  "Messages": [{
+    "Key": "BrokenRule_Section_Item_RuleKey",
+    "Value": "The item failed the rule in the section"
+  }]
+}```
