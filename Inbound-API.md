@@ -201,4 +201,5 @@ If document metadata is supplied when adding a quote then a document identifier 
     "Key": "BrokenRule_Section_Item_RuleKey",
     "Value": "The item broken the rule in section"
   }]
-}```
+}
+```
