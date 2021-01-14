@@ -161,7 +161,8 @@ If document metadata is supplied when adding a quote then a document identifier 
     "Key": "BrokenRule_Section_Item_RuleKey",
     "Value": "The item failed the rule in the section"
   }]
-}```
+}
+```
 
 ## Add Asset
 ### Success Example
