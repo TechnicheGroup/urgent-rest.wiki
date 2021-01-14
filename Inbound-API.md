@@ -2,6 +2,9 @@
 
 This is documentation for the [Urgent](https://urgent.technichegroup.com) CMMS / Asset Management Platform REST API and is aimed at users who wish to integrate with the platform.
 
+# Content Type
+The API supports JSON payloads and responses, only.
+
 # Endpoints
 The endpoints for the staging and production systems will be supplied to you depending on your user & tenant that you are connecting to.
 
@@ -9,9 +12,6 @@ The endpoints for the staging and production systems will be supplied to you dep
 Authentication uses HMAC. Each API user has a token and secret associated to their account, this is submitted in a header after being hashed with several other items and converted to base64 to create a _digest_. The _digest_ is recomputed on the server side and if it matches, the user is authenticated and the process moves on to the _authorization_ stage.
 
 Our specific HMAC digest implementation will require the following elements:
-
-
-
 | Item                   	| Purpose                                                                                                                                                                   	| Notes                                                                                                                                                                                                                                                                                                           	|
 |------------------------	|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
 | HTTP VERB              	| In conjunction with the HTTP URI prevents the digest from being used to access another method.                                                                            	| GET, POST, PUT, DELETE depending on the method being called. UPPERCASE                                                                                                                                                                                                                                          	|
@@ -37,7 +37,7 @@ In this example the user is sending a request to create task for the tenant "Tes
 | API Token  	| usertoken                 	|
 | API Secret 	| usersecret                	|
 
-The digest is formed of the following plain text: POST+/rest/tasks/test%20tenant+2020-05-21T13:59:13Z which is hashed with the user's secret and base-64 encoded to create the digest. For our example, that results in "XeX760LnMKb4IgAK6ix/2seEJt34cQ3VaidP8/qyFbs="
+The digest is formed of the following plain text: _POST+/rest/tasks/test%20tenant+2020-05-21T13:59:13Z_ which is hashed with the user's secret and base-64 encoded to create the digest. For our example, that results in "_XeX760LnMKb4IgAK6ix/2seEJt34cQ3VaidP8/qyFbs=_"
 
 The headers are then set (note that this example will also include headers that are set automatically by the HTTP client)
 
