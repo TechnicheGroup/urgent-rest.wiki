@@ -55,7 +55,7 @@ The following HTTP Status Codes are used by the API
 | 200  	| OK                 	| Success                                                      	|
 | 400  	| Bad Request        	| Data validation error, broken rules will have been returned. 	|
 | 403  	| Forbidden          	| User does not have role                                      	|
-| 401  	| Unauthorized       	| API heads or digest incorrect                                	|
+| 401  	| Unauthorized       	| API headers or digest incorrect                                	|
 | 429  	| Too Many Requests  	| Used in rate limiting                                        	|
 | 404  	| Not Found          	| The resource used in a GET request was not found             	|
 | 405  	| Method Not Allowed 	| Using an incorrect HTTP Verb when accessing a method.        	|
