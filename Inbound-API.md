@@ -27,25 +27,25 @@ The following HTTP headers should be submitted in addition to the standard ones.
 | X-Timestamp   	| The UTC date & time used in construction of the digest 	| To allow the receiving party to reconstruct the digest.                                                                                	|
 | Authorization 	| TCN {API_TOKEN}:digest                                 	| TCN  is the service marker, {API_TOKEN} is user-specific, but is not the  username so that it can be revoked or rotated as applicable. 	|
 ### Example
-In this example the user is sending a request to create task for the tenant "Test Tenant". The user has the token _"usertoken"_ and the secret _"usersecret"_.
+In this example the user is sending a request to create task for the tenant "Urgent SI". The user has the token _"c3f132d2-fdaa-4c8c-825d-b33482ffc195"_ and the secret _"JKQby5i3bC4vr8PS0Rp7gk52vV6IBa"_.
 
 | Parameter  	| Value                     	|
 |------------	|---------------------------	|
-| HTTP Verb  	| POST                      	|
-| HTTP URL   	| /rest/tasks/test%20tenant 	|
-| Timestamp  	| 2020-05-21T13:59:13Z      	|
-| API Token  	| usertoken                 	|
-| API Secret 	| usersecret                	|
+| HTTP Verb  	| GET                      	|
+| HTTP URL   	| /rest/sites/workinghours/urgent%20si 	|
+| Timestamp  	| 2021-03-10T14:23:23Z      	|
+| API Token  	| c3f132d2-fdaa-4c8c-825d-b33482ffc195                 	|
+| API Secret 	| JKQby5i3bC4vr8PS0Rp7gk52vV6IBa                	|
 
-The digest is formed of the following plain text: _POST+/rest/tasks/test%20tenant+2020-05-21T13:59:13Z_ which is hashed with the user's secret and base-64 encoded to create the digest. For our example, that results in "_XeX760LnMKb4IgAK6ix/2seEJt34cQ3VaidP8/qyFbs=_"
+The digest is formed of the following plain text: _GET+/rest/sites/workinghours/urgent%20si+2021-03-10T14:23:23Z_ which is hashed with the user's secret and base-64 encoded to create the digest. For our example, that results in "_MYqMQ+PYgB4PafuHAopEhPMCNuOjKPKVHpc9zHj2O60=_"
 
 The headers are then set (note that this example will also include headers that are set automatically by the HTTP client)
 
 ```
-POST /rest/tasks/test%20tenant HTTP/1.1
-Authorization: TCN usertoken:XeX760LnMKb4IgAK6ix/2seEJt34cQ3VaidP8/qyFbs=
+GET /rest/sites/workinghours/urgent%20si HTTP/1.1
+Authorization: TCN c3f132d2-fdaa-4c8c-825d-b33482ffc195:MYqMQ+PYgB4PafuHAopEhPMCNuOjKPKVHpc9zHj2O60=
 Content-Type: application/json
-X-Timestamp: 2020-05-21T13:59:13Z
+X-Timestamp: 2021-03-10T14:23:23Z
 ```
 
 # HTTP Status Codes.
