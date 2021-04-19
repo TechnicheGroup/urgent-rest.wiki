@@ -29,13 +29,13 @@ The following HTTP headers should be submitted in addition to the standard ones.
 ### Example
 In this example the user is sending a request to create task for the tenant "Urgent SI". The user has the token _"c3f132d2-fdaa-4c8c-825d-b33482ffc195"_ and the secret _"JKQby5i3bC4vr8PS0Rp7gk52vV6IBa"_.
 
-| Parameter  	| Value                     	|
-|------------	|---------------------------	|
-| HTTP Verb  	| GET                      	|
-| HTTP URL   	| /rest/sites/workinghours/urgent%20si 	|
-| Timestamp  	| 2021-03-10T14:23:23Z      	|
-| API Token  	| c3f132d2-fdaa-4c8c-825d-b33482ffc195                 	|
-| API Secret 	| JKQby5i3bC4vr8PS0Rp7gk52vV6IBa                	|
+| Parameter  	| Value                                	| Notes                                	|
+|------------	|--------------------------------------	|--------------------------------------	|
+| HTTP Verb  	| GET                                  	| Uppercase                            	|
+| HTTP URL   	| /rest/sites/workinghours/urgent%20si 	| Lowercase, including the tenant name 	|
+| Timestamp  	| 2021-03-10T14:23:23Z                 	| ISO-8601 standard in UTC             	|
+| API Token  	| c3f132d2-fdaa-4c8c-825d-b33482ffc195 	|                                      	|
+| API Secret 	| JKQby5i3bC4vr8PS0Rp7gk52vV6IBa       	|                                      	|
 
 The digest is formed of the following plain text: _GET+/rest/sites/workinghours/urgent%20si+2021-03-10T14:23:23Z_ which is hashed with the user's secret and base-64 encoded to create the digest. For our example, that results in "_MYqMQ+PYgB4PafuHAopEhPMCNuOjKPKVHpc9zHj2O60=_"
 
