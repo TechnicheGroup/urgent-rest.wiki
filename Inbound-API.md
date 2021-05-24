@@ -47,6 +47,12 @@ Authorization: TCN c3f132d2-fdaa-4c8c-825d-b33482ffc195:MYqMQ+PYgB4PafuHAopEhPMC
 Content-Type: application/json
 X-Timestamp: 2021-03-10T14:23:23Z
 ```
+# Examples
+The following examples are clients that can be use as a starting point to connect to the Urgent REST API.
+These examples are licensed under the MIT License and are provided "as is" without warranty of any kind.
+
+* [c# dot net core 3.1](https://github.com/TechnicheGroup/urgent-rest/blob/main/dotNetCore.BaseClient.cs) 
+
 
 # HTTP Status Codes.
 The following HTTP Status Codes are used by the API
