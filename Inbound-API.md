@@ -52,6 +52,7 @@ The following examples are clients that can be use as a starting point to connec
 These examples are licensed under the MIT License and are provided "as is" without warranty of any kind.
 
 * [c# dot net core 3.1](https://github.com/TechnicheGroup/urgent-rest/blob/main/dotNetCore.BaseClient.cs) 
+* [Postman Pre-request Script](https://github.com/TechnicheGroup/urgent-rest/blob/main/Postman.Auth.PreRequestScript.js)
 
 
 # HTTP Status Codes.
