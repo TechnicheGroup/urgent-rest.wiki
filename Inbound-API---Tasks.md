@@ -65,3 +65,15 @@ Requests with this level of information would usually be made by a Management us
   }
 }
 ```
+
+# Change Task Status
+
+## Minimum Request
+The following request is the minimum required to change a task's status.
+Note that individual tenants may have varying requirements for the _TaskCompliance_ and _AssetDowntime_ properties.
+```js
+{
+  "StatusName": "Contractor Complete",
+  "StatusChangeDateTimeUtc": "2021-05-25T13:53:30.1247961Z"
+}
+```
