@@ -31,3 +31,34 @@ The following request shows the minimum data required to create a task via the R
   "MatrixItemCode": "01-04-07-01"
 }
 ```
+
+## Full Request
+The following request shows all properties that can be used to create a task via the REST api.
+```js
+{
+  "ExternalIdentifier": "T-10002",
+  "InitiatorName": "John Doe",
+  "SiteCode": "R732",
+  "Description": "Air conditioning unit is dripping water",
+  "DefectSource": "Asset Breakdown",
+  "MatrixItemCode": "01-05-AC-01",
+  "Chargeability": "Chargeable",
+  "Workflow": "Reactive",
+  "ServiceLevel": "P4",
+  "Supplier": "AirCon Fixers Inc",
+  "Assets": [
+    "30aee389-860d-47ce-89dc-3d8b96766480"
+  ],
+  "IsAssetAvailable": true,
+  "CustomFields": [
+    {
+      "Name": "RT_IsInsurance",
+      "Answer": "FALSE"
+    }
+  ],
+  "Relate": {
+    "Type": "child",
+    "Reference": "80042"
+  }
+}
+```
