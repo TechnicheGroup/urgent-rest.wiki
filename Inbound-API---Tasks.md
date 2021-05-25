@@ -22,18 +22,21 @@ These notes go alongside the swagger definition to help the user determine the v
 ## Minimum Request
 
 The following request shows the minimum data required to create a task via the REST api. The _InitiatorName_, _SiteCode_, _Description_ and _MatrixItemCode_ properties are all that is required. The assignments rules engine in Urgent will then make the determination for the remainder of the properties. Please note that individual tenants may have differing requirements for the _CustomFields_ property.
+Requests with this level of information could be made by a Site or Supplier user.
 
 ```js
 {
   "InitiatorName": "John Doe",
-  "SiteCode": "R742",
-  "Description": "Task created from restAPI",
-  "MatrixItemCode": "01-04-07-01"
+  "SiteCode": "R732",
+  "Description": "Air conditioning unit is dripping water",
+  "MatrixItemCode": "01-05-AC-01"
 }
 ```
 
 ## Full Request
 The following request shows all properties that can be used to create a task via the REST api.
+Requests with this level of information would usually be made by a Management user.
+
 ```js
 {
   "ExternalIdentifier": "T-10002",
