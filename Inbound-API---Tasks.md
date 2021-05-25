@@ -68,12 +68,47 @@ Requests with this level of information would usually be made by a Management us
 
 # Change Task Status
 
+| Property                	| Notes                                                                                                                                                                                                	|
+|-------------------------	|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
+| StatusName              	| The name of the status to transition to. It must be a valid destination   status from the current status.                                                                                            	|
+| StatusChangeDateTimeUtc 	| UTC date and time that the status change was made, in ISO-8601 format.   Note that for most users and status changes this property ignore unless the   status' IsManualDateEnabled property is true. 	|
+| Note                    	| A comment to go along with the status change. This may be mandatory,   depending on the tenant's configuration.                                                                                      	|
+| TaskCompliance          	| Task Compliance Custom Fields to go along with the status change.                                                                                                                                    	|
+| AssetDowntime           	| // TODO                                                                                                                                                                                              	|
+
 ## Minimum Request
 The following request is the minimum required to change a task's status.
 Note that individual tenants may have varying requirements for the _TaskCompliance_ and _AssetDowntime_ properties.
 ```js
 {
+  "StatusName": "Contractor Complete"
+}
+```
+
+## Full Request
+
+The following request shows all properties that can be used to change the status of a task via the REST api.
+
+```js
+{
   "StatusName": "Contractor Complete",
-  "StatusChangeDateTimeUtc": "2021-05-25T13:53:30.1247961Z"
+  "StatusChangeDateTimeUtc": "2021-05-25T13:53:30.1247961Z",
+  "Note": "Broken pipe to water egress",
+  "TaskCompliance": [
+    {
+      "Name": "TC_Clean",
+      "Answer": true
+    },
+    {
+      "Name": "TC_SignOut",
+      "Answer": true
+    }
+  ],
+  "AssetDowntime": {
+    "Reason": "Asset breakdown",
+    "ReasonNote": "Broken pipe to water egress",
+    "WorkingOnArrival": false,
+    "IsAssetBackUp": true
+  }
 }
 ```
