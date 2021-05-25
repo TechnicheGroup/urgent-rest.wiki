@@ -53,6 +53,7 @@ These examples are licensed under the MIT License and are provided "as is" witho
 
 * [c# dot net core 3.1](https://github.com/TechnicheGroup/urgent-rest/blob/main/dotNetCore.BaseClient.cs) 
 * [Postman Pre-request Script](https://github.com/TechnicheGroup/urgent-rest/blob/main/Postman.Auth.PreRequestScript.js)
+* The Client Generator at [editor.swagg.io](https://editor.swagger.io/) can be used to generate sample client code, but this will exclude the authentication digest calculation and would have to be manually written.
 
 
 # HTTP Status Codes.
