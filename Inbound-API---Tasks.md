@@ -16,3 +16,18 @@ These notes go alongside the swagger definition to help the user determine the v
 | IsAssetAvailable   	| Boolean to inform whether the   asset is still operational despite the fault. Can be null.                                                                                                                	|
 | CustomFields       	| List of custom fields required   by the tenant for this task. Can be determined by the CustomFIeld API methods                                                                                            	|
 | Relate             	| Can link the task being created   to an existing one. Type is either "child" or "related",   reference is the other task's reference number                                                               	|
+
+
+# Request Examples
+## Minimum Request
+
+The following request shows the minimum data required to create a task via the REST api. The _InitiatorName_, _SiteCode_, _Description_ and _MatrixItemCode_ properties are all that is required. The assignments rules engine in Urgent will then make the determination for the remainder of the properties. Please note that individual tenants may have differing requirements for the _CustomFields_ property.
+
+```js
+{
+  "InitiatorName": "John Doe",
+  "SiteCode": "R742",
+  "Description": "Task created from restAPI",
+  "MatrixItemCode": "01-04-07-01"
+}
+```
