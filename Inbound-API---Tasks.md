@@ -18,8 +18,8 @@ These notes go alongside the swagger definition to help the user determine the v
 | Relate             	| Can link the task being created   to an existing one. Type is either "child" or "related",   reference is the other task's reference number                                                               	|
 
 
-# Request Examples
-## Minimum Request
+## Request Examples
+### Minimum Request
 
 The following request shows the minimum data required to create a task via the REST api. The _InitiatorName_, _SiteCode_, _Description_ and _MatrixItemCode_ properties are all that is required. The assignments rules engine in Urgent will then make the determination for the remainder of the properties. Please note that individual tenants may have differing requirements for the _CustomFields_ property.
 Requests with this level of information could be made by a Site or Supplier user.
@@ -33,7 +33,7 @@ Requests with this level of information could be made by a Site or Supplier user
 }
 ```
 
-## Full Request
+### Full Request
 The following request shows all properties that can be used to create a task via the REST api.
 Requests with this level of information would usually be made by a Management user.
 
@@ -75,8 +75,8 @@ Requests with this level of information would usually be made by a Management us
 | Note                    	| A comment to go along with the status change. This may be mandatory,   depending on the tenant's configuration.                                                                                      	|
 | TaskCompliance          	| Task Compliance Custom Fields to go along with the status change.                                                                                                                                    	|
 | AssetDowntime           	| // TODO                                                                                                                                                                                              	|
-
-## Minimum Request
+## Request Examples
+### Minimum Request
 The following request is the minimum required to change a task's status.
 Note that individual tenants may have varying requirements for the _TaskCompliance_ and _AssetDowntime_ properties.
 ```js
@@ -85,7 +85,7 @@ Note that individual tenants may have varying requirements for the _TaskComplian
 }
 ```
 
-## Full Request
+### Full Request
 
 The following request shows all properties that can be used to change the status of a task via the REST api.
 
