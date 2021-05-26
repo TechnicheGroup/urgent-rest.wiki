@@ -208,11 +208,11 @@ Details on each of the properties that can be returned when reading a task via t
 | Scheduled.Window.EndDateTimeUtc                	| The date and time that the task must be completed by                                                                                                                                                                     	|
 
 # Search Tasks
-When searching for tasks all properties are optional, but at least one must be supplier.
+When searching for tasks all properties are optional, but at least one must be supplied.
 
 | Path                   	| Notes                                                                                                                                                                                                                                                                	|
 |------------------------	|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
-| Chargeabilities[]      	| A list of Chargeabilities to searchh for                                                                                                                                                                                                                             	|
+| Chargeabilities[]      	| A list of Chargeabilities to search for                                                                                                                                                                                                                             	|
 | Dates                  	| Date searches                                                                                                                                                                                                                                                        	|
 | Date.CreatedFromUtc    	| Tasks created on or after this date and time                                                                                                                                                                                                                         	|
 | Date.CreatedToUtc      	| Tasks created on or before this date and time                                                                                                                                                                                                                        	|
