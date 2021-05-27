@@ -241,9 +241,12 @@ The response object will then contain a DocumentIdentifier which should be used 
 
 # Task Inspections
 
+Scheduled Task Inspections can only be updated when the supplier user is on site, typically from an Attended or Arrived status.
+If the instruction has assets associated with it then you must provide a result for each one and are not required to provide one for the instruction as a whole.
+
 | Path                                       	| Notes                                                                                                                                                                 	|
 |--------------------------------------------	|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
-| Operation                                  	| The operation, either "skip" to skip the inspection, if the   workflow allows, "draft" to save the inspection as a work in   progress,  or "submit" if it   is final. 	|
+| Operation                                  	| The operation, either "skip" to skip the inspection, if the   workflow allows, "draft" to save the inspection as a work in   progress,  or "submit" if it   is final. Some inspections will not allow you to skip them.	|
 | Instructions[]                             	| List of Scheduled Task Instructions to update                                                                                                                         	|
 | Instructions[].Name                        	| The name of the scheued task instruction you are inspecting                                                                                                           	|
 | Instructions[].Result                      	| The result of the inspection for the instruction.                                                                                                                     	|
