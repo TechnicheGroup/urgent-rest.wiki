@@ -238,3 +238,19 @@ Quotes are submitted in a two-stage process from any status that is marked as _I
 The _AmountNet_ and _Notes_ properties are mandatory, and if a document is to be uploaded then the metadata should be populated too.
 
 The response object will then contain a DocumentIdentifier which should be used with the [Document Actions](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Documents) to upload the actual document.
+
+# Task Inspections
+
+| Path                                       	| Notes                                                                                                                                                                 	|
+|--------------------------------------------	|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
+| Operation                                  	| The operation, either "skip" to skip the inspection, if the   workflow allows, "draft" to save the inspection as a work in   progress,  or "submit" if it   is final. 	|
+| Instructions[]                             	| List of Scheduled Task Instructions to update                                                                                                                         	|
+| Instructions[].Name                        	| The name of the scheued task instruction you are inspecting                                                                                                           	|
+| Instructions[].Result                      	| The result of the inspection for the instruction.                                                                                                                     	|
+| Instructions[].RemedialTask                	| Information about a remedial task that should be created if the   inspection fails.                                                                                   	|
+| Instructions[].RemedialTask.MatrixItemCode 	| The reactive matrix item code that should be used for an remedial task                                                                                                	|
+| Instructions[].Note                        	| Any notes for the inspection                                                                                                                                          	|
+| Instructions[]Assets[]                     	| The list of assets, if any, that should be inspected                                                                                                                  	|
+| Instructions[].Assets[].AssetIdentifier    	| The GUID of the asset                                                                                                                                                 	|
+| Instructions[].Assets[].Result             	| The result of the inspection for the instruction.                                                                                                                     	|
+| Instructions[].Assets[].Note               	| Any notes for the inspection                                                                                                                                          	|
