@@ -1,4 +1,6 @@
 # Create Assets
+The following details the properties available when creating an asset. Note that many of them are optional. Due to the Asset Tag Number being optional, the response returns a GUID which is used to identify the asset in other parts of the API, such as Scheduled Tasks Inspections and Reactive Tasks.
+
 | Path                     	| Notes                                                                                                                                                                                                                                                                               	|
 |--------------------------	|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
 | SiteCode                 	| The site code to attached the asset to. See Sites for more info.                                                                                                                                                                                                                    	|
@@ -38,3 +40,15 @@
 | CustomFields[].Answer    	| The value of the custom field.                                                                                                                                                                                                                                                      	|
 | CustomFields[].Type      	| Ignored when creating or updating an asset                                                                                                                                                                                                                                          	|
 | CustomFields[].Question  	| Ignored when creating or updating an asset                                                                                                                                                                                                                                          	|
+
+## Requests
+### Minimum Request
+The following details the minimum information required to create an asset in the Urgent Platform
+```js
+{
+  "SiteCode": "R732",
+  "MatrixCode": "04-04-01-A0",
+  "Manufacturer": "ACME Inc",
+  "Model": "AC001/X"
+}
+```
