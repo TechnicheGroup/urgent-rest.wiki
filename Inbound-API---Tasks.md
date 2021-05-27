@@ -231,3 +231,10 @@ When searching for tasks all properties are optional, but at least one must be s
 | IncludeHistoricalTasks 	| Boolean. After a certain amount of time, typically 90 days after   completion, completed tasks are not returned in search results unless this   flag is set to true. For open tasks and work in progress, this flag should be   set to false for better performance. 	|
 | StartIndex             	| zero-based pagination of tasks, a max of 100 results are returned at once                                                                                                                                                                                            	|
 | EndIndex               	| zero-based pagination of tasks, a max of 100 results are returned at once                                                                                                                                                                                            	|
+
+# Task Quotes
+
+Quotes are submitted in a two-stage process from any status that is marked as _IsEligibleForQuotation_ in the workflow.
+The _AmountNet_ and _Notes_ properties are mandatory, and if a document is to be uploaded then the metadata should be populated too.
+
+The response object will then contain a DocumentIdentifier which should be used with the [Document Actions](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Documents) to upload the actual document.
