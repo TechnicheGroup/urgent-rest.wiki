@@ -36,7 +36,7 @@ These notes go alongside the swagger definition to help the user determine the v
 ### Minimum Request
 
 ### Full Request
-`
+```js
 {
   "SiteCode": "TCNEMEA",
   "ParentCode": "WTNSTD",
@@ -75,7 +75,7 @@ These notes go alongside the swagger definition to help the user determine the v
   "CustomFields": [],
   "WorkingHours": "24/7"
 }
-`
+```
 
 # Update Site
 Update Site uses the same properties as Create Site.
