@@ -30,3 +30,52 @@ These notes go alongside the swagger definition to help the user determine the v
 | Notes[].Note          	| The text of the note                                                                                                                                                           	|
 | CustomFields[]        	| Custom fields for the Sites. See the Custom Field documentation for more   information.                                                                                        	|
 | WorkingHours          	| The name of the Operating Hours object that defines the site's opening   hours. See the Working Hours method                                                                   	|
+
+## Request Examples
+
+### Minimum Request
+
+### Full Request
+`
+{
+  "SiteCode": "TCNEMEA",
+  "ParentCode": "WTNSTD",
+  "Name": "Techniche EMEA Limited",
+  "Path": "Witan Studios (WTNSTD) > Techniche EMEA Limited (TCNEMEA)",
+  "Address": {
+    "Line1": "Techniche EMEA Limited",
+    "Line2": "Studio C/2, Witan Studios",
+    "Line3": "324 Witan Gate West",
+    "Town": "Milton Keynes",
+    "County": "Buckinghamshire",
+    "Country": "United Kingdom",
+    "PostalCode": "MK9 1EJ"
+  },
+  "Location": {
+    "Latitude": -0.767,
+    "Longitude": 52.0386
+  },
+  "Email": "info@technichegroup.com",
+  "Telephone": "+44 (0) 1908 038 560",
+  "GeographicArea": "01-0A-OB",
+  "SiteChannel": "01-01",
+  "Hazards": [
+    "Electrical",
+    "Working At Heights",
+    "Crocodiles"
+  ],
+  "Notes": [
+    {
+      "StartDate": "2021-04-01T00:00:00",
+      "EndDate": "2030-04-01T00:00:00",
+      "IsWarningNote": false,
+      "Note": "Serviced office"
+    }
+  ],
+  "CustomFields": [],
+  "WorkingHours": "24/7"
+}
+`
+
+# Update Site
+Update Site uses the same properties as Create Site.
