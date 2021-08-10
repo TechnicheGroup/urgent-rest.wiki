@@ -92,3 +92,103 @@ These notes go alongside the swagger definition to help the user determine the v
 
 # Update Site
 Update Site uses the same properties as Create Site.
+
+# Delete Site
+To delete a site use the SiteCode property as the _siteidentifier_ when submitting the request.
+
+# Read Sites
+To read the details for a single site populate the _siteCode_ in the URL. Ommitting this will return all the sites for the tenant.
+
+| Property              	| Notes                                                                                                                                                                          	|
+|-----------------------	|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
+| SiteCode              	| Identifier for the site. Unique across the tenant                                                                                                                              	|
+| ParentCode            	| If the site is a child of another site, for example a room within a   building, then this should will be the parent's SiteCode. The is no limit to   the depth of the tree.    	|
+| Path                  	| The full path of the site. Each parent node is in the fomat {name}   ({SiteCode} and separated with a >                                                                        	|
+| Name                  	| The name of the site                                                                                                                                                           	|
+| Address               	| Address object for the site.                                                                                                                                                   	|
+| Address.Line1         	|                                                                                                                                                                                	|
+| Address.Line2         	|                                                                                                                                                                                	|
+| Address.Line3         	|                                                                                                                                                                                	|
+| Address.Town          	|                                                                                                                                                                                	|
+| Address.County        	| State or Country                                                                                                                                                               	|
+| Address.Country       	|                                                                                                                                                                                	|
+| Address.PostalCode    	| Postal Code or Zip Code                                                                                                                                                        	|
+| Location              	|                                                                                                                                                                                	|
+| Location.Latitude     	|                                                                                                                                                                                	|
+| Location.Longitude    	|                                                                                                                                                                                	|
+| Email                 	| This email address will be used when sending email notifications to the   site.                                                                                                	|
+| Telephone             	|                                                                                                                                                                                	|
+| GeographicArea        	| Matrix Code of the relevant Matrix Item from the Read Matrix methods                                                                                                           	|
+| SiteChannel           	| Matrix Code of the relevant Matrix Item from the Read Matrix methods                                                                                                           	|
+| Hazards[]             	| An array of safety hazards at the site. Reading the list of safety   hazards will be available in an upcoming release                                                          	|
+| Notes[]               	| An array of site notes                                                                                                                                                         	|
+| Notes[].StartDate     	| Optionally show the note between a set of dates an automatically hide it.   If StartDate is populated then EndDate must be populated too.                                      	|
+| Notes[].EndDate       	| Optionally show the note between a set of dates an automatically hide it.   If EndDate is populated then StartDate must be populated too.                                      	|
+| Notes[].IsWarningNote 	| Boolean to determine of the note is a Warning Note. Warning notes can   require users to confirm they have read and understood them prior to   performing certain task actions 	|
+| Notes[].Note          	| The text of the note                                                                                                                                                           	|
+| CustomFields[]        	| Custom fields for the Sites. See the Custom Field documentation for more   information.                                                                                        	|
+| WorkingHours          	| The name of the Operating Hours object that defines the site's opening   hours. See the Working Hours method                                                                   	|
+
+# Read Working Hours
+In order to accurately calculate Service Levels the platform needs to know when the site is open. This method will read all the Working Hours defined for the tenant. Use the Name when Creating or Updating a site.
+There can be multiple _shifts_ per day. For example a site may be open from 09:00 until 12:00, closed for an hour for lunch and then open from 13:00 until 18:00.
+
+Days are zero based starting on a Sunday.
+
+```js
+"WorkingHours": [
+  {
+    "Name": "Demo Working Hours",
+    "Shifts": [
+      {
+        "Day": 0,
+        "DayName": "Sunday",
+        "ShiftStart": "09:00:00",
+        "ShiftEnd": "11:59:59"
+      },
+      {
+        "Day": 0,
+        "DayName": "Sunday",
+        "ShiftStart": "13:00:00",
+        "ShiftEnd": "17:59:59"
+      },
+      {
+        "Day": 1,
+        "DayName": "Monday",
+        "ShiftStart": "00:00:00",
+        "ShiftEnd": "23:59:59"
+      },
+      {
+        "Day": 2,
+        "DayName": "Tuesday",
+        "ShiftStart": "00:00:00",
+        "ShiftEnd": "23:59:59"
+      },
+      {
+        "Day": 3,
+        "DayName": "Wednesday",
+        "ShiftStart": "00:00:00",
+        "ShiftEnd": "23:59:59"
+      },
+      {
+        "Day": 4,
+        "DayName": "Thursday",
+        "ShiftStart": "00:00:00",
+        "ShiftEnd": "23:59:59"
+      },
+      {
+        "Day": 5,
+        "DayName": "Friday",
+        "ShiftStart": "00:00:00",
+        "ShiftEnd": "23:59:59"
+      },
+      {
+        "Day": 6,
+        "DayName": "Saturday",
+        "ShiftStart": "00:00:00",
+        "ShiftEnd": "19:59:59"
+      }
+    ]
+  }
+]
+```
