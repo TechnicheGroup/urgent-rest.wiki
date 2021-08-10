@@ -34,6 +34,19 @@ These notes go alongside the swagger definition to help the user determine the v
 ## Request Examples
 
 ### Minimum Request
+```js
+{
+  "SiteCode": "TCNEMEA",
+  "Name": "Techniche EMEA Limited",
+  "Address": {
+    "Line1": "Techniche EMEA Limited",
+    "Town": "Milton Keynes"
+  },
+  "GeographicArea": "01-0A-OB",
+  "SiteChannel": "01-01",
+  "WorkingHours": "24/7"
+}
+```
 
 ### Full Request
 ```js
