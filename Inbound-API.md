@@ -96,41 +96,7 @@ For failures, an HTTP 400 Bad Request status code is returned with details on th
 # Method Specific Responses
 The following methods do not adhere the common responses due to their need to supply identifiers.
 
-## Add Task
-### Failure Example
-Indicates that the task was not created.
-```js
-{
-  "Messages": [{
-    "Key": "BrokenRule_CreateTask_SiteRequired",
-    "Value": " A site is required"
-  }],
-  "TaskReference": null,
-  "TaskIdentifier": null
-}
-```
-### Success Example
-Indicates that the task was sucessfully created and dispatched.
-```js
-{
-  "Messages": [],
-  "TaskReference": 800827,
-  "TaskIdentifier": "167e2c46-2670-44fb-a96d-a6ea0ee4a93e"
-}
-```
 
-### Success Example with conditions
-Indicates that the task was successfully created but was not automatically dispatched.
-```js
-{
-  "Messages": [{
-    "Key": "BrokenRule_CreateTask_NoSla",
-    "Value": "The task was successfull created, but remains in a New status as there was no Service Level assigned"
-  }],
-  "TaskReference": 800827,
-  "TaskIdentifier": "167e2c46-2670-44fb-a96d-a6ea0ee4a93e"
-}
-```
 
 ## Add Note
 ### Success Example
