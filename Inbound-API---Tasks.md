@@ -292,3 +292,27 @@ If the instruction has assets associated with it then you must provide a result 
 | Instructions[].Assets[].AssetIdentifier    	| The GUID of the asset                                                                                                                                                 	|
 | Instructions[].Assets[].Result             	| The result of the inspection for the instruction.                                                                                                                     	|
 | Instructions[].Assets[].Note               	| Any notes for the inspection                                                                                                                                          	|
+
+# Add Note
+Adding a note to a task is simple. These notes go alongside the Swagger documentation.
+
+## Response Examples
+
+### Success Example
+```js
+{
+  "NoteIdentifier": "fbfa1dcf-ce9e-41e4-a4ea-9182a08a9925",
+  "Messages": null
+}
+```
+
+### Failure Example
+```js
+{
+  "NoteIdentifier": null,
+  "Messages": [{
+    "Key": "BrokenRule_Section_Item_RuleKey",
+    "Value": "The item failed the rule in the section"
+  }]
+}
+```
