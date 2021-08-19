@@ -96,28 +96,6 @@ For failures, an HTTP 400 Bad Request status code is returned with details on th
 # Method Specific Responses
 The following methods do not adhere the common responses due to their need to supply identifiers.
 
-
-
-## Add Note
-### Success Example
-```js
-{
-  "NoteIdentifier": "fbfa1dcf-ce9e-41e4-a4ea-9182a08a9925",
-  "Messages": null
-}
-```
-
-### Failure Example
-```js
-{
-  "NoteIdentifier": null,
-  "Messages": [{
-    "Key": "BrokenRule_Section_Item_RuleKey",
-    "Value": "The item failed the rule in the section"
-  }]
-}
-```
-
 ## Add Quote
 If document metadata is supplied when adding a quote then a document identifier will be returned to allow you to attach the document to the quote.
 ### Example Success
