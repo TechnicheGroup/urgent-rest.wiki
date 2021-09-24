@@ -109,7 +109,7 @@ Indicates that the task was successfully created but was not automatically dispa
 | StatusChangeDateTimeUtc 	| UTC date and time that the status change was made, in ISO-8601 format.   Note that for most users and status changes this property ignore unless the   status' IsManualDateEnabled property is true. 	|
 | Note                    	| A comment to go along with the status change. This may be mandatory,   depending on the tenant's configuration.                                                                                      	|
 | TaskCompliance          	| Task Compliance Custom Fields to go along with the status change.  Only required if the status has Task Compliance questions assigned.                                                                                                                                 	|
-| AssetDowntime           	|      If the answer to the main question "IsAssetAvailable" for the Task is still FALSE and there are Asset Downtime questions available for the updated Status then this property is required.                                                                                                                                                                                     	|
+| AssetDowntime           	|      If the answer to the main question "IsAssetAvailable" for the Task is still FALSE and there are Asset Downtime questions available for the selected Status then this property is required.                                                                                                                                                                                     	|
 ## Request Examples
 ### Minimum Request
 The following request is the minimum required to change a task's status.
