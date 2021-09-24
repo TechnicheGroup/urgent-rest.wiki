@@ -108,7 +108,7 @@ Indicates that the task was successfully created but was not automatically dispa
 | StatusName              	| The name of the status to transition to. It must be a valid destination   status from the current status.                                                                                            	|
 | StatusChangeDateTimeUtc 	| UTC date and time that the status change was made, in ISO-8601 format.   Note that for most users and status changes this property ignore unless the   status' IsManualDateEnabled property is true. 	|
 | Note                    	| A comment to go along with the status change. This may be mandatory,   depending on the tenant's configuration.                                                                                      	|
-| TaskCompliance          	| Task Compliance Custom Fields to go along with the status change.                                                                                                                                    	|
+| TaskCompliance          	| Task Compliance Custom Fields to go along with the status change.  Only required if the status has Task Compliance questions assigned.                                                                                                                                  	|
 | AssetDowntime           	| // TODO                                                                                                                                                                                              	|
 ## Request Examples
 ### Minimum Request
@@ -116,7 +116,8 @@ The following request is the minimum required to change a task's status.
 Note that individual tenants may have varying requirements for the _TaskCompliance_ and _AssetDowntime_ properties.
 ```js
 {
-  "StatusName": "Contractor Complete"
+  "StatusName": "Contractor Complete",
+  "StatusChangeDateTimeUtc": "2020-09-24T07:08:48.000Z" 
 }
 ```
 
