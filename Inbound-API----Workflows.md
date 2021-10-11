@@ -4,7 +4,7 @@ The Workflows API methods allow users to programatically read the varying lifecy
 | Parent      	| Property            	| Notes                                                                                            	|
 |-------------	|---------------------	|--------------------------------------------------------------------------------------------------	|
 | Workflows[] 	| Name                	| The name of the workflow, unique per tenant                                                      	|
-| Workflows[] 	| WorkflowType        	| The type task the workflow is for. Either Reactive or Scheduled                                  	|
+| Workflows[] 	| WorkflowType        	| The type task the workflow is for. Either Reactive, Scheduled of Invoice                                  	|
 | Workflows[] 	| IsActive            	| Determines if a workflow is active. Existing tasks can run on an inactive   workflow.            	|
 | Workflows[] 	| IsDefault           	| During the creation of a task if no other rules set the workflow then   this one will be used.   	|
 | Workflows[] 	| Statuses[]          	| An array of statues that a task can move through.                                                	|
