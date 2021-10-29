@@ -117,7 +117,9 @@ Note that individual tenants may have varying requirements for the _TaskComplian
 ```js
 {
   "StatusName": "Contractor Complete",
-  "StatusChangeDateTimeUtc": "2021-05-25T13:53:30.1247961Z" 
+  "StatusChangeDateTimeUtc": "2021-05-25T13:53:30.1247961Z",
+"TaskCompliance": [],
+  "AssetDowntime": null
 }
 ```
 
