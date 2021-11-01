@@ -19,4 +19,12 @@ The types of matrix supported by the platform can be returned via the _/matrices
 
 # Read Matrix
 This method returns the text and a unique code for each matrix item which is used throughout the platform, for example when creating a reactive task.
-To find the individual hierarchy levels of a matrix item, simply split (and trim) it at the > character.
+To find the individual hierarchy levels of a matrix item, simply split (and trim) the text it at the > character.
+
+```js
+{
+"Code": "01-09-01-01",
+"Text": "General Reactive > Chiller > Electrical Supply > No Power"
+}
+```
+
