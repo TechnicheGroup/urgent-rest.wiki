@@ -1,4 +1,4 @@
-# To set or rotate the tokens and secrets your application uses to authenticate with the Urgent REST API you need to log in to the Urgent platform using the credentials supplied to you.
+To set or rotate the tokens and secrets your application uses to authenticate with the Urgent REST API you need to log in to the Urgent platform using the credentials supplied to you.
 
 Then, click the "user" icon in the top right-hand corner, as highlighted in this image:
 ![Auth 1](https://github.com/TechnicheGroup/urgent-rest/blob/main/wiki-content/authorization/auth-1.png)
