@@ -9,7 +9,7 @@ The API supports JSON payloads and responses.
 The endpoints for the staging and production systems will be supplied to you depending on your user & tenant that you are connecting to.
 
 # Authentication & Authorization
-Authentication uses HMAC. Each API user has a token and secret associated to their account, this is submitted in a header after being hashed with several other items and converted to base64 to create a _digest_. The _digest_ is recomputed on the server side and if it matches, the user is authenticated and the process moves on to the _authorization_ stage.
+Authentication uses HMAC. Each API user has a [token and secret](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Token-and-Secret) associated to their account, this is submitted in a header after being hashed with several other items and converted to base64 to create a _digest_. The _digest_ is recomputed on the server side and if it matches, the user is authenticated and the process moves on to the _authorization_ stage.
 
 Our specific HMAC digest implementation will require the following elements:
 | Item                   	| Purpose                                                                                                                                                                   	| Notes                                                                                                                                                                                                                                                                                                           	|
