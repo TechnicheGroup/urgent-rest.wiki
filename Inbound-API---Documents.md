@@ -46,4 +46,4 @@ Added through the _/task/{tenant}/{identifier}/quotes_ method.
   ]
 }
 ```
-A list of categories can be read using the `[Reference List method passing in document as the _type_ parameter](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Reference-Lists#document)`
+A list of categories can be read using the `[Reference List method passing in document as the type parameter](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Reference-Lists#document)`
