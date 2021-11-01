@@ -22,10 +22,28 @@ The URL _type_ parameter must be one of _task_ or _quote_ and the _identifier_ p
 
 ## Request Examples
 ### Quotations
+Added through the _/task/{tenant}/{identifier}/quotes_ method.
 ```js
-TO FOLLOW
+{
+  "AmountNet": 1000,
+  "Notes": "Quote to install new unit",
+  "FileMetadata": {
+    "Filename": "AirCon_Quote_QA33.pdf",
+    "ByteSize": 512000,
+    "MimeType": "application/pdf"
+  }
+}
 ```
 
 ### Tasks
 ```js
+{
+  "Filename": "IMG_3394.png",
+  "MimeType": "image/png",
+  "ByteSize": 351534,
+  "DocumentCategories": [
+    "General"
+  ]
+}
 ```
+A list of categories can be read using the `[Reference List method passing in document as the _type_ parameter](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Reference-Lists#document)`
