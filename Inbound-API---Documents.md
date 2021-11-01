@@ -15,8 +15,10 @@ The URL _type_ parameter must be one of _task_ or _quote_ and the _identifier_ p
 | Filename           	| The original name of the file.                                                                                                                                                                             	|
 | MimeType           	| The file's Mime Type                                                                                                                                                                                       	|
 | FolderPath         	| Optional, if the destination has folders then the path can be specified   here, with each level separated by >. If not specified the file will be   uploaded into the root. Not applicable for Quotations. 	|
-| ByteSize           	| The size of the document in bytes                                                                                                                                                                          	|
+| ByteSize           	| The size of the document in bytes. The maximum size is determined on a tenant-by-tenant basis, although all tenants support at least 10MB documents.                                                                                                                                                                          	|
 | DocumentCategories 	| The list of categories that should be applied to the document. See   Reference methods for more information. Not application for Quotations.                                                               	|
+
+
 
 ## Request Examples
 ### Quotations
