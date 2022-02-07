@@ -21,9 +21,9 @@ All endpoints must be SSL secured. They must be a valid, trusted certificate. Th
 The following logic is used to determine which users receive API notifications. All require that the relevant API Endpoint configuration method in the user profile is not blank
 | User Type  	| Recipients                                                                                                                                                                               	|
 |------------	|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
-| Supplier   	| Any  users of the supplier or its parent that are assigned to the task and  have access to the site, either explicitly or through geographic areas,  and the user that created the task. 	|
-| Site       	| Any site users that have access to that site or any of its parents, either explicitly or through geographic areas.                                                                       	|
-| Management 	| Any users that have access to the site or any of its parents, either explicitly or through geographic areas.                                                                             	|
+| Supplier   	| Any  users of the supplier or its parent that are assigned to the task and  have access to the site, either explicitly or through geographic areas and site channels,  and the user that created the task. 	|
+| Site       	| Any site users that have access to that site or any of its parents, either explicitly or through geographic areas and site channels.                                                                       	|
+| Management 	| Any users that have access to the site or any of its parents, either explicitly or through geographic areas and site channels.                                                                             	|
 
 # Acknowledgement
 The receiving service should reply with an HTTP 200 status code with a blank (not null) body. Any other responses will be treated as an error.
