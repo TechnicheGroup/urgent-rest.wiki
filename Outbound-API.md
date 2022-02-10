@@ -130,7 +130,8 @@ Method: PUT
   "Note": "Technician os over two hours late, please update.",
   "ChasedDateTimeUtc": "2020-05-29T10:57:58.225195Z",
   "ChaseIdentifier": "f0dcb615-ee3f-4d38-aa74-8e82f7e60618"
-}```
+}
+```
 
 ## Task Changed
 Purpose: Notify a user when a new task is changed via the Change Task process.
