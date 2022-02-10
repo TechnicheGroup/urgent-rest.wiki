@@ -135,6 +135,7 @@ Method: PUT
 
 ## Task Changed
 Purpose: Notify a user when a new task is changed via the Change Task process.
+
 Method: POST
 Request
 The JSON response from the Read Task API will be sent.
