@@ -133,9 +133,7 @@ Method: PUT
 }```
 
 ## Task Changed
-Purpose: Notify a user when a new task is created and dispatched to a supplier.
-Note, notifications for tasks in a NEW status are not sent via the API.
-
+Purpose: Notify a user when a new task is changed via the Change Task process.
 Method: POST
 Request
 The JSON response from the Read Task API will be sent.
