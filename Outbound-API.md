@@ -3,6 +3,7 @@ The Urgent platform also communciates outbound to send details of four operation
 * Task Status Changed
 * Task Note Added
 * Task Chased
+* Task Changed
 
 # Endpoint Configuration
 The endpoint for each method is configured in the user's profile in the API tab.
@@ -130,3 +131,11 @@ Method: PUT
   "ChasedDateTimeUtc": "2020-05-29T10:57:58.225195Z",
   "ChaseIdentifier": "f0dcb615-ee3f-4d38-aa74-8e82f7e60618"
 }```
+
+## Task Changed
+Purpose: Notify a user when a new task is created and dispatched to a supplier.
+Note, notifications for tasks in a NEW status are not sent via the API.
+
+Method: POST
+Request
+The JSON response from the Read Task API will be sent.
