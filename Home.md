@@ -1,1 +1,1 @@
-Welcome to the Urgent Rest wiki!
+Welcome to the urgent-rest wiki!
