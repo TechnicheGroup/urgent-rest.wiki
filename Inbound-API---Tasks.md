@@ -320,3 +320,29 @@ Adding a note to a task is simple. These notes go alongside the Swagger document
   }]
 }
 ```
+
+# Change Task Service Level
+
+| Property                	| Notes                                                                                                                                                                                                	|
+|-------------------------	|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
+| ServiceLevel | The name of the Service Level that you want to associate the task with. |
+| RecalculationType | The name of the recalculation type to be used when calculating the Service Level for the task. The options available are Default, FromDateCreatedAndSlaTimeUsed, FromDateCreated, FromNow, FromDispatchDate and FromStatusDateAndSlaTimeUsed. |
+
+## Response Examples
+
+### Success Example
+```js
+{
+  "Messages": null
+}
+```
+
+### Failure Example
+```js
+{
+  "Messages": [{
+    "Key": "BrokenRule_Section_Item_RuleKey",
+    "Value": "The item failed the rule in the section"
+  }]
+}
+```
