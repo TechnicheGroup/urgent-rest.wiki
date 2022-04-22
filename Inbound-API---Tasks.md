@@ -346,3 +346,28 @@ Adding a note to a task is simple. These notes go alongside the Swagger document
   }]
 }
 ```
+
+# Change Task Supplier
+
+| Property                	| Notes                                                                                                                                                                                                	|
+|-------------------------	|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
+| Supplier| The name of the Supplier that you want to assign to the task. |
+
+## Response Examples
+
+### Success Example
+```js
+{
+  "Messages": null
+}
+```
+
+### Failure Example
+```js
+{
+  "Messages": [{
+    "Key": "BrokenRule_Section_Item_RuleKey",
+    "Value": "The item failed the rule in the section"
+  }]
+}
+```
