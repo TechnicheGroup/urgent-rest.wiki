@@ -52,3 +52,45 @@ The following details the minimum information required to create an asset in the
   "Model": "AC001/X"
 }
 ```
+# Read Assets
+Details on each of the properties that can be returned when reading assets via the REST API
+
+| Path                     	| Notes                                                                                                                                                                                                                                                                               	|
+|--------------------------	|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
+| AssetIdentifier              | GUID representing the asset       |                                                                                                                                                                                                             
+| ParentAssetIdentifier       | GUID representing the parent asset |                                                                                                                                                                                                      
+| SiteCode       | Identifier of the asset's site |                                                                                                                                                                                                                
+| MatrixCode | The code of the asset's matrix item, unique to the tenant |                                                                                                                                                                                                       
+| Manufacturer| Name of the asset's manufacturer |
+| Model | Model of the asset |
+| SerialNumber | Asset's Serial number  |
+| AssetTag | Asset's TAG number |
+| Description | Asset's description |
+| Quantity | Quantity of the asset |
+| InstallationDate | When the asset was installed |
+| PurchaseDate| When the asset was purchased |
+| PurchaseValue| Purchase value of the asset |
+| YearOfManufacture | Year of manufacturer of the asset |
+| Lifespan | life span of the asset in terms of unit and value, e.g. 2 years  |
+| Category| Category of the asset |
+| Owner| Owner of the asset |
+| Location| Asset's location |
+| LocationDetail | Detail of the asset's location |
+| Status | Status of the asset |
+| MaintenanceProvider | Maintenance provider of the asset |
+| ServiceCompany | Asset's service company |
+| SellerCompany | Asset's seller company |
+| Warranty | Warranty of the asset including the company and the period (e.g. 2 years) |
+| Condition | Condition of the asset |
+| ConditionComments | Condition comments of the asset |
+| CustomFields[].Name | Name of the custom field |
+| CustomFields[].Text| Text of the custom field |
+| CustomFields[].Answer | Answer of the custom field |
+| CustomFields[].Type | Type of the custom field |
+| CustomFields[].Parent | Parent of the custom field |
+| Document[].AggregateId | GUID representing the document |
+| Document[].FileName | Filename of the document |
+| Document[].MimeType | Mime type of the document |
+| Document[].FolderPath | Folder path of the document |
+| Document[].FileSize | File size of the document |
+| Document[].DocumentCategories | Document categories of the document |
