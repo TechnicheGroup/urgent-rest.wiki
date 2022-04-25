@@ -53,7 +53,7 @@ The following details the minimum information required to create an asset in the
 }
 ```
 # Read Assets
-Details on each of the properties that can be returned when reading assets via the REST API
+Details on each of the properties that can be returned when reading assets via the REST API for the site and matrix item
 
 | Path                     	| Notes                                                                                                                                                                                                                                                                               	|
 |--------------------------	|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
