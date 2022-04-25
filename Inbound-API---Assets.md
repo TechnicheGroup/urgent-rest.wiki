@@ -63,7 +63,7 @@ Details on each of the properties that can be returned when reading assets via t
 | MatrixCode | The code of the asset's matrix item, unique to the tenant |                                                                                                                                                                                                       
 | Manufacturer| Name of the asset's manufacturer |
 | Model | Model of the asset |
-| SerialNumber | Asset's Serial number  |
+| SerialNumber | Asset's serial number  |
 | AssetTag | Asset's TAG number |
 | Description | Asset's description |
 | Quantity | Quantity of the asset |
