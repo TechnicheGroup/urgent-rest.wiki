@@ -39,6 +39,7 @@ Added through the _/task/{tenant}/{identifier}/quotes_ method.
 ```
 
 ### Tasks
+Added through the _/documents/{tenant}/task/{identifier}_ method.
 ```js
 {
   "Filename": "IMG_3394.png",
@@ -53,16 +54,18 @@ Added through the _/task/{tenant}/{identifier}/quotes_ method.
 ```
 
 ### Sites
+Added through the _/documents/{tenant}/site/{identifier}_ method.
 ```js
 {
-  "Filename": "IMG_3395.png",
+  "Filename": "screenshot1.png",
   "MimeType": "image/png",
-  "ByteSize": 351534,
+  "ByteSize": 132880,
   "DocumentCategories": [
     "General"
   ],
-  "Description": "Test for Sites",
-  "ValidFrom": "2022-03-03"
+  "Description": "Photograph of signage",
+  "ValidFrom": "2022-03-03",
+  "FolderPath": "Photoghraphs > Signage"
 }
 
 ```
