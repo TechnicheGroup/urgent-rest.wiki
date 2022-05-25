@@ -52,21 +52,4 @@ Added through the _/documents/{tenant}/task/{identifier}_ method.
   "ValidFrom": "2022-03-02"
 }
 ```
-
-### Sites
-Added through the _/documents/{tenant}/site/{identifier}_ method.
-```js
-{
-  "Filename": "screenshot1.png",
-  "MimeType": "image/png",
-  "ByteSize": 132880,
-  "DocumentCategories": [
-    "General"
-  ],
-  "Description": "Photograph of signage",
-  "ValidFrom": "2022-03-03",
-  "FolderPath": "Photoghraphs > Signage"
-}
-
-```
 A list of categories can be read using the [Reference List method passing in _document_ as the _type_ parameter](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Reference-Lists#document)
