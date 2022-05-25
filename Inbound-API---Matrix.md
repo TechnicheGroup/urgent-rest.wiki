@@ -20,7 +20,7 @@ The types of matrix supported by the platform can be returned via the _/matrices
 # Read Matrix
 This method returns the name and the active flag for each matrix, and for each item within the matrix, the text, a unique code and the active flag which is used throughout the platform, for example, when creating a reactive task.  To find the individual hierarchy levels of a matrix item, simply split (and trim) the text it at the > character.
 
-The optional includeInActive query string parameter is used to specify whether in-active matrices or matrix items are returned.
+The optional includeInActive query string parameter is used to specify whether in-active matrices or matrix items are returned has been added for v28.
 
 ```js
 {
