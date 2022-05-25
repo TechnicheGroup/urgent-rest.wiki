@@ -1,5 +1,5 @@
 # Documents
-Currently documents can be uploaded for Tasks, Quotations and Sites. Other types will follow in a future update.
+Currently documents can be uploaded for Tasks and Quotations. Sites will be available in V28 and other types will follow in a future update.
 
 Documents are uploaded in a two-stage process.
 1. First the document's metadata is uploaded (file name, size, mime type, etc)
@@ -52,4 +52,19 @@ Added through the _/documents/{tenant}/task/{identifier}_ method.
   "ValidFrom": "2022-03-02"
 }
 ```
+
+### Sites (available in V28)
+```js
+{
+  "Filename": "IMG_3395.png",
+  "MimeType": "image/png",
+  "ByteSize": 351534,
+  "DocumentCategories": [
+    "General"
+  ],
+  "Description": "Test for Sites",
+  "ValidFrom": "2022-03-03"
+}
+```
+
 A list of categories can be read using the [Reference List method passing in _document_ as the _type_ parameter](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Reference-Lists#document)
