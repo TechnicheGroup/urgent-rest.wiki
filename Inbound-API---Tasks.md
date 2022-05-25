@@ -321,7 +321,7 @@ Adding a note to a task is simple. These notes go alongside the Swagger document
 }
 ```
 
-# Change Task Service Level
+# Change Task Service Level (available in V28)
 
 | Property                	| Notes                                                                                                                                                                                                	|
 |-------------------------	|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
@@ -347,7 +347,7 @@ Adding a note to a task is simple. These notes go alongside the Swagger document
 }
 ```
 
-# Change Task Supplier
+# Change Task Supplier (available in V28)
 
 | Property                	| Notes                                                                                                                                                                                                	|
 |-------------------------	|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
