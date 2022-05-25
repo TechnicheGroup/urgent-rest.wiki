@@ -88,9 +88,9 @@ Details on each of the properties that can be returned when reading assets via t
 | CustomFields[].Answer | Answer of the custom field |
 | CustomFields[].Type | Type of the custom field |
 | CustomFields[].Parent | Parent of the custom field |
-| Document[].AggregateId | GUID representing the document |
-| Document[].FileName | Filename of the document |
-| Document[].MimeType | Mime type of the document |
-| Document[].FolderPath | Folder path of the document |
-| Document[].FileSize | File size of the document |
-| Document[].DocumentCategories | Document categories of the document |
+| Document[].AggregateId | GUID representing the document (v28) |
+| Document[].FileName | Filename of the document (v28) |
+| Document[].MimeType | Mime type of the document (v28) |
+| Document[].FolderPath | Folder path of the document (v28) |
+| Document[].FileSize | File size of the document (v28) |
+| Document[].DocumentCategories | Document categories of the document (v28) |
