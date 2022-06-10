@@ -2,7 +2,6 @@
 The following are search criteria that can be used to search for invoices in the Urgent platform. Search results are only returned for sites and suppliers that your user has access to.
 
 | TaskReferences        	| An Array of Urgent Task References                                                             	|
-|-----------------------	|------------------------------------------------------------------------------------------------	|
 | InvoiceReferences     	| An Array of Urgent Invoice Handling References                                                 	|
 | Statuses              	| An array of statuses that the invoice is in. See Workflow endpoints                            	|
 | Suppliers             	| An array of Supplier Names                                                                     	|
