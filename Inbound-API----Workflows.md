@@ -14,5 +14,5 @@ The Workflows API methods allow users to programatically read the varying lifecy
 | Statuses[]  	| IsManualDateEnabled 	           | If TRUE then the StatusChangeDateTimeUtc property on the Change Status   method can be populated 	|
 | Statuses[]  	| IsEligibleToInvoice 	           | If TRUE then a task can be invoiced when in this status, provided it   meets other criteria.     	|
 | Statuses[]  	| Destinations[]      	           | An array of status names that tasks in this status can transition to.                            	|
-| Statuses[]  	| IsTaskResolutionCauseEnabled []  | If TRUE then the Task Resolution Cause information can be recorded                            	|
-| Statuses[]  	| IsTaskResolutionRemedyEnabled [] | If TRUE then the Task Resolution Remedy information can be recorded                            	|
+| Statuses[]  	| IsTaskResolutionCauseEnabled []  | If TRUE then the Task Resolution Cause information can be populated                            	|
+| Statuses[]  	| IsTaskResolutionRemedyEnabled [] | If TRUE then the Task Resolution Remedy information can be populated                            	|
