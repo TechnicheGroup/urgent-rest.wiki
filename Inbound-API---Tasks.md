@@ -243,7 +243,14 @@ Details on each of the properties that can be returned when reading a task via t
 | Scheduled.Instructions[].Text                  	| The text of the instruction - details what the technician is expected to   do.                                                                                                                                           	|
 | Scheduled.Window                               	| Unlike reactive tasks, scheduled tasks have a defined start time, this   property gives the valid "window" a task can be worked on.                                                                                      	|
 | Scheduled.Window.StartDateTimeUtc              	| The date and time that the task cannot be started before                                                                                                                                                                 	|
-| Scheduled.Window.EndDateTimeUtc                	| The date and time that the task must be completed by                                                                                                                                                                     	|
+| Scheduled.Window.EndDateTimeUtc                	| The date and time that the task must be completed by                                                                                                                                                                     	
+| DocumentCategories[]                	                | List of document categories                                                                                                                                                                     	
+| TaskResolutionCause                	                | Code of the Task Resolution Cause matrix item                                                                                                                                                                     	
+| TaskResolutionRemedy              	                | Code of the Task Resolution Remedy matrix item                                                                                                                                                                     	
+| PossibleTaskResolutionCauses[].Code                   | Code of the possible Task Resolution Cause matrix item
+| PossibleTaskResolutionCauses[].Text                   | Text of the possible Task Resolution Cause matrix item
+| PossibleTaskResolutionRemedies[].Code                 | Code of the possible Task Resolution Remedy matrix item
+| PossibleTaskResolutionRemedies[].Text                 | Text of the possible Task Resolution Remedy matrix item
 
 # Search Tasks
 When searching for tasks all properties are optional, but at least one must be supplied.
