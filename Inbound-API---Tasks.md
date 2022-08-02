@@ -109,7 +109,12 @@ Indicates that the task was successfully created but was not automatically dispa
 | StatusChangeDateTimeUtc 	| UTC date and time that the status change was made, in ISO-8601 format.   Note that for most users and status changes this property ignore unless the   status' IsManualDateEnabled property is true. 	|
 | Note                    	| A comment to go along with the status change. This may be mandatory,   depending on the tenant's configuration.                                                                                      	|
 | TaskCompliance          	| Task Compliance Custom Fields to go along with the status change.  Only required if the status has Task Compliance questions assigned.                                                                                                                                 	|
-| AssetDowntime           	|      If the answer to the main question "IsAssetAvailable" for the Task is still FALSE and there are Asset Downtime questions available for the selected Status then this property is required.                                                                                                                                                                                     	|
+| AssetDowntime           	|      If the answer to the main question "IsAssetAvailable" for the Task is still FALSE and there are Asset Downtime questions available for the selected Status then this property is required.      
+| TaskResolutionCause (V29)      |      Specify the code of the Cause matrix item and any optional notes
+| TaskResolutionRemedy (V29)     |      Specify the code of the Remedy matrix item and any optional notes
+
+If the Task Resolution Cause or Remedy feature (V29) has been turned on and the data hasn't been supplied, the request will be rejected with a broken rule.
+
 ## Request Examples
 ### Minimum Request
 The following request is the minimum required to change a task's status.
@@ -147,6 +152,14 @@ The following request shows all properties that can be used to change the status
     "ReasonNote": "Broken pipe to water egress",
     "WorkingOnArrival": false,
     "IsAssetBackUp": true
+  },
+   "TaskResolutionCause": {
+    "MatrixItemCode": "01-01",
+    "Notes": "Test Cause Note"
+  },
+  "TaskResolutionRemedy": {
+    "MatrixItemCode": "01-02",
+    "Notes": "Test Remedy Note"
   }
 }
 ```
