@@ -31,7 +31,7 @@ The optional includeInActive query string parameter is used to specify whether i
 ```
 
 # Read Matrix Mappings
-This method returns a list of reactive matrices and the asset and task resolution matrices available as options based on the partial/complete reactive matrix code
+This method returns a list of reactive matrices and the asset and task resolution matrices (V29) available as options based on the partial/complete reactive matrix code
 
 ```js
 {
