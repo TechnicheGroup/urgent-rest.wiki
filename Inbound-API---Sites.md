@@ -193,7 +193,7 @@ Days are zero based starting on a Sunday.
 ]
 ```
 
-# Read Site Matrix Mappings (available in v28)
+# Read Site Matrix Mappings
 This method will read all the matrix mappings for a site. It will return two lists - one that shows the matrix codes for all items that are enabled for the site and one that shows the matrix codes for all items that are not enabled for site.
 
 ```js
