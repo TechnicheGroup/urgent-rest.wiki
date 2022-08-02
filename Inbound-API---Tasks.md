@@ -293,7 +293,7 @@ When searching for tasks all properties are optional, but at least one must be s
 | IncludeHistoricalTasks 	| Boolean. After a certain amount of time, typically 90 days after   completion, completed tasks are not returned in search results unless this   flag is set to true. For open tasks and work in progress, this flag should be   set to false for better performance. 	|
 | StartIndex             	| zero-based pagination of tasks, a max of 100 results are returned at once                                                                                                                                                                                            	|
 | EndIndex               	| zero-based pagination of tasks, a max of 100 results are returned at once                                                                                                                                                                                            	|
-| ScheduledTaskTemplateNames[]  | A list of scheduled task template names to search for (v28)                                                                                                                                                                                           	|
+| ScheduledTaskTemplateNames[]  | A list of scheduled task template names to search for                                                                                                                                                                                           	|
 
 # Task Quotes
 
@@ -345,7 +345,7 @@ Adding a note to a task is simple. These notes go alongside the Swagger document
 }
 ```
 
-# Change Task Service Level (available in v28)
+# Change Task Service Level
 
 | Property                	| Notes                                                                                                                                                                                                	|
 |-------------------------	|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
@@ -371,7 +371,7 @@ Adding a note to a task is simple. These notes go alongside the Swagger document
 }
 ```
 
-# Change Task Supplier (available in v28)
+# Change Task Supplier
 
 | Property                	| Notes                                                                                                                                                                                                	|
 |-------------------------	|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
