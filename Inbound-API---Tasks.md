@@ -268,6 +268,11 @@ Details on each of the properties that can be returned when reading a task via t
 | PossibleTaskResolutionCauses[].Text (V29)             | Text of the possible Task Resolution Cause matrix item
 | PossibleTaskResolutionRemedies[].Code (V29)           | Code of the possible Task Resolution Remedy matrix item
 | PossibleTaskResolutionRemedies[].Text (V29)           | Text of the possible Task Resolution Remedy matrix item
+| AssetConditionSurveyResponses[] (V30)                 | Array of Asset Condition Survey Responses
+| AssetConditionSurveyResponses.AssetIdentifier (V30)   | The Asset identifier from the list of assets from any Read Task output
+| AssetConditionSurveyResponses.OperationalCondition (V30)   | Text response from any of the Asset Condition group from the Asset Reference List output
+| AssetConditionSurveyResponses.VisualCondition (V30)   | Text response from any of the Asset Condition group from the Asset Reference List output
+| AssetConditionSurveyResponses.ConditionNotes (V30)   | Any notes to go along with the Condition updates
 
 # Search Tasks
 When searching for tasks all properties are optional, but at least one must be supplied.
