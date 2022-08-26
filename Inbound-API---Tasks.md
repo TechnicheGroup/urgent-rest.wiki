@@ -112,6 +112,11 @@ Indicates that the task was successfully created but was not automatically dispa
 | AssetDowntime           	|      If the answer to the main question "IsAssetAvailable" for the Task is still FALSE and there are Asset Downtime questions available for the selected Status then this property is required.      
 | TaskResolutionCause (V29)      |      Specify the code of the Cause matrix item and any optional notes
 | TaskResolutionRemedy (V29)     |      Specify the code of the Remedy matrix item and any optional notes
+| AssetConditionSurveyResponses[] (V30)                 | Array of Asset Condition Survey Responses
+| AssetConditionSurveyResponses.AssetIdentifier (V30)   | The Asset identifier from the list of assets from any Read Task output
+| AssetConditionSurveyResponses.OperationalCondition (V30)   | Text response from any of the Asset Condition group from the Asset Reference List output
+| AssetConditionSurveyResponses.VisualCondition (V30)   | Text response from any of the Asset Condition group from the Asset Reference List output
+| AssetConditionSurveyResponses.ConditionNotes (V30)   | Any notes to go along with the Condition updates
 
 If the Task Resolution Cause or Remedy feature (V29) has been turned on and the data hasn't been supplied, the request will be rejected with a broken rule.
 
@@ -268,11 +273,6 @@ Details on each of the properties that can be returned when reading a task via t
 | PossibleTaskResolutionCauses[].Text (V29)             | Text of the possible Task Resolution Cause matrix item
 | PossibleTaskResolutionRemedies[].Code (V29)           | Code of the possible Task Resolution Remedy matrix item
 | PossibleTaskResolutionRemedies[].Text (V29)           | Text of the possible Task Resolution Remedy matrix item
-| AssetConditionSurveyResponses[] (V30)                 | Array of Asset Condition Survey Responses
-| AssetConditionSurveyResponses.AssetIdentifier (V30)   | The Asset identifier from the list of assets from any Read Task output
-| AssetConditionSurveyResponses.OperationalCondition (V30)   | Text response from any of the Asset Condition group from the Asset Reference List output
-| AssetConditionSurveyResponses.VisualCondition (V30)   | Text response from any of the Asset Condition group from the Asset Reference List output
-| AssetConditionSurveyResponses.ConditionNotes (V30)   | Any notes to go along with the Condition updates
 
 # Search Tasks
 When searching for tasks all properties are optional, but at least one must be supplied.
