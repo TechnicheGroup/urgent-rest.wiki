@@ -128,7 +128,7 @@ Note that individual tenants may have varying requirements for the _TaskComplian
 {
   "StatusName": "Contractor Complete",
   "StatusChangeDateTimeUtc": "2021-05-25T13:53:30.1247961Z",
-"TaskCompliance": [],
+  "TaskCompliance": [],
   "AssetDowntime": null
 }
 ```
@@ -390,13 +390,39 @@ Adding a note to a task is simple. These notes go alongside the Swagger document
   "Messages": null
 }
 ```
-
 ### Failure Example
 ```js
 {
   "Messages": [{
     "Key": "BrokenRule_Section_Item_RuleKey",
     "Value": "The item failed the rule in the section"
+  }]
+}
+```
+
+# Chase Task
+
+Chasing a Task is simple. These notes go alongside the other details in the Swagger documentation.
+
+| Property                	| Notes                                                                                                                                                                                                	|
+|-------------------------	|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
+| Note| Any notes you wish to add to the Chase request. |
+
+## Response Examples
+
+### Success Example
+```js
+{
+  "Messages": null
+}
+```
+
+### Failure Example
+```js
+{
+  "Messages": [{
+    "Key": "BrokenRule_Incident_CannotBeChasedKey",
+    "Value": "This Task cannot be chased at this time"
   }]
 }
 ```
