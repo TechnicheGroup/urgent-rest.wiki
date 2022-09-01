@@ -400,7 +400,7 @@ Adding a note to a task is simple. These notes go alongside the Swagger document
 }
 ```
 
-# Chase Task
+# Chase Task (V30)
 
 Chasing a Task is simple. These notes go alongside the other details in the Swagger documentation.
 
