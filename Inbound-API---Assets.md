@@ -81,8 +81,11 @@ Details on each of the properties that can be returned when reading assets via t
 | ServiceCompany | Asset's service company |
 | SellerCompany | Asset's seller company |
 | Warranty | Warranty of the asset including the company and the period (e.g. 2 years) |
-| Condition | Condition of the asset |
+| Condition | Operational Condition of the asset |
+| VisualCondition | Visual Condition of the asset (V30) |
 | ConditionComments | Condition comments of the asset |
+| AssetDowntimeInHours | The total number of Hours the Asset has been flagged as being down for its current lifespan (V30) Combined with AssetDowntimeInMinutes to give an overall total |
+| AssetDowntimeInMinutes | The total number of Minutes the Asset has been flagged as being down for its current lifespan (V30) Combined with AssetDowntimeInHours to give an overall total |
 | CustomFields[].Name | Name of the custom field |
 | CustomFields[].Text| Text of the custom field |
 | CustomFields[].Answer | Answer of the custom field |
