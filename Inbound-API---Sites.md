@@ -151,7 +151,7 @@ There can be multiple _shifts_ per day. For example a site may be open from 09:0
 
 Days are zero based starting on a Sunday.
 
-### Example response:
+### Example response
 ```js
 "WorkingHours": [
   {
