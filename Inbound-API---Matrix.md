@@ -25,6 +25,7 @@ While the matrices do not change on a set basis it is still good practice to reg
 
 # Read All Matrices by Tenant
 _/matrices/{tenant}_
+
 This method returns the name and the active flag for each matrix type the API supports within a tenant, and for each item within the matrix, the text, a unique code and the active flag which is used throughout the platform, for example, when creating a reactive task.  To find the individual hierarchy levels of a matrix item, simply split (and trim) the text it at the > character.
 
 Example output:
@@ -53,6 +54,7 @@ Example output:
 
 # Read All Matrices by Tenant by Type
 _/matrices/{tenant}/{type}_
+
 The type variable is the type of the Matrix you are requesting from the list at the top of this page. This method returns the name and the active flag for each matrix type specified within a tenant, and for each item within the matrix, the text, a unique code and the active flag which is used throughout the platform, for example, when creating a reactive task. It is more targeted than the previous request allowing you to return and process less data.
 
 The optional includeInActive query string parameter is used to specify whether in-active matrices or matrix items are returned.
@@ -83,6 +85,7 @@ Example output:
 
 # Read All Matrices by Tenant by Name
 _/matrices/{tenant}/{name}_
+
 If you know the exact name of the matrix you are after, in your local language, you can use this method to retrieve it and only it. This method returns the name and the active flag for the named matrix within a tenant, and for each item within the matrix, the text, a unique code and the active flag which is used throughout the platform, for example, when creating a reactive task. It is more targeted than the previous request allowing you to return and process less data.
 
 The optional includeInActive query string parameter is used to specify whether in-active matrices or matrix items are returned.
@@ -112,7 +115,9 @@ Example output:
 ```
 
 # Read Matrix Mappings
-This method returns a list of reactive matrices and the asset and task resolution matrices (V29) available as options based on the partial/complete reactive matrix code
+_/matrices/{tenant}/mapping/{matrixCode}_
+
+This method returns a list of reactive matrices and the assigned asset and task resolution matrices (V29) available as options based on the partial/complete reactive matrix code.
 
 ```js
 {
