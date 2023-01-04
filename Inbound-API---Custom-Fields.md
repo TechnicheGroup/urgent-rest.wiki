@@ -63,3 +63,42 @@ The response should contain the name of the Custom Field which you will need to 
     ]
 }
 ```
+
+# Compliance Custom Fields
+
+_/customfields/compliance/{tenant}/compliance/{matrixcode}/{workflow}/{status}_
+
+Compliance Custom Fields are a special set of Custom Fields and are answered when a Task changes status and the Tenant requires you to complete further details on the task. These are always Reactive Task based fields. The _matrixcode_ variable is the Matrix Code from the main Matrix assigned to the Task and can be found by using the [Matrix By Type](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Matrix#read-all-matrices-by-tenant-by-type) methods. The _workflow_ variable is the name of the Workflow (example: Reactive Workflow is Reactive%20Workflow) that the Task is assigned to in your local language and the _status_ variable is the name of the status you're attempting to move the Task into in your local language.
+
+## Example response
+```js
+    "CustomFields": [
+        {
+            "Name": "Compliance_Question_1",
+            "Text": "Has the area been left clean and tidy?",
+            "IsMandatory": false,
+            "Parent": {
+                "Name": "",
+                "TriggerValue": ""
+            },
+            "Answer": {
+                "DataType": "Boolean"
+            },
+            "AnswerList": []
+        },
+        {
+            "Name": "Compliance_Question_2",
+            "Text": "When was the last time you completed a safety certificate?",
+            "IsMandatory": false,
+            "Parent": {
+                "Name": "",
+                "TriggerValue": ""
+            },
+            "Answer": {
+                "DataType": "DateTime"
+            },
+            "AnswerList": []
+        }
+    ]
+}
+```
