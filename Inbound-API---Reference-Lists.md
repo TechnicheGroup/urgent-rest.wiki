@@ -1,3 +1,7 @@
+# Reference Lists
+
+_/reference/{tenant}/{group}_
+
 Reference Lists are  lists of items that populate many of the dropdowns in Urgent. These notes go alongside the Swagger documentation.
 
 In the URL, the _group_ parameter must be one of, _task_, _scheduled_, _asset_ or _document_
