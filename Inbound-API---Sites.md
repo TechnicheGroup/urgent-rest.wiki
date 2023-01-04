@@ -33,7 +33,7 @@ This method allows you to create a new Site in the Urgent system.
 | Notes[].IsWarningNote 	| Boolean to determine of the note is a Warning Note. Warning notes can require users to confirm they have read and understood them prior to performing certain task actions. Property is required to be passed in if adding a note. 	|
 | Notes[].Note          	| The text of the note                                                                                                                                                           	|
 | CustomFields[]        	| Custom fields for the Sites. See the Custom Field documentation for more   information.                                                                                        	|
-| WorkingHours          	| The name of the Operating Hours object that defines the site's opening   hours. See the Working Hours method                                                                   	|
+| WorkingHours          	| The name of the Operating Hours object that defines the site's opening   hours. See the [Working Hours](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Sites#read-working-hours) method                                                                   	|
 
 ## Request Examples
 
@@ -140,7 +140,7 @@ This method returns either a list of sites for a given Tenant or a single site i
 | Notes[].IsWarningNote 	| Boolean to determine of the note is a Warning Note. Warning notes can require users to confirm they have read and understood them prior to performing certain task actions. Property is required to be passed in if adding a note. 	|
 | Notes[].Note          	| The text of the note                                                                                                                                                           	|
 | CustomFields[]        	| Custom fields for the Sites. See the Custom Field documentation for more   information.                                                                                        	|
-| WorkingHours          	| The name of the Operating Hours object that defines the site's opening   hours. See the Working Hours method                                                                   	|
+| WorkingHours          	| The name of the Operating Hours object that defines the site's opening   hours. See the [Working Hours](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Sites#read-working-hours) method                                                                   	|
 
 # Read Working Hours
 
@@ -210,7 +210,10 @@ Days are zero based starting on a Sunday.
 ```
 
 # Read Site Matrix Mappings
-This method will read all the matrix mappings for a site. It will return two lists - one that shows the matrix codes for all items that are enabled for the site and one that shows the matrix codes for all items that are not enabled for site.
+
+_/sites/{tenant}/{siteCode}/matrixmappings_
+
+This method will read all the reactive matrix mappings for a site. It will return two lists - one that shows the matrix codes for all items that are enabled for the site and one that shows the matrix codes for all items that are not enabled for site.
 
 ```js
 "Enabled": [
