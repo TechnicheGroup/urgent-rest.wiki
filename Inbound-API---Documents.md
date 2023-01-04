@@ -77,4 +77,4 @@ A list of categories can be read using the [Reference List method passing in _do
 
 _/documents/{tenant}/{documentIdentifier}_
 
-This method downloads the binary of the specified document if you have the correct permissions. The _documentIdentifier_ variable is the identigying variable returned from the [Meta Data](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Documents#upload-document-metadata) stage of the document upload process.
+This method downloads the binary of the specified document if you have the correct permissions. The _documentIdentifier_ variable is the identifying variable returned from the [Meta Data](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Documents#upload-document-metadata) stage of the document upload process.
