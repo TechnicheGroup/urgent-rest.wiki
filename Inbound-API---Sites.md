@@ -216,7 +216,7 @@ _/sites/{tenant}/{siteCode}/matrixmappings_
 
 This method will read all the reactive matrix mappings for a site. It will return two lists - one that shows the matrix codes for all items that are enabled for the site and one that shows the matrix codes for all items that are not enabled for site. The codes can be linked to the ones retrieved from the [Matrix By Type](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Matrix#read-all-matrices-by-tenant-by-type ) method to get the text assigned to the code.
 
-### Example response:
+### Example response
 ```js
 "Enabled": [
   "01-02-03-04",
