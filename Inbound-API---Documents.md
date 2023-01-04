@@ -57,6 +57,7 @@ Added through the _/documents/{tenant}/task/{identifier}_ method.
 ```
 
 ### Sites
+Added through the _/documents/{tenant}/site/{identifier}_ method.
 ```js
 {
   "Filename": "IMG_3395.png",
