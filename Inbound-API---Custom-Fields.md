@@ -12,7 +12,7 @@ This method returns a list of the Custom Fields which may need to be answered fo
 
 **Asset** = Asset Matrix Code
 
-**Task** = Reactive or Scheduled Matrix Code
+**Task** = Reactive Matrix Code
 
 **Site** = Site Channel Matrix Code
 
