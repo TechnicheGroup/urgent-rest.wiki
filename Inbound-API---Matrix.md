@@ -29,7 +29,7 @@ _/matrices/{tenant}_
 
 This method returns the name and the active flag for each matrix type the API supports within a tenant, and for each item within the matrix, the text, a unique code and the active flag which is used throughout the platform, for example, when creating a reactive task.  To find the individual hierarchy levels of a matrix item, simply split (and trim) the text it at the > character.
 
-### Example response:
+### Example response
 ```js
 {
     "Matrices": [
@@ -62,7 +62,7 @@ The type variable is the type of the Matrix you are requesting from the list at 
 
 The optional includeInActive query string parameter is used to specify whether in-active matrices or matrix items are returned.
 
-### Example response:
+### Example response
 ```js
 {
     "Matrices": [
@@ -95,7 +95,7 @@ If you know the exact name of the matrix you are after, in your local language, 
 
 The optional includeInActive query string parameter is used to specify whether in-active matrices or matrix items are returned.
 
-### Example response:
+### Example response
 ```js
 {
     "Matrices": [
@@ -126,7 +126,7 @@ _/matrices/{tenant}/mapping/{matrixCode}_
 
 This method returns a list of reactive matrices and the assigned asset and task resolution matrices (V29) available as options based on the partial/complete reactive matrix code. The resulting codes can be compared with the results from the [Matrix By Type](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Matrix#read-all-matrices-by-tenant-by-type ) method for the relevant matrix to get the text value of the matrix.
 
-### Example response:
+### Example response
 ```js
 {
   "ReactiveMatrixCode": "0B-01-01-01",
