@@ -23,6 +23,7 @@ While the matrices do not change on a set basis it is still good practice to reg
 
 
 
+
 # Read All Matrices by Tenant
 _/matrices/{tenant}_
 
@@ -51,6 +52,8 @@ Example output:
     ]
 }
 ```
+
+
 
 # Read All Matrices by Tenant by Type
 _/matrices/{tenant}/{type}_
@@ -83,6 +86,8 @@ Example output:
 }
 ```
 
+
+
 # Read All Matrices by Tenant by Name
 _/matrices/{tenant}/{name}_
 
@@ -113,6 +118,8 @@ Example output:
     ]
 }
 ```
+
+
 
 # Read Matrix Mappings
 _/matrices/{tenant}/mapping/{matrixCode}_
