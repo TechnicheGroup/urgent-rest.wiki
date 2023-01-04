@@ -1,5 +1,5 @@
 # Documents
-Currently documents can be uploaded for Tasks and Quotations. Sites will be available in V28 and other types will follow in a future update.
+Currently documents can be uploaded for Tasks and Quotations. Other types will follow in a future update.
 
 Documents are uploaded in a two-stage process.
 1. First the document's metadata is uploaded (file name, size, mime type, etc)
@@ -56,7 +56,7 @@ Added through the _/documents/{tenant}/task/{identifier}_ method.
 }
 ```
 
-### Sites (available in V28)
+### Sites
 ```js
 {
   "Filename": "IMG_3395.png",
