@@ -213,7 +213,7 @@ Days are zero based starting on a Sunday.
 
 _/sites/{tenant}/{siteCode}/matrixmappings_
 
-This method will read all the reactive matrix mappings for a site. It will return two lists - one that shows the matrix codes for all items that are enabled for the site and one that shows the matrix codes for all items that are not enabled for site.
+This method will read all the reactive matrix mappings for a site. It will return two lists - one that shows the matrix codes for all items that are enabled for the site and one that shows the matrix codes for all items that are not enabled for site. The codes can be linked to the ones retrieved from the [Read Matrix By Type](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Matrix#read-all-matrices-by-tenant-by-type ) method to get the text assigned to the code.
 
 ```js
 "Enabled": [
