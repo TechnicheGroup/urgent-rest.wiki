@@ -1,11 +1,14 @@
+These notes go alongside the Site swagger definitions to help the user determine the value of fields to submit
+
 # Create Site
 
-These notes go alongside the swagger definition to help the user determine the value of fields to submit
+_/sites/{tenant}_
+This method allows you to create a new Site in the Urgent system.
 
 | Property              	| Notes                                                                                                                                                                          	|
 |-----------------------	|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
-| SiteCode              	| Identifier for the site. Unique across the tenant                                                                                                                              	|
-| ParentCode            	| If the site is a child of another site, for example a room within a   building, then this should be the parent site's SiteCode.                                                	|
+| SiteCode              	| Identifier for the site. Unique across the tenant.                                                                                                                              	|
+| ParentCode            	| If the site is a child of another site, for example a room within a building, then this should be the parent site's SiteCode.                                                	|
 | Name                  	| The name of the site                                                                                                                                                           	|
 | Address               	| Address object for the site.                                                                                                                                                   	|
 | Address.Line1         	|                                                                                                                                                                                	|
@@ -20,13 +23,13 @@ These notes go alongside the swagger definition to help the user determine the v
 | Location.Longitude    	|                                                                                                                                                                                	|
 | Email                 	|                                                                                                                                                                                	|
 | Telephone             	|                                                                                                                                                                                	|
-| GeographicArea        	|                                                                                                                                                                                	|
-| SiteChannel           	| Matrix Code of the relevant Matrix Item from the Read Matrix methods                                                                                                           	|
+| GeographicArea        	|  The Matrix Code of the Geographic Area matrix from the [Matrix By Type](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Matrix#read-all-matrices-by-tenant-by-type) endpoint using the Geographic Area type. e.g. 01-01-01                                                                                                                                                                            	|
+| SiteChannel           	| The Matrix Code of the Site Channel matrix from the [Matrix By Type](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Matrix#read-all-matrices-by-tenant-by-type) endpoint using the Site Channel type. e.g. 01-01-01                                                                                                            	|
 | Hazards[]             	| An array of safety hazards at the site. Reading the list of safety   hazards will be available in an upcoming release                                                          	|
 | Notes[]               	| An array of site notes                                                                                                                                                         	|
-| Notes[].StartDate     	| Optionally show the note between a set of dates an automatically hide it.   If StartDate is populated then EndDate must be populated too.                                      	|
-| Notes[].EndDate       	| Optionally show the note between a set of dates an automatically hide it.   If EndDate is populated then StartDate must be populated too.                                      	|
-| Notes[].IsWarningNote 	| Boolean to determine of the note is a Warning Note. Warning notes can   require users to confirm they have read and understood them prior to   performing certain task actions 	|
+| Notes[].StartDate     	| Optionally show the note between a set of dates an automatically hide it.   If StartDate is populated then EndDate must be populated too. The property is required if you are providing a note and should be set to an empty string if you do not wish to provide a date.                                       	|
+| Notes[].EndDate       	| Optionally show the note between a set of dates an automatically hide it.   If EndDate is populated then StartDate must be populated too. The property is required if you are providing a note and should be set to an empty string if you do not wish to provide a date.                                       	|
+| Notes[].IsWarningNote 	| Boolean to determine of the note is a Warning Note. Warning notes can require users to confirm they have read and understood them prior to performing certain task actions. Property is required to be passed in. 	|
 | Notes[].Note          	| The text of the note                                                                                                                                                           	|
 | CustomFields[]        	| Custom fields for the Sites. See the Custom Field documentation for more   information.                                                                                        	|
 | WorkingHours          	| The name of the Operating Hours object that defines the site's opening   hours. See the Working Hours method                                                                   	|
@@ -91,13 +94,19 @@ These notes go alongside the swagger definition to help the user determine the v
 ```
 
 # Update Site
-Update Site uses the same properties as Create Site.
+
+_/sites/{tenant}/{siteidentifier}_
+The body of the Update Site method uses the same boy as the Create Site method, however the _siteIdentifier_ variable should be replaced with the Site Code of the site you are updating.
 
 # Delete Site
-To delete a site use the SiteCode property as the _siteidentifier_ when submitting the request.
 
-# Read Sites
-To read the details for a single site populate the _siteCode_ in the URL. Ommitting this will return all the sites for the tenant.
+_/sites/{tenant}/{siteidentifier}_
+To delete a site use the SiteCode property as the _siteidentifier_ variable when submitting the request.
+
+# Read Sites by Tenant
+
+_/sites/{tenant}/{siteCode?}_
+This method returns either a list of sites for a given Tenant or a single site if specified by the optional _siteCode_ variable.
 
 | Property              	| Notes                                                                                                                                                                          	|
 |-----------------------	|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
@@ -130,6 +139,8 @@ To read the details for a single site populate the _siteCode_ in the URL. Ommitt
 | WorkingHours          	| The name of the Operating Hours object that defines the site's opening   hours. See the Working Hours method                                                                   	|
 
 # Read Working Hours
+
+_/sites/workinghours/{tenant}_
 In order to accurately calculate Service Levels the platform needs to know when the site is open. This method will read all the Working Hours defined for the tenant. Use the Name when Creating or Updating a site.
 There can be multiple _shifts_ per day. For example a site may be open from 09:00 until 12:00, closed for an hour for lunch and then open from 13:00 until 18:00.
 
