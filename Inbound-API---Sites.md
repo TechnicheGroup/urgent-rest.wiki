@@ -38,7 +38,6 @@ This method allows you to create a new Site in the Urgent system.
 | CustomFields[].Name                            	| The name of the custom field. Unique to the tenant                                                                                                                                                                       	|
 | CustomFields[].Parent                          	| The name of the parent field (if any) for the custom field.                                                                                                                                                              	|
 | CustomFields[].Text                            	| The text that was displayed to the user when they answered the custom   field.                                                                                                                                     
-|
 | WorkingHours          	| The name of the Operating Hours object that defines the site's opening   hours. See the [Working Hours](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Sites#read-working-hours) method                                                                   	|
 
 ## Request Examples
