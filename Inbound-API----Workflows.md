@@ -1,9 +1,11 @@
 The Workflows API methods allow users to programmatically read the varying lifecycles that tasks take in the Urgent platform.
 
 _/workflows/{tenant}/{type}_
+
 This method gets a list of all the Workflows of the type specified by the _type_ variable. Current supported types are _reactive_, _scheduled_ and _invoicing_.
 
-/workflows/{tenant}/{type}/{workflow}
+_/workflows/{tenant}/{type}/{workflow}_
+
 This method allows you to get a singular Workflow if you know the name of the workflow you are requesting.
 
 # Response Objects
