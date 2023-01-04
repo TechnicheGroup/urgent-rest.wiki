@@ -6,6 +6,30 @@ Reference Lists are  lists of items that populate many of the dropdowns in Urgen
 
 In the URL, the _group_ parameter must be one of, _task_, _scheduled_, _asset_ or _document_
 
+### Example response
+```js
+{
+    "Lists": [
+        {
+            "InternalName": "Categories",
+            "Name": "Categories",
+            "Items": [
+                {
+                    "Text": "Category 1",
+                    "Value": 1,
+                    "DisplayOrder": 1
+                },
+                {
+                    "Text": "Category 2",
+                    "Value": 2,
+                    "DisplayOrder": 2
+                },
+            ]
+        }
+    ]
+}
+```
+
 ## Task
 When the _group_ parameter is _task_ the following _types_ will be returned:
 
