@@ -7,8 +7,11 @@ Documents are uploaded in a two-stage process.
 1. This identifier is used to upload the raw bytes of the document
 
 # Upload Document Metadata
+
+_/documents/{tenant}/{type}/{identifier}_ 
+
 Details the properties used when adding document metadata to the platform.
-The URL _type_ parameter must be one of _task_ or _quote_ and the _identifier_ parameter is the task reference.
+The URL _type_ parameter must be one of _task_ or _quote_ and the _identifier_ parameter is the task reference number.
 
 | Property           	| Notes                                                                                                                                                                                                      	|
 |--------------------	|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
