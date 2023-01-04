@@ -14,7 +14,7 @@ These notes go alongside the swagger definition to help the user determine the v
 | Supplier           	| Determines the supplier   associated with the task. Most users will not have permission to use this   field, so should submit it as null to allow the platform rules engine to make   the determination.  	|
 | Assets             	| List of GUIDs of assets to   associate with the task.                                                                                                                                                     	|
 | IsAssetAvailable   	| Boolean to inform whether the   asset is still operational despite the fault. Can be null.                                                                                                                	|
-| CustomFields       	| List of custom fields required   by the tenant for this task. Can be determined by the CustomFIeld API methods                                                                                            	|
+| CustomFields       	| List of custom fields required   by the tenant for this task. Can be determined by the [Custom Field](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Custom-Fields#custom-fields) methods                                                                                            	|
 | Relate             	| Can link the task being created   to an existing one. Type is either "child" or "related",   reference is the other task's reference number                                                               	|
 
 
