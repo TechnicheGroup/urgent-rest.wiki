@@ -124,7 +124,7 @@ The optional includeInActive query string parameter is used to specify whether i
 # Read Matrix Mappings
 _/matrices/{tenant}/mapping/{matrixCode}_
 
-This method returns a list of reactive matrices and the assigned asset and task resolution matrices (V29) available as options based on the partial/complete reactive matrix code.
+This method returns a list of reactive matrices and the assigned asset and task resolution matrices (V29) available as options based on the partial/complete reactive matrix code. The resulting codes can be compared with the results from the [Matrix By Type](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Matrix#read-all-matrices-by-tenant-by-type ) method for the relevant matrix to get the text value of the matrix.
 
 ### Example response:
 ```js
