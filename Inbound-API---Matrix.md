@@ -1,6 +1,6 @@
 In Urgent a Matrix is used as a generic hierarchical method of categorization within the platform.
 
-## Matrix Types
+# Matrix Types
 The types of matrix supported by the platform can be returned via the _/matrices/{tenant}_ method. The values of this method can be used to feed into the next method to get the content of the matrix. The matrices in use by a tenant vary depending on their specific configuration. The table below details all the types of matrix in the Urgent platform, and those in bold would be used by the majority of tenants.
 
 While the matrices do not change on a set basis it is still good practice to regularly (perhaps once a week at most) to read and update your own copies of these matrices so that they are up to date and include new, updated and removed matrix entries.
