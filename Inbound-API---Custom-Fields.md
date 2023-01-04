@@ -11,7 +11,9 @@ _/customfields/{type}/{tenant}/{identifier}_
 This method returns a list of the Custom Fields which may need to be answered for the provided type of _task_, _asset_, _site_ or _compliance_ (special case, see Compliance Custom Fields). The _identifier_ variable is the Matrix Code from the lists in the [Matrix By Type](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Matrix#read-all-matrices-by-tenant-by-type) method an changes depending on the type you are requesting.
 
 **Asset** = Asset Matrix Code
+
 **Task** = Reactive or Scheduled Matrix Code
+
 **Site** = Site Channel Matrix Code
 
 The response should contain the name of the Custom Field which you will need to pass in as part of the details, the translated text of the question, any parent/child relationships between the questions and what data type you should pass in as the answer.
