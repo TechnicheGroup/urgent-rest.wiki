@@ -189,7 +189,7 @@ The Asset Manufacturers method returns a list of available Manufacturers and ass
 {
     "Manufacturers": [
         "Canon",
-	"Hewlett Packard
+	"Hewlett Packard"
     ]
 }
 ```
