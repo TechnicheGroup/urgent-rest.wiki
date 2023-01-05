@@ -1,4 +1,4 @@
-In Urgent a Matrix is used as a generic hierarchical method of categorization within the platform.
+In Urgent a Matrix is used as a generic hierarchical method of categorization within the platform. For use with the API each Matrix Item is given a unique value, known as a Matrix Code, set against it and based on the type of matrix to identify that particular matrix item from all the others available to the tenant. 
 
 # Matrix Types
 The types of matrix supported by the platform can be returned via the _/matrices/{tenant}_ method. The values of this method can be used to feed into the next method to get the content of the matrix. The matrices in use by a tenant vary depending on their specific configuration. The table below details all the types of matrix in the Urgent platform, and those in bold would be used by the majority of tenants.
