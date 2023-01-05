@@ -57,11 +57,66 @@ The following details the minimum information required to create an asset in the
 }
 ```
 
+## Response Examples
+### Success Example
+Indicates that the asset was successfully created.
+```js
+{
+    "AssetIdentifier": "4FB66F26-FA33-4E32-A551-4666D51F31A0",
+    "Messages": null
+}
+```
+
+### Failure Example
+Indicates that the asset was not created.
+```js
+{
+    "AssetIdentifier": null,
+    "Messages": [
+        {
+            "Key": "BrokenRule_Site_NotFound",
+            "Value": "The specified site was not found"
+        },
+        {
+            "Key": "BrokenRule_Matrix_Find_NotFound",
+            "Value": "No matrix found with this code"
+        }
+    ]
+}
+```
+
+
 # Update Assets
 
 _/assets/{tenant}/{assetIdentifier}_
 
 The body of the Update Assets method uses the same body as the Create Asset method, however the _assetIdentifier_ variable should be replaced with the Asset Identifier (returned on successful creation of an asset or via the [Read Assets](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Assets#read-assets) response) of the asset you are updating. When updating an Asset *all* fields are required in the body of the request.
+
+## Response Examples
+### Success Example
+Indicates that the asset was successfully updated.
+```js
+{
+    "Messages": null
+}
+```
+
+### Failure Example
+Indicates that the asset was not updated.
+```js
+{
+    "Messages": [
+        {
+            "Key": "BrokenRule_Site_NotFound",
+            "Value": "The specified site was not found"
+        },
+        {
+            "Key": "BrokenRule_Matrix_Find_NotFound",
+            "Value": "No matrix found with this code"
+        }
+    ]
+}
+```
 
 # Move Assets
 
@@ -77,6 +132,28 @@ To move an asset between sites the _assetIdentifier_ variable should be replaced
 }
 ```
 
+## Response Examples
+### Success Example
+Indicates that the asset was successfully moved.
+```js
+{
+    "Messages": null
+}
+```
+
+### Failure Example
+Indicates that the asset was not moved.
+```js
+{
+    "Messages": [
+        {
+            "Key": "BrokenRule_Site_NotFound",
+            "Value": "The specified site was not found"
+        }
+    ]
+}
+```
+
 # Write Off Assets
 
 _/assets/{tenant}/{assetIdentifier}/writeoff_
@@ -87,6 +164,28 @@ To write off an asset the _assetIdentifier_ variable should be replaced with the
 ```js
 {
     "Note": "Asset is no longer in use"
+}
+```
+
+## Response Examples
+### Success Example
+Indicates that the asset was successfully written off.
+```js
+{
+    "Messages": null
+}
+```
+
+### Failure Example
+Indicates that the asset was not written off.
+```js
+{
+    "Messages": [
+        {
+            "Key": "BrokenRule_Asset_AssetNotFound",
+            "Value": "The specified asset was not found"
+        }
+    ]
 }
 ```
 
