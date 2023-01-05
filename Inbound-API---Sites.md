@@ -103,7 +103,7 @@ This method allows you to create a new Site in the Urgent system.
 
 _/sites/{tenant}/{siteidentifier}_
 
-The body of the Update Site method uses the same boy as the Create Site method, however the _siteIdentifier_ variable should be replaced with the Site Code of the site you are updating.
+The body of the Update Site method uses the same body as the Create Site method, however the _siteIdentifier_ variable should be replaced with the Site Code of the site you are updating.
 
 # Delete Site
 
