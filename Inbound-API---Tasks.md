@@ -362,6 +362,7 @@ The response object will then contain a DocumentIdentifier which should be used 
 | FileMetadata[].Bytesize| Document size in bytes                                                                                                              	|
 | FileMetadata[].Mimetype| Document Mimetype                                                                                                              	|
 
+## Response Examples
 ### Failure Example
 Indicates that the quote was not created.
 ```js
@@ -414,6 +415,7 @@ If the instruction has assets associated with it then you must provide a result 
 | Instructions[].Assets[].Result             	| The result of the inspection for the instruction.                                                                                                                     	|
 | Instructions[].Assets[].Note               	| Any notes for the inspection                                                                                                                                          	|
 
+## Response Examples
 ### Failure Example
 Indicates that the inspection was was not updated.
 ```js
