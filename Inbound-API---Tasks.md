@@ -317,6 +317,20 @@ When searching for tasks all properties are optional, but at least one must be s
 | EndIndex               	| Zero-based pagination of tasks, a max of 100 results are returned at once. If no Start or End Index are supplied a single record will be returned.                                                                                                                                                                                            	|
 | ScheduledTaskTemplateNames[]  | A list of scheduled task template names to search for                                                                                                                                                                                           	|
 
+# Read Task Notes
+
+_/task/{tenant}/{identifier}/notes_
+
+This method returns the list of Notes logged against a Task.
+| Path                                       	| Notes                                                                                                                                                                 	|
+|--------------------------------------------	|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
+| Notes[]              	|  A list of all notes visible to the user for the Task                                                                                         	|
+| Notes[].NoteIdentifier              	|  A GUID value identifying this specific note in the system.                                                                                         	|
+| Notes[].Text |  The note itself                                                                                         	|
+| Notes[].DateTimeCreatedUtc |  The date and time the Note was created in system in Coordinated Universal Time.                                                                                         	|
+| Notes[].Author|  Username of the author of the note.                                                                                         	|
+
+
 # Task Quotes
 
 _/task/{tenant}/{identifier}/quote_
