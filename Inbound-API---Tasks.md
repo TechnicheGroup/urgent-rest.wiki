@@ -82,7 +82,7 @@ Indicates that the task was not created.
 }
 ```
 ### Success Example
-Indicates that the task was sucessfully created and dispatched.
+Indicates that the task was successfully created and dispatched.
 ```js
 {
   "Messages": [],
@@ -362,6 +362,37 @@ The response object will then contain a DocumentIdentifier which should be used 
 | FileMetadata[].Bytesize| Document size in bytes                                                                                                              	|
 | FileMetadata[].Mimetype| Document Mimetype                                                                                                              	|
 
+### Failure Example
+Indicates that the quote was not created.
+```js
+{
+    "DocumentIdentifier": null,
+    "Messages": [
+        {
+            "Key": "BrokenRule_TaskQuote_InvalidAmount",
+            "Value": "The amount you supplied for the Quote is invalid"
+        }
+    ]
+}
+```
+### Success Example (no document)
+Indicates that the quote was successfully created.
+```js
+{
+    "DocumentIdentifier": null,
+    "Messages": null
+}
+```
+
+### Success Example (with document)
+Indicates that the quote was successfully created.
+```js
+{
+    "DocumentIdentifier": "ABF372EC-10FC-416F-AF60-FEC7831A1BA8",
+    "Messages": null
+}
+```
+
 # Task Inspections
 
 _/task/{tenant}/{identifier}/inspection_
@@ -382,6 +413,26 @@ If the instruction has assets associated with it then you must provide a result 
 | Instructions[].Assets[].AssetIdentifier    	| The GUID of the asset                                                                                                                                                 	|
 | Instructions[].Assets[].Result             	| The result of the inspection for the instruction.                                                                                                                     	|
 | Instructions[].Assets[].Note               	| Any notes for the inspection                                                                                                                                          	|
+
+### Failure Example
+Indicates that the inspection was was not updated.
+```js
+{
+    "Messages": [
+        {
+            "Key": "BrokenRule_TaskInspection_InvalidResult",
+            "Value": "The inspection result was not recognised"
+        }
+    ]
+}
+```
+### Success Example
+Indicates that the inspection was successfully updated.
+```js
+{
+    "Messages": null
+}
+```
 
 # Add Note
 
