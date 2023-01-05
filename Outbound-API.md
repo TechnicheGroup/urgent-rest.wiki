@@ -5,11 +5,15 @@ The Urgent platform also communciates outbound to send details of four operation
 * Task Chased
 * Task Changed
 
+![List of Outbound API fields](https://github.com/TechnicheGroup/urgent-rest/blob/main/wiki-content/authorization/APIEndpoints.png)
+
 # Endpoint Configuration
 The endpoint for each method is configured in the user's profile in the API tab.
+![API tab on User Profile](https://github.com/TechnicheGroup/urgent-rest/blob/main/wiki-content/authorization/APITab.png)
 
 # Authentication
 The same HMAC digest format, tokens and secrets will be used when sending API requests to the end users. If you do not want to use the digest system you must still provide a dummy token and secret otherwise the system will not work.
+![API Token and Secret for Outbound API requests](https://github.com/TechnicheGroup/urgent-rest/blob/main/wiki-content/authorization/APITokeSecretpng.png)
 
 # SSL Certificates
 All endpoints must be SSL secured. They must be a valid, trusted certificate. The following items will be checked:
