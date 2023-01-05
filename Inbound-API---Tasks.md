@@ -344,7 +344,7 @@ This method returns the Status history of a Task.
 | History[].DateTimeCreatedUtc |  The date and time the Note was created in system in Coordinated Universal Time.                                                                                         	|
 
 
-# Task Quotes
+# Add Task Quote
 
 _/task/{tenant}/{identifier}/quote_
 
@@ -393,7 +393,7 @@ Indicates that the quote was successfully created.
 }
 ```
 
-# Task Inspections
+# Update Task Inspection
 
 _/task/{tenant}/{identifier}/inspection_
 
