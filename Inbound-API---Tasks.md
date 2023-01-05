@@ -1,4 +1,7 @@
 # Create Task
+
+_/tasks/{tenant}_
+
 These notes go alongside the swagger definition to help the user determine the value of fields to submit
 | Property           	| Notes                                                                                                                                                                                                     	|
 |--------------------	|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
@@ -103,6 +106,10 @@ Indicates that the task was successfully created but was not automatically dispa
 
 # Change Task Status
 
+_/task/{tenant}/{identifier}/status_
+
+This method allows you to update the Status of a given Task.
+
 | Property                	| Notes                                                                                                                                                                                                	|
 |-------------------------	|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
 | StatusName              	| The name of the status to transition to. It must be a valid destination   status from the current status.                                                                                            	|
@@ -170,6 +177,11 @@ The following request shows all properties that can be used to change the status
 ```
 
 # Read Task
+
+_/tasks/{tasktype}/{tenant}/{taskreference}_
+
+This method allows you to return the full details of a single Task within the system. The _tasktype_ variable is one of either _Reactive_ or _Scheduled_.
+
 Details on each of the properties that can be returned when reading a task via the REST API
 
 | Path                                           	| Notes                                                                                                                                                                                                                    	|
@@ -277,6 +289,9 @@ Details on each of the properties that can be returned when reading a task via t
 | PossibleTaskResolutionRemedies[].Text (V29)           | Text of the possible Task Resolution Remedy matrix item
 
 # Search Tasks
+
+_/tasks/{tenant}/searches_
+
 When searching for tasks all properties are optional, but at least one must be supplied.
 
 | Path                   	| Notes                                                                                                                                                                                                                                                                	|
@@ -298,18 +313,31 @@ When searching for tasks all properties are optional, but at least one must be s
 | TaskType               	| The type of task to search for, either reactive or scheduled                                                                                                                                                                                                         	|
 | Workflows[]            	| A list of workflow names to search for.                                                                                                                                                                                                                              	|
 | IncludeHistoricalTasks 	| Boolean. After a certain amount of time, typically 90 days after   completion, completed tasks are not returned in search results unless this   flag is set to true. For open tasks and work in progress, this flag should be   set to false for better performance. 	|
-| StartIndex             	| zero-based pagination of tasks, a max of 100 results are returned at once                                                                                                                                                                                            	|
-| EndIndex               	| zero-based pagination of tasks, a max of 100 results are returned at once                                                                                                                                                                                            	|
+| StartIndex             	| Zero-based pagination of tasks, a max of 100 results are returned at once. If no Start or End Index are supplied a single record will be returned.                                                                                                                                                                                            	|
+| EndIndex               	| Zero-based pagination of tasks, a max of 100 results are returned at once. If no Start or End Index are supplied a single record will be returned.                                                                                                                                                                                            	|
 | ScheduledTaskTemplateNames[]  | A list of scheduled task template names to search for                                                                                                                                                                                           	|
 
 # Task Quotes
+
+_/task/{tenant}/{identifier}/quote_
 
 Quotes are submitted in a two-stage process from any status that is marked as _IsEligibleForQuotation_ in the workflow.
 The _AmountNet_ and _Notes_ properties are mandatory, and if a document is to be uploaded then the metadata should be populated too.
 
 The response object will then contain a DocumentIdentifier which should be used with the [Document Actions](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Documents) to upload the actual document.
 
+| Path                                       	| Notes                                                                                                                                                                 	|
+|--------------------------------------------	|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
+| AmountNet              	| The value you want to add as the Quote as a two decimal places value                                                                                                              	|
+| Notes| Any notes you want to add alongside the quote                                                                                                              	|
+| FileMetadata[] | The meta data of any documents you want to upload alongside the quote.                                                                                                              	|
+| FileMetadata[].FileName | Document filename                                                                                                              	|
+| FileMetadata[].Bytesize| Document size in bytes                                                                                                              	|
+| FileMetadata[].Mimetype| Document Mimetype                                                                                                              	|
+
 # Task Inspections
+
+_/task/{tenant}/{identifier}/inspection_
 
 Scheduled Task Inspections can only be updated when the supplier user is on site, typically from an Attended or Arrived status.
 If the instruction has assets associated with it then you must provide a result for each one and are not required to provide one for the instruction as a whole.
@@ -318,7 +346,7 @@ If the instruction has assets associated with it then you must provide a result 
 |--------------------------------------------	|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
 | Operation                                  	| The operation, either "skip" to skip the inspection, if the   workflow allows, "draft" to save the inspection as a work in   progress,  or "submit" if it   is final. Some inspections will not allow you to skip them.	|
 | Instructions[]                             	| List of Scheduled Task Instructions to update                                                                                                                         	|
-| Instructions[].Name                        	| The name of the scheued task instruction you are inspecting                                                                                                           	|
+| Instructions[].Name                        	| The name of the scheduled task instruction you are inspecting                                                                                                           	|
 | Instructions[].Result                      	| The result of the inspection for the instruction.                                                                                                                     	|
 | Instructions[].RemedialTask                	| Information about a remedial task that should be created if the   inspection fails.                                                                                   	|
 | Instructions[].RemedialTask.MatrixItemCode 	| The reactive matrix item code that should be used for an remedial task                                                                                                	|
@@ -329,7 +357,14 @@ If the instruction has assets associated with it then you must provide a result 
 | Instructions[].Assets[].Note               	| Any notes for the inspection                                                                                                                                          	|
 
 # Add Note
+
+_/task/{tenant}/{identifier}/notes_
+
 Adding a note to a task is simple. These notes go alongside the Swagger documentation.
+
+| Path                                       	| Notes                                                                                                                                                                 	|
+|--------------------------------------------	|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
+| Note               	| The note you wish to add                                                                                                               	|
 
 ## Response Examples
 
@@ -353,6 +388,10 @@ Adding a note to a task is simple. These notes go alongside the Swagger document
 ```
 
 # Change Task Service Level
+
+_/task/{tenant}/{identifier}/servicelevel_
+
+This method allows the user to update the Service Level Agreement or SLA of a give Task.
 
 | Property                	| Notes                                                                                                                                                                                                	|
 |-------------------------	|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
@@ -380,6 +419,11 @@ Adding a note to a task is simple. These notes go alongside the Swagger document
 
 # Change Task Supplier
 
+_/task/{tenant}/{identifier}/supplier_
+
+This method allows the user to change the Supplier assigned to complete the Task.
+
+
 | Property                	| Notes                                                                                                                                                                                                	|
 |-------------------------	|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
 | Supplier| The name of the Supplier that you want to assign to the task. |
@@ -404,7 +448,9 @@ Adding a note to a task is simple. These notes go alongside the Swagger document
 
 # Chase Task (V30)
 
-Chasing a Task is simple. These notes go alongside the other details in the Swagger documentation.
+_/task/{tenant}/{identifier}/chase_
+
+This method allows a user to Chase a task if the Supplier is behind in dealing with it.
 
 | Property                	| Notes                                                                                                                                                                                                	|
 |-------------------------	|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
