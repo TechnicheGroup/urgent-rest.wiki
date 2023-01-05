@@ -61,7 +61,7 @@ The following details the minimum information required to create an asset in the
 
 _/assets/{tenant}/{assetIdentifier}_
 
-The body of the Update Assets method uses the same body as the Create Asset method, however the _assetIdentifier_ variable should be replaced with the Asset Identifier (returned on successful creation of an asset or via the Read Assets response) of the asset you are updating. When updating an Asset *all* fields are required in the body of the request.
+The body of the Update Assets method uses the same body as the Create Asset method, however the _assetIdentifier_ variable should be replaced with the Asset Identifier (returned on successful creation of an asset or via the [Read Assets](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Assets#read-assets) response) of the asset you are updating. When updating an Asset *all* fields are required in the body of the request.
 
 # Move Assets
 
