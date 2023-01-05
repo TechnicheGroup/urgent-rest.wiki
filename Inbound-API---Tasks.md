@@ -330,6 +330,19 @@ This method returns the list of Notes logged against a Task.
 | Notes[].DateTimeCreatedUtc |  The date and time the Note was created in system in Coordinated Universal Time.                                                                                         	|
 | Notes[].Author|  Username of the author of the note.                                                                                         	|
 
+# Read Task Status History
+
+_/task/{tenant}/{identifier}/history_
+
+This method returns the Status history of a Task.
+
+| Path                                       	| Notes                                                                                                                                                                 	|
+|--------------------------------------------	|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
+| History[]              	|  A list of all Status values the Task has been through.                                                                                         	|
+| History[].Name              	|  The Status Name in the users local language                                                                                         	|
+| History[].Type |  The Status Type of either New, Open, Closed or Cancelled.                                                                                        	|
+| History[].DateTimeCreatedUtc |  The date and time the Note was created in system in Coordinated Universal Time.                                                                                         	|
+
 
 # Task Quotes
 
