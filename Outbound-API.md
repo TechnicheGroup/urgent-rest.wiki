@@ -1,9 +1,9 @@
-The Urgent platform also communciates outbound to send details of four operations that occur within it, these are:
-* Task Created
-* Task Status Changed
-* Task Note Added
-* Task Chased
-* Task Changed
+The Urgent platform also communicates outbound to send details of four operations that occur within it, these are:
+* [Task Created](https://github.com/TechnicheGroup/urgent-rest/wiki/Outbound-API#task-created)
+* [Task Status Changed](https://github.com/TechnicheGroup/urgent-rest/wiki/Outbound-API#task-status-changed)
+* [task Note Added](https://github.com/TechnicheGroup/urgent-rest/wiki/Outbound-API#task-note-added)
+* [Task Chased](https://github.com/TechnicheGroup/urgent-rest/wiki/Outbound-API#task-chased)
+* [Task Changed](https://github.com/TechnicheGroup/urgent-rest/wiki/Outbound-API#task-changed)
 
 ![List of Outbound API fields](https://github.com/TechnicheGroup/urgent-rest/blob/main/wiki-content/authorization/APIEndpoints.png)
 
@@ -35,7 +35,7 @@ The receiving service should reply with an HTTP 200 status code with a blank (no
 
 # Error Handling
 
-Should a response be returned that does not meet the above criteria the request will be made repeatedly at regular intervals until a threshold is reached. after which the message is deemed a terminal failure and will be not retried. Instead, if the relevant user has the Email Failures flag set in their user profile and they have an email address set, the JSON will be emailed to the user along with the message returned by their server. It will not be possible to requeue the notifications, the user must use the JSON provided to manually update the receiving system.
+Should a response be returned that does not meet the above criteria the request will be made repeatedly at regular intervals until a threshold is reached. after which the message is deemed a terminal failure and will be not retried. Instead, if the relevant user has the Email Failures flag set in their user profile and they have an email address set, the JSON will be emailed to the user along with the message returned by their server. It will not be possible to re-queue the notifications, the user must use the JSON provided to manually update the receiving system.
 
 # Methods
 ## Task Created
@@ -48,7 +48,7 @@ The JSON response from the Read Task API will be sent.
 
 
 ## Task Status Changed
-Purpose: Notifiy a user when a task's status has been changed.
+Purpose: Notify a user when a task's status has been changed.
 Method: PUT
 
 ### Request
