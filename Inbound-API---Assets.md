@@ -181,7 +181,7 @@ The Asset Model method returns a list of available Models for the given [Asset M
 
 _/assets/assetmanufacturers/{tenant}_
 
-The Asset Manufacturers method returns a list of available Manufacturers and associated Models for the given tenant.
+The Asset Manufacturers method returns a list of available Manufacturers for the given tenant.
 
 
 ## Example Response
