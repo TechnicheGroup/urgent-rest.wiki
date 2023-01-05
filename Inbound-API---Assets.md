@@ -1,10 +1,13 @@
 # Create Assets
+
+_/assets/{tenant}_
+
 The following details the properties available when creating an asset. Note that many of them are optional. Due to the Asset Tag Number being optional, the response returns a GUID which is used to identify the asset in other parts of the API, such as Scheduled Tasks Inspections and Reactive Tasks.
 
 | Path                     	| Notes                                                                                                                                                                                                                                                                               	|
 |--------------------------	|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
-| SiteCode                 	| The site code to attached the asset to. See Sites for more info.                                                                                                                                                                                                                    	|
-| MatrixCode               	| The asset matrix item code used to categorize the asset. See Matrix for   more info.                                                                                                                                                                                                	|
+| SiteCode                 	| The [Site Code](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Sites#create-site) to attached the asset to. See Sites for more info.                                                                                                                                                                                                                    	|
+| MatrixCode               	| The asset matrix code used to categorize the asset. See [Matrix By Type](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Matrix#read-all-matrices-by-tenant-by-type) on how to get this code.                                                                                                                                                                                               	|
 | Manufacturer             	| The asset manufacturer. Must already exist in the system. See   Manufacturer methods for more info                                                                                                                                                                                  	|
 | Model                    	| The asset model. Must already exist in the system. See Model methods for   more info.                                                                                                                                                                                               	|
 | SerialNumber             	| The asset's serial number. Optional                                                                                                                                                                                                                                                 	|
@@ -25,7 +28,7 @@ The following details the properties available when creating an asset. Note that
 | LocationDetail           	| Free text detail on the asset's location                                                                                                                                                                                                                                            	|
 | Status                   	| The asset's status. One of the Asset Status reference list   options. See References for more info. Optional                                                                                                                                                                        	|
 | MaintenanceProvider      	| The asset's maintenance provider. One of the Asset Maintenance   Provider reference list options. See References for more info. Optional                                                                                                                                            	|
-| ServiceCompany           	| Ths asset's Service Company. Must already exist in the system.   Optional                                                                                                                                                                                                           	|
+| ServiceCompany           	| The asset's Service Company. Must already exist in the system.   Optional                                                                                                                                                                                                           	|
 | SellerCompany            	| The asset's seller company. Must already exist in the system.   Optional                                                                                                                                                                                                            	|
 | Warranty                 	| Information about the asset's warranty.                                                                                                                                                                                                                                             	|
 | Warranty.Company         	| The provider of the repairs when under warranty. Must already   exist in the system. If the asset is under warranty and the company is   associated with a maintenance supplier then the task will be dispatched them   them instead of the normally-assigned maintenance supplier. 	|
@@ -53,8 +56,45 @@ The following details the minimum information required to create an asset in the
   "Model": "AC001/X"
 }
 ```
+
+# Update Assets
+
+_/assets/{tenant}/{assetIdentifier}_
+
+The body of the Update Assets method uses the same body as the Create Asset method, however the _assetIdentifier_ variable should be replaced with the Asset Identifier (returned on successful creation of an asset or via the Read Assets response) of the asset you are updating.
+
+# Move Assets
+
+_/assets/{tenant}/{assetIdentifier}/move_
+
+To move an asset between sites the _assetIdentifier_ variable should be replaced with the Asset Identifier value of the asset you want to move and the body of the request should contain the [Site Code](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Sites#read-sites-by-tenant) of the Site you are moving the asset to and an optional note.
+
+## Example Request
+```js
+{
+    "SiteCode": "99999",
+    "Note": "Moving to correct site"
+}
+```
+
+# Write Off Assets
+
+_/assets/{tenant}/{assetIdentifier}/writeoff_
+
+To write off an asset the _assetIdentifier_ variable should be replaced with the Asset Identifier value of the asset you want to move and the body of the request should contain an optional note on why the asset is being written off.
+
+## Example Request
+```js
+{
+    "Note": "Asset is no longer in use"
+}
+```
+
 # Read Assets
-Details on each of the properties that can be returned when reading assets via the REST API for the site and matrix item
+
+_/assets/{tenant}/{site}/{matrixCode}_
+
+Assets are retrieved on a [Site](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Sites#read-sites-by-tenant) and [Matrix Code](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Matrix#read-all-matrices-by-tenant-by-type) basis with the Matrix Code allowing for partial searches. Details on each of the properties that can be returned when reading assets via the REST API for the site and matrix item.
 
 | Path                     	| Notes                                                                                                                                                                                                                                                                               	|
 |--------------------------	|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
@@ -98,3 +138,96 @@ Details on each of the properties that can be returned when reading assets via t
 | Document[].FolderPath | Folder path of the document |
 | Document[].FileSize | File size of the document |
 | Document[].DocumentCategories | Document categories of the document |
+
+
+# Read Asset Models
+
+_/assets/assetmodels/{tenant}/{matrixCode}_
+
+The Asset Model method returns a list of available Models for the given [Asset Matrix Code](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Matrix#read-all-matrices-by-tenant-by-type). This code when searching can be a partial code to retrieve all Models for a larger range.
+
+
+## Example Response
+```js
+{
+    "Models": [
+        {
+            "Model": "HP ENVY 6430e",
+            "Code": "6430e",
+            "AssetMatrixCodes": [
+                "01-01-01"
+            ],
+            "IsActive": true,
+            "Manufacturers": [
+                "Hewlett Packard"
+            ]
+        },
+        {
+            "Model": "PIXMA G1530",
+            "Code": "PIXMAG1530",
+            "AssetMatrixCodes": [
+                "01-01-01"
+            ],
+            "IsActive": true,
+            "Manufacturers": [
+                "Canon"
+            ]
+        }
+    ]
+}
+```
+
+# Read Asset Manufacturers
+
+_/assets/assetmanufacturers/{tenant}_
+
+The Asset Manufacturers method returns a list of available Manufacturers and associated Models for the given tenant.
+
+
+## Example Response
+```js
+{
+    "Manufacturers": [
+        "Canon",
+	"Hewlett Packard
+    ]
+}
+```
+
+# Read Asset Manufacturer and Model mappings
+
+_/assets/assetmanufacturerswithmodels/{tenant}_
+
+In Urgent the Manufacturers and Models are linked together so that you can only assign certain Models if you select the correct Manufacturer first. To get a list of these linking records use this method in conjunction with the Model and Manufacturer methods to determine which correct Model and Manufacturer you need to create or update an Asset.
+
+## Example Response
+```js
+{
+    "Manufacturers": [
+        {
+            "Manufacturer": " Hewlett Packard",
+            "Models": [
+                {
+                    "Model": "HP ENVY 6430e",
+                    "Code": "6430e",
+                    "AssetMatrixCodes": [
+                      "01-01-01"
+                    ]
+                }
+            ]
+        },
+        {
+            "Manufacturer": "Canon",
+            "Models": [
+                {
+                    "Model": "PIXMA G1530",
+                    "Code": "PIXMAG1530",
+                    "AssetMatrixCodes": [
+                       "01-01-01"
+                    ]
+                }
+            ]
+        }
+    ]
+}
+```
