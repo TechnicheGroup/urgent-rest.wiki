@@ -142,4 +142,4 @@ Purpose: Notify a user when a new task is changed via the Change Task process.
 
 Method: POST
 Request
-The JSON response from the Read Task API will be sent.
+The JSON response from the [Read Task](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Tasks#read-task) API will be sent.
