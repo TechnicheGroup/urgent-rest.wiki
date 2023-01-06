@@ -12,7 +12,7 @@ These notes go alongside the swagger definition to help the user determine the v
 | Lines[].LineType         | One of "labour", "labor", "materials",   "travel", "other"                                  |
 | Lines[].Quantity         | Decimal                                                                                     |
 | Lines[].UnitCost         | Net value of a single unit                                                                  |
-| Lines[].UnitType         | One of "each", "other"                                                                      |
+| Lines[].UnitType         | One of "each", "hour"                                                                      |
 | Lines[].TotalAmountNet   | Net value of the line                                                                       |
 | Lines[].TotalAmountGross | Gross value of the line                                                                     |
 | Lines[].TotalAmountTax   | Tax value of the line                                                                       |
