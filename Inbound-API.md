@@ -70,7 +70,7 @@ The following HTTP Status Codes are used by the API
 
 # Rate Limiting
 For the health of the platform rate limiting is enabled on the API, with each method having its own setting. An HTTP 429 status code and a Retry-After header (V33) specifying how long the lockout is, is returned if the user exceeds the rate limit.
-The limits are system-wide and cannot be amended or disabled for a specific user or tenant.
+The limits are tenant-wide and cannot be amended or disabled for a specific user.
 
 # Swagger
 Swagger UI is available for method and payload structure which can be accessed via the endpoint URL, which will be supplied to you by our support team.
