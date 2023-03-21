@@ -19,7 +19,7 @@ This method allows you to update the External Reference of a given Invoice.
 
 _/financial/{tenant}/{urgentId}/status_
 
-This method allows you to update the status of a given Invoice.
+This method allows you to update the status of a given Invoice which is currently in a closed status.
 
 | **Property** |                                                            **Notes**                                                            |
 |:------------:|:-------------------------------------------------------------------------------------------------------------------------------:|
