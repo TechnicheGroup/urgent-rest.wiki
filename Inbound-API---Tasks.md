@@ -117,8 +117,8 @@ This method allows you to update the Status of a given Task.
 | Note                    	| A comment to go along with the status change. This may be mandatory,   depending on the tenant's configuration.                                                                                      	|
 | TaskCompliance          	| Task Compliance Custom Fields to go along with the status change.  Only required if the status has Task Compliance questions assigned.                                                                                                                                 	|
 | AssetDowntime           	|      If the answer to the main question "IsAssetAvailable" for the Task is still FALSE and there are Asset Downtime questions available for the selected Status then this property is required.      
-| TaskResolutionCause (V29)      |      Specify the code of the Cause matrix item and any optional notes
-| TaskResolutionRemedy (V29)     |      Specify the code of the Remedy matrix item and any optional notes
+| TaskResolutionCause      |      Specify the code of the Cause matrix item and any optional notes
+| TaskResolutionRemedy     |      Specify the code of the Remedy matrix item and any optional notes
 | AssetConditionSurveyResponses[]                 | Array of Asset Condition Survey Responses
 | AssetConditionSurveyResponses.AssetIdentifier   | The Asset identifier from the list of assets from any Read Task output
 | AssetConditionSurveyResponses.OperationalCondition   | Text response from any of the Asset Condition group from the Asset Reference List output
@@ -277,16 +277,16 @@ Details on each of the properties that can be returned when reading a task via t
 | Scheduled.Window.StartDateTimeUtc              	| The date and time that the task cannot be started before                                                                                                                                                                 	|
 | Scheduled.Window.EndDateTimeUtc                	| The date and time that the task must be completed by                                                                                                                                                                     	
 | DocumentCategories[]                	                | List of document categories                                                                                                                                                                     	
-| TaskResolutionCause[].Name (V29)               	| Matrix name of the Task Resolution Cause matrix item                                                                                                                                                                     	
-| TaskResolutionCause[].Code (V29)              	| Code of the Task Resolution Cause matrix item                                                                                                                                                                     	
-| TaskResolutionCause[].Text (V29)               	| Matrix line text of the Task Resolution Cause matrix item                                                                                                                                                                     	
-| TaskResolutionRemedy[].Name (V29)             	| Matrix name of the Task Resolution Remedy matrix item                                                                                                                                                                     	
-| TaskResolutionRemedy[].Code (V29)             	| Code of the Task Resolution Remedy matrix item                                                                                                                                                                     	
-| TaskResolutionRemedy[].Text (V29)             	| Matrix line text of the Task Resolution Remedy matrix item                                                                                                                                                                     	
-| PossibleTaskResolutionCauses[].Code (V29)             | Code of the possible Task Resolution Cause matrix item
-| PossibleTaskResolutionCauses[].Text (V29)             | Text of the possible Task Resolution Cause matrix item
-| PossibleTaskResolutionRemedies[].Code (V29)           | Code of the possible Task Resolution Remedy matrix item
-| PossibleTaskResolutionRemedies[].Text (V29)           | Text of the possible Task Resolution Remedy matrix item
+| TaskResolutionCause[].Name               	| Matrix name of the Task Resolution Cause matrix item                                                                                                                                                                     	
+| TaskResolutionCause[].Code             	| Code of the Task Resolution Cause matrix item                                                                                                                                                                     	
+| TaskResolutionCause[].Text               	| Matrix line text of the Task Resolution Cause matrix item                                                                                                                                                                     	
+| TaskResolutionRemedy[].Name            	| Matrix name of the Task Resolution Remedy matrix item                                                                                                                                                                     	
+| TaskResolutionRemedy[].Code             	| Code of the Task Resolution Remedy matrix item                                                                                                                                                                     	
+| TaskResolutionRemedy[].Text             	| Matrix line text of the Task Resolution Remedy matrix item                                                                                                                                                                     	
+| PossibleTaskResolutionCauses[].Code             | Code of the possible Task Resolution Cause matrix item
+| PossibleTaskResolutionCauses[].Text            | Text of the possible Task Resolution Cause matrix item
+| PossibleTaskResolutionRemedies[].Code           | Code of the possible Task Resolution Remedy matrix item
+| PossibleTaskResolutionRemedies[].Text           | Text of the possible Task Resolution Remedy matrix item
 
 # Search Tasks
 
