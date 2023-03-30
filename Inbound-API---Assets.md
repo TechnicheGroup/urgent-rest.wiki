@@ -37,7 +37,7 @@ The following details the properties available when creating an asset. Note that
 | Warranty.PeriodUnit      	| The unit representing the asset's warranty. One of Day, Month   or Year                                                                                                                                                                                                             	|
 | Condition                	| The current operational condition of the asset. One of the Asset   Condition reference list options. See [References](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Reference-Lists#asset) for more info.                                                                                                                                                             	|
 | ConditionComment         	| Free text description of the asset's current conidition                                                                                                                                                                                                                             	|
-| Visual Condition  (V30)          | The current visual condition of the asset. One of the Asset Condition reference list options. See [References](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Reference-Lists#asset) for more info.                                                                                                                                                             	|
+| Visual Condition          | The current visual condition of the asset. One of the Asset Condition reference list options. See [References](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Reference-Lists#asset) for more info.                                                                                                                                                             	|
 | CustomFields[]           	| Custom Fields for the asset. Listing is determined by the output of the [Custom Field](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Custom-Fields#custom-fields) methods                                                                                                                                                                                                                                                       	|
 | CustomFields[].Name      	| The name of the custom field.                                                                                                                                                                                                                                                       	|
 | CustomFields[].Text      	| Ignored when creating or updating an asset                                                                                                                                                                                                                                          	|
@@ -222,10 +222,10 @@ Assets are retrieved on a [Site](https://github.com/TechnicheGroup/urgent-rest/w
 | SellerCompany | Asset's seller company |
 | Warranty | Warranty of the asset including the company and the period (e.g. 2 years) |
 | Condition | Operational Condition of the asset |
-| VisualCondition | Visual Condition of the asset (V30) |
+| VisualCondition | Visual Condition of the asset |
 | ConditionComments | Condition comments of the asset |
-| AssetDowntimeInHours (V30) | The total number of Hours the Asset has been flagged as being down (Unavailable to make sales) for its current lifespan. Combined with AssetDowntimeInMinutes to give an overall hh:mm total |
-| AssetDowntimeInMinutes (V30) | The total number of Minutes the Asset has been flagged as being down (Unavailable to make sales) for its current lifespan. Combined with AssetDowntimeInHours to give an overall hh:mm total |
+| AssetDowntimeInHours | The total number of Hours the Asset has been flagged as being down (Unavailable to make sales) for its current lifespan. Combined with AssetDowntimeInMinutes to give an overall hh:mm total |
+| AssetDowntimeInMinutes | The total number of Minutes the Asset has been flagged as being down (Unavailable to make sales) for its current lifespan. Combined with AssetDowntimeInHours to give an overall hh:mm total |
 | CustomFields[].Name | Name of the custom field |
 | CustomFields[].Text| Text of the custom field |
 | CustomFields[].Answer | Answer of the custom field |
