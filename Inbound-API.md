@@ -32,7 +32,7 @@ In this example the user is sending a request to read the working hours for the 
 | Parameter  	| Value                                	| Notes                                	|
 |------------	|--------------------------------------	|--------------------------------------	|
 | HTTP Verb  	| GET                                  	| Uppercase                            	|
-| HTTP URL   	| /rest/sites/workinghours/urgent%20si 	| Lowercase, including the tenant name 	|
+| HTTP URL   	| /rest/sites/workinghours/urgent%20si 	| Lowercase, including the tenant name, any control characters should be URI encoded 	|
 | Timestamp  	| 2021-03-10T14:23:23Z                 	| ISO-8601 standard in UTC             	|
 | API Token  	| c3f132d2-fdaa-4c8c-825d-b33482ffc195 	|                                      	|
 | API Secret 	| JKQby5i3bC4vr8PS0Rp7gk52vV6IBa       	|                                      	|
