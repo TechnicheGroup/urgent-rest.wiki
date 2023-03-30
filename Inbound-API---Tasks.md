@@ -119,13 +119,13 @@ This method allows you to update the Status of a given Task.
 | AssetDowntime           	|      If the answer to the main question "IsAssetAvailable" for the Task is still FALSE and there are Asset Downtime questions available for the selected Status then this property is required.      
 | TaskResolutionCause (V29)      |      Specify the code of the Cause matrix item and any optional notes
 | TaskResolutionRemedy (V29)     |      Specify the code of the Remedy matrix item and any optional notes
-| AssetConditionSurveyResponses[] (V30)                 | Array of Asset Condition Survey Responses
-| AssetConditionSurveyResponses.AssetIdentifier (V30)   | The Asset identifier from the list of assets from any Read Task output
-| AssetConditionSurveyResponses.OperationalCondition (V30)   | Text response from any of the Asset Condition group from the Asset Reference List output
-| AssetConditionSurveyResponses.VisualCondition (V30)   | Text response from any of the Asset Condition group from the Asset Reference List output
-| AssetConditionSurveyResponses.ConditionNotes (V30)   | Any notes to go along with the Condition updates
+| AssetConditionSurveyResponses[]                 | Array of Asset Condition Survey Responses
+| AssetConditionSurveyResponses.AssetIdentifier   | The Asset identifier from the list of assets from any Read Task output
+| AssetConditionSurveyResponses.OperationalCondition   | Text response from any of the Asset Condition group from the Asset Reference List output
+| AssetConditionSurveyResponses.VisualCondition   | Text response from any of the Asset Condition group from the Asset Reference List output
+| AssetConditionSurveyResponses.ConditionNotes  | Any notes to go along with the Condition updates
 
-If the Task Resolution Cause or Remedy feature (V29) has been turned on and the data hasn't been supplied, the request will be rejected with a broken rule.
+If the Task Resolution Cause or Remedy feature has been turned on and the data hasn't been supplied, the request will be rejected with a broken rule.
 
 ## Request Examples
 ### Minimum Request
@@ -230,8 +230,8 @@ Details on each of the properties that can be returned when reading a task via t
 | Assets[].Category                              	| Category of the asset                                                                                                                                                                                                    	|
 | Assets[].AssetIdentifier                       	| The GUID representing the asseet. Unique across the platform                                                                                                                                                             	|
 | Assets[].MatrixItemCode                        	| The asset's matrix item code that categorises it. Unique to the tenant.   See Matrix for more info.                                                                                                                      	|
-| AssetDowntimeInHours (V30)                        	        | The amount of time in Hours any Assets assigned to the task have been down for. Combined with AssetDowntimeInMinutes to give an overall hh:mm total |
-| AssetDowntimeInMinutes (V30)                        	        | The amount of time in Minutes any Assets assigned to the task have been down for. Combined with AssetDowntimeInMinutes to give an overall hh:mm total |
+| AssetDowntimeInHours                        	        | The amount of time in Hours any Assets assigned to the task have been down for. Combined with AssetDowntimeInMinutes to give an overall hh:mm total |
+| AssetDowntimeInMinutes                       	        | The amount of time in Minutes any Assets assigned to the task have been down for. Combined with AssetDowntimeInMinutes to give an overall hh:mm total |
 | CustomFields[]                                 	| Information about the custom fields associated with the task. See Custom   Fields for more info.                                                                                                                         	|
 | CustomFields[].Answer                          	| The current answer for the custom field                                                                                                                                                                                  	|
 | CustomFields[].DataType                        	| The data type for the custom field, see Custom Fields for more info.                                                                                                                                                     	|
@@ -526,7 +526,7 @@ This method allows the user to change the Supplier assigned to complete the Task
 }
 ```
 
-# Chase Task (V30)
+# Chase Task
 
 _/task/{tenant}/{identifier}/chase_
 
