@@ -288,6 +288,97 @@ Details on each of the properties that can be returned when reading a task via t
 | PossibleTaskResolutionRemedies[].Code           | Code of the possible Task Resolution Remedy matrix item
 | PossibleTaskResolutionRemedies[].Text           | Text of the possible Task Resolution Remedy matrix item
 
+
+## Response Example
+```js
+{
+    "DateTimeModifiedUtc": "2020-01-01T05:59:59",
+    "TaskIdentifier": "3E4F5568-B523-41E9-95D0-13A8C5E602B1",
+    "TaskReference": 123456,
+    "Tenant": "Urgent",
+    "ExternalIdentifier": null,
+    "InitiatorName": "Smith",
+    "Description": "One of the pumps has been broken due to a car running into it",
+    "Matrix": {
+        "Name": "Reactive",
+        "Code": "04-0A-01-05",
+        "Text": "Reactive > Fuel > Pumps > Broken"
+    },
+    "Chargeability": "Contract",
+    "Workflow": "Reactive",
+    "Type": "Reactive Tasks",
+    "Supplier": {
+        "Name": "Test Supplier 1",
+        "Code": "Test-001"
+    },
+    "Status": {
+        "Name": "Dispatched",
+        "Type": "Open",
+        "Destinations": [
+            "Declined",
+            "Controlled Release"
+        ],
+        "History": [
+            {
+                "Name": "New",
+                "Type": "New",
+                "DateTimeUtc": "2020-01-01T05:59:59"
+            },
+            {
+                "Name": "Dispatched",
+                "Type": "Open",
+                "DateTimeUtc": "2020-01-01T05:59:59"
+            }
+        ]
+    },
+    "Site": {
+        "Name": "Test Site (001)",
+        "SiteCode": "001"
+    },
+    "Notes": [],
+    "Assets": [],
+    "AssetDowntimeInHours": null,
+    "AssetDowntimeInMinutes": null,
+    "CustomFields": [
+        {
+            "Name": "CustomField1",
+            "Text": "Has the are abene made safe?",
+            "Answer": false,
+            "DataType": "Boolean",
+            "Parent": null
+        },
+        {
+            "Name": "CustomField2",
+            "Text": "Please indicate the condiation of the area on arrival",
+            "Answer": "",
+            "DataType": "Text",
+            "Parent": "CustomField1"
+        }
+    ],
+    "Documents": [],
+    "Reactive": {
+        "ServiceLevel": {
+            "Name": "Standard SLA",
+            "RespondByDateTimeUtc": "2020-01-01T05:59:59",
+            "CompleteByDateTimeUtc": "2020-01-04T06:59:59",
+            "IsRespondOverdue": false,
+            "IsCompleteOverdue": false
+        }
+    },
+    "Scheduled": {
+        "Template": null,
+        "InstructionSet": null,
+        "Instructions": null,
+        "Window": null
+    },
+    "DocumentCategories": [],
+    "TaskResolutionCause": null,
+    "TaskResolutionRemedy": null,
+    "PossibleTaskResolutionCauses": [],
+    "PossibleTaskResolutionRemedies": []
+}
+```
+
 # Search Tasks
 
 _/tasks/{tenant}/searches_
