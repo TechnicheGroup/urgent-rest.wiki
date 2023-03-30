@@ -64,7 +64,7 @@ Method: PUT
 | TaskCompliance[]            	| array    	|                      	| N         	|                                                                                              	|
 | TaskCompliance[]/Name       	| string   	| 250                  	| Y         	| Task Compliance question name                                                                	|
 | TaskCompliance[]/Answer     	| string   	| depends on data type 	| Y         	| String representation of the appropriate data type. List options are text in user’s language 	|
-| AssetDowntime/Reason        	| string   	| TBD                  	| N         	| Asset Downtime Reason in text                                                                	|
+| AssetDowntime/Reason        	| string   	| 255                  	| N         	| Asset Downtime Reason in text                                                                	|
 | AssetDowntime/IsAssetBackUp 	| boolean? 	|                      	| N         	| Only if the task’s Asset Available To Make Sales is false.                                   	|
 
 ### Example
