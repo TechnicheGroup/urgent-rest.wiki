@@ -25,4 +25,4 @@ This method allows you to get a singular Workflow if you know the name of the wo
 | Statuses[]  	| Destinations[]      	                | An array of status names that tasks in this status can transition to.                            	|
 | Statuses[]  	| IsTaskResolutionCauseEnabled          | If TRUE then the Task Resolution Cause information must be populated                            	|
 | Statuses[]  	| IsTaskResolutionRemedyEnabled         | If TRUE then the Task Resolution Remedy information must be populated                            	|
-| Statuses[]  	| UpdateAssetCondition (V30)            | If TRUE then the Asset Condition Survey information must be populated                            	|
+| Statuses[]  	| UpdateAssetCondition            | If TRUE then the Asset Condition Survey information must be populated                            	|
