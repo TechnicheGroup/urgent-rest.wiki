@@ -96,6 +96,21 @@ For failures, an HTTP 400 Bad Request status code is returned with details on th
 # Method Specific Responses
 The following methods do not adhere the common responses due to their need to supply identifiers.
 
+## Add Task
+If an Add Task request is successful then the Task Reference is returned along with any "open" broken rules indicating why the task has been created but potentially not moved into the status you'd normally expect.
+```js
+{
+    "Messages": [
+        {
+            "Key": "StateBrokenRule_InvalidUserGroup",
+            "Value": "Unable to update the incident status, invalid user group"
+        }
+    ],
+    "TaskReference": 123456,
+    "TaskIdentifier": "a83584a6-dc09-4b82-95fe-afeb008edcb0"
+}
+```
+
 ## Add Quote
 If document metadata is supplied when adding a quote then a document identifier will be returned to allow you to attach the document to the quote.
 ### Example Success
