@@ -98,6 +98,17 @@ The following methods do not adhere the common responses due to their need to su
 
 ## Add Task
 If an Add Task request is successful then the Task Reference is returned along with any "open" broken rules indicating why the task has been created but potentially not moved into the status you'd normally expect.
+
+### Example Success
+```js
+{
+    "Messages": null,
+    "TaskReference": 123456,
+    "TaskIdentifier": "a83584a6-dc09-4b82-95fe-afeb008edcb0"
+}
+```
+
+### Example Success - Task is created but with qualifier message
 ```js
 {
     "Messages": [
@@ -108,6 +119,20 @@ If an Add Task request is successful then the Task Reference is returned along w
     ],
     "TaskReference": 123456,
     "TaskIdentifier": "a83584a6-dc09-4b82-95fe-afeb008edcb0"
+}
+```
+
+### Example Failure
+```js
+{
+    "Messages": [
+        {
+            "Key": "StateBrokenRule_InvalidUserGroup",
+            "Value": "Unable to update the incident status, invalid user group"
+        }
+    ],
+    "TaskReference": null,
+    "TaskIdentifier": null
 }
 ```
 
