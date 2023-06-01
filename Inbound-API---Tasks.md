@@ -407,7 +407,7 @@ When searching for tasks all properties are optional, but at least one must be s
 | StartIndex             	| Zero-based pagination of tasks, a max of 100 results are returned at once. If no Start or End Index are supplied a single record will be returned.                                                                                                                                                                                            	|
 | EndIndex               	| Zero-based pagination of tasks, a max of 100 results are returned at once. If no Start or End Index are supplied a single record will be returned.                                                                                                                                                                                            	|
 | ScheduledTaskTemplateNames[]  | A list of scheduled task template names to search for                                                                                                                                                                                           	|
-| EligibleForInvoicing  | Optional boolean (true/false or exclude from search terms) to limit the search results to only those Tasks Eligible for Invoicing                                                                                                                	|
+| EligibleForInvoicing  | Optional boolean (true/false or exclude from search terms) to limit the search results to only those Tasks Eligible for Invoicing (V35)                                                                                                              	|
 
 # Read Task Notes
 
