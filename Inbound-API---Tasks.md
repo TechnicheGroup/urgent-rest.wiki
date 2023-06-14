@@ -355,7 +355,14 @@ Details on each of the properties that can be returned when reading a task via t
             "Parent": "CustomField1"
         }
     ],
-    "Documents": [],
+    "Documents": [
+        {
+          "DocumentIdentifier": "3570537b-4a9c-482f-a12b-9e2e1489603d",
+          "ByteSize": 6291456,
+          "Filename": "photo1.jpg",
+          "MimeType": "image/jpeg"
+        }
+      ],
     "Reactive": {
         "ServiceLevel": {
             "Name": "Standard SLA",
