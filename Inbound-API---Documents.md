@@ -19,7 +19,7 @@ The URL _type_ parameter must be one of _task_ or _quote_ and the _identifier_ p
 | MimeType           	| The file's Mime Type                                                                                                                                                                                       	|
 | FolderPath         	| Optional, if the destination has folders then the path can be specified   here, with each level separated by >. If not specified the file will be   uploaded into the root. Not applicable for Quotations. 	|
 | ByteSize           	| The size of the document in bytes. The maximum size is determined on a tenant-by-tenant basis, although all tenants support at least 10MB documents.                                                                                                                                                                          	|
-| DocumentCategories 	| The list of categories that should be applied to the document. See   Reference methods for more information. Not application for Quotations.                                                               	|
+| DocumentCategories 	| The list of categories that should be applied to the document. The categories can be read using the [Reference List](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Reference-Lists#reference-lists) endpoint and the document group. Most documents will require at least one category assigned however this is not application for Quotations.                                                               	|
 | Description 	| Optional, the file's description                                                               	|
 | ValidFrom | Optional, when the file is valid from
 
