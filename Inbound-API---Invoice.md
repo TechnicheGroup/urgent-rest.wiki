@@ -80,8 +80,6 @@ Indicates that the invoice was not created
 }
 ```
 
-
-
 # Search Invoices
 The following are search criteria that can be used to search for invoices in the Urgent platform. Search results are only returned for sites and suppliers that your user has access to.
 | Path                  | Notes                                                                                          |
@@ -98,3 +96,38 @@ The following are search criteria that can be used to search for invoices in the
 | Dates.ModifiedToUtc   | Search by the date the invoice was last modified in Urgent. Time is   adjusted to 23:59:59 UTC |
 | StartIndex            | Zero-based search index                                                                        |
 | EndIndex              | A max of 100 results can be returned.                                                          |
+
+
+# Change External Invoice Reference
+
+_/financial/{tenant}/{urgentId}/ExternalInvoiceReference_
+
+This method allows you to update the External Reference of a given Invoice.
+
+| **Property** |                        **Notes**                        |
+|:------------:|:-------------------------------------------------------:|
+| externalId   | The number for the external reference to be updated to. |
+
+## Request Example
+```js
+{
+  "externalId": 123456
+}
+```
+
+# Change Invoice Status
+
+_/financial/{tenant}/{urgentId}/status_
+
+This method allows you to update the status of a given Invoice which is currently in a closed status.
+
+| **Property** |                                                            **Notes**                                                            |
+|:------------:|:-------------------------------------------------------------------------------------------------------------------------------:|
+| status       | The name of the status to transition to. It must be a valid destination status from the current status and be of a closed type. |
+
+## Request Example
+```js
+{
+  "status": "Invoice Paid"
+}
+```
