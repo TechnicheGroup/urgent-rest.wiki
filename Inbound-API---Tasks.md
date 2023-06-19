@@ -653,3 +653,20 @@ This method allows a user to Chase a task if the Supplier is behind in dealing w
   }]
 }
 ```
+
+# Update Task Purchase Order
+
+_/task/{tenant}/{identifier}/purchase order_
+
+This method allows you to update the purchase order of a given task. Optionally, via a tenant setting, this will also update the purchase order of the associated invoice
+
+| **Property** |                                                            **Notes**                                                            |
+|:------------:|:-------------------------------------------------------------------------------------------------------------------------------:|
+| PurchaseOrderNumber       | The new purchase order number. To remove a purchase order number from a task this property should be submitted as blank |
+
+## Request Example
+```js
+{
+  "TCN-12345"
+}
+```
