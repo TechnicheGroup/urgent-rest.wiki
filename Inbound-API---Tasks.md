@@ -656,7 +656,7 @@ This method allows a user to Chase a task if the Supplier is behind in dealing w
 
 # Update Task Purchase Order
 
-_/task/{tenant}/{identifier}/purchase order_
+_/task/{tenant}/{identifier}/purchaseorder_
 
 This method allows you to update the purchase order of a given task. Optionally, via a tenant setting, this will also update the purchase order of the associated invoice
 
