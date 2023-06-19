@@ -667,6 +667,6 @@ This method allows you to update the purchase order of a given task. Optionally,
 ## Request Example
 ```js
 {
-  "TCN-12345"
+  "PurchaseOrderNumber" : "TCN-12345"
 }
 ```
