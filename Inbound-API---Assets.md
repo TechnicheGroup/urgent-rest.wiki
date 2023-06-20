@@ -1,6 +1,6 @@
 # Create Assets
 
-_/assets/{tenant}_
+POST _/assets/{tenant}_
 
 The following details the properties available when creating an asset. Note that many of them are optional. Due to the Asset Tag Number being optional, the response returns a GUID which is used to identify the asset in other parts of the API, such as Scheduled Tasks Inspections and Reactive Tasks.
 
@@ -88,7 +88,7 @@ Indicates that the asset was not created.
 
 # Update Assets
 
-_/assets/{tenant}/{assetIdentifier}_
+PUT _/assets/{tenant}/{assetIdentifier}_
 
 The body of the Update Assets method uses the same body as the Create Asset method, however the _assetIdentifier_ variable should be replaced with the Asset Identifier (returned on successful creation of an asset or via the [Read Assets](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Assets#read-assets) response) of the asset you are updating. When updating an Asset *all* fields are required in the body of the request.
 
@@ -120,7 +120,7 @@ Indicates that the asset was not updated.
 
 # Move Assets
 
-_/assets/{tenant}/{assetIdentifier}/move_
+PUT _/assets/{tenant}/{assetIdentifier}/move_
 
 To move an asset between sites the _assetIdentifier_ variable should be replaced with the Asset Identifier value of the asset you want to move and the body of the request should contain the [Site Code](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Sites#read-sites-by-tenant) of the Site you are moving the asset to and an optional note.
 
@@ -156,7 +156,7 @@ Indicates that the asset was not moved.
 
 # Write Off Assets
 
-_/assets/{tenant}/{assetIdentifier}/writeoff_
+PUT _/assets/{tenant}/{assetIdentifier}/writeoff_
 
 To write off an asset the _assetIdentifier_ variable should be replaced with the Asset Identifier value of the asset you want to move and the body of the request should contain an optional note on why the asset is being written off.
 
@@ -191,7 +191,7 @@ Indicates that the asset was not written off.
 
 # Read Assets
 
-_/assets/{tenant}/{site}/{matrixCode}_
+GET _/assets/{tenant}/{site}/{matrixCode}_
 
 Assets are retrieved on a [Site](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Sites#read-sites-by-tenant) and [Matrix Code](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Matrix#read-all-matrices-by-tenant-by-type) basis with the Matrix Code allowing for partial searches. Details on each of the properties that can be returned when reading assets via the REST API for the site and matrix item.
 
@@ -241,7 +241,7 @@ Assets are retrieved on a [Site](https://github.com/TechnicheGroup/urgent-rest/w
 
 # Read Asset Models
 
-_/assets/assetmodels/{tenant}/{matrixCode}_
+GET _/assets/assetmodels/{tenant}/{matrixCode}_
 
 The Asset Model method returns a list of available Models for the given [Asset Matrix Code](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Matrix#read-all-matrices-by-tenant-by-type). This code when searching can be a partial code to retrieve all Models for a larger range.
 
@@ -278,7 +278,7 @@ The Asset Model method returns a list of available Models for the given [Asset M
 
 # Read Asset Manufacturers
 
-_/assets/assetmanufacturers/{tenant}_
+GET _/assets/assetmanufacturers/{tenant}_
 
 The Asset Manufacturers method returns a list of available Manufacturers for the given tenant.
 
@@ -295,7 +295,7 @@ The Asset Manufacturers method returns a list of available Manufacturers for the
 
 # Read Asset Manufacturer and Model mappings
 
-_/assets/assetmanufacturerswithmodels/{tenant}_
+GET _/assets/assetmanufacturerswithmodels/{tenant}_
 
 In Urgent the Manufacturers and Models are linked together so that you can only assign certain Models if you select the correct Manufacturer first. To get a list of these linking records use this method in conjunction with the Model and Manufacturer methods to determine which correct Model and Manufacturer you need to create or update an Asset.
 
