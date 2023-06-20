@@ -2,7 +2,7 @@ These notes go alongside the Site swagger definitions to help the user determine
 
 # Create Site
 
-_/sites/{tenant}_
+POST _/sites/{tenant}_
 
 This method allows you to create a new Site in the Urgent system.
 
@@ -101,19 +101,19 @@ This method allows you to create a new Site in the Urgent system.
 
 # Update Site
 
-_/sites/{tenant}/{siteidentifier}_
+PUT _/sites/{tenant}/{siteidentifier}_
 
 The body of the Update Site method uses the same body as the Create Site method, however the _siteIdentifier_ variable should be replaced with the Site Code of the site you are updating.
 
 # Delete Site
 
-_/sites/{tenant}/{siteidentifier}_
+DELETE _/sites/{tenant}/{siteidentifier}_
 
 To delete a site use the SiteCode property as the _siteidentifier_ variable when submitting the request.
 
 # Read Sites by Tenant
 
-_/sites/{tenant}/{siteCode?}_
+GET _/sites/{tenant}/{siteCode?}_
 
 This method returns either a list of sites for a given Tenant or a single site if specified by the optional _siteCode_ variable.
 
@@ -149,7 +149,7 @@ This method returns either a list of sites for a given Tenant or a single site i
 
 # Read Working Hours
 
-_/sites/workinghours/{tenant}_
+GET _/sites/workinghours/{tenant}_
 
 In order to accurately calculate Service Levels the platform needs to know when the site is open. This method will read all the Working Hours defined for the tenant. Use the Name when Creating or Updating a site.
 There can be multiple _shifts_ per day. For example a site may be open from 09:00 until 12:00, closed for an hour for lunch and then open from 13:00 until 18:00.
@@ -217,7 +217,7 @@ Days are zero based starting on a Sunday.
 
 # Read Site Matrix Mappings
 
-_/sites/{tenant}/{siteCode}/matrixmappings_
+GET _/sites/{tenant}/{siteCode}/matrixmappings_
 
 This method will read all the reactive matrix mappings for a site. It will return two lists - one that shows the matrix codes for all items that are enabled for the site and one that shows the matrix codes for all items that are not enabled for site. The codes can be linked to the ones retrieved from the [Matrix By Type](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Matrix#read-all-matrices-by-tenant-by-type ) method to get the text assigned to the code.
 
