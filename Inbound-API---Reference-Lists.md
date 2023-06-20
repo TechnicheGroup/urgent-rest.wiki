@@ -1,6 +1,6 @@
 # Reference Lists
 
-_/reference/{tenant}/{group}_
+GET _/reference/{tenant}/{group}_
 
 Reference Lists are  lists of items that populate many of the dropdowns in Urgent. These notes go alongside the Swagger documentation.
 
