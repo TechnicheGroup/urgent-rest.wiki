@@ -1,6 +1,6 @@
 # Create Task
 
-_/tasks/{tenant}_
+POST _/tasks/{tenant}_
 
 These notes go alongside the swagger definition to help the user determine the value of fields to submit
 | Property           	| Notes                                                                                                                                                                                                     	|
@@ -106,7 +106,7 @@ Indicates that the task was successfully created but was not automatically dispa
 
 # Change Task Status
 
-_/task/{tenant}/{identifier}/status_
+PUT _/task/{tenant}/{identifier}/status_
 
 This method allows you to update the Status of a given Task.
 
@@ -178,7 +178,7 @@ The following request shows all properties that can be used to change the status
 
 # Read Task
 
-_/tasks/{tasktype}/{tenant}/{taskreference}_
+GET _/tasks/{tasktype}/{tenant}/{taskreference}_
 
 This method allows you to return the full details of a single Task within the system. The _tasktype_ variable is one of either _Reactive_ or _Scheduled_.
 
@@ -388,7 +388,7 @@ Details on each of the properties that can be returned when reading a task via t
 
 # Search Tasks
 
-_/tasks/{tenant}/searches_
+POST _/tasks/{tenant}/searches_
 
 When searching for tasks all properties are optional, but at least one must be supplied.
 
@@ -414,11 +414,11 @@ When searching for tasks all properties are optional, but at least one must be s
 | StartIndex             	| Zero-based pagination of tasks, a max of 100 results are returned at once. If no Start or End Index are supplied a single record will be returned.                                                                                                                                                                                            	|
 | EndIndex               	| Zero-based pagination of tasks, a max of 100 results are returned at once. If no Start or End Index are supplied a single record will be returned.                                                                                                                                                                                            	|
 | ScheduledTaskTemplateNames[]  | A list of scheduled task template names to search for                                                                                                                                                                                           	|
-| EligibleForInvoicing  | Optional boolean (true/false or exclude from search terms) to limit the search results to only those Tasks Eligible for Invoicing (V35)                                                                                                              	|
+| EligibleForInvoicing  | Optional boolean (true/false or exclude from search terms) to limit the search results to only those Tasks Eligible for Invoicing                                                                                                              	|
 
 # Read Task Notes
 
-_/task/{tenant}/{identifier}/notes_
+GET _/task/{tenant}/{identifier}/notes_
 
 This method returns the list of Notes logged against a Task.
 | Path                                       	| Notes                                                                                                                                                                 	|
@@ -431,7 +431,7 @@ This method returns the list of Notes logged against a Task.
 
 # Read Task Status History
 
-_/task/{tenant}/{identifier}/history_
+GET _/task/{tenant}/{identifier}/history_
 
 This method returns the Status history of a Task.
 
@@ -445,7 +445,7 @@ This method returns the Status history of a Task.
 
 # Add Task Quote
 
-_/task/{tenant}/{identifier}/quote_
+POST _/task/{tenant}/{identifier}/quote_
 
 Quotes are submitted in a two-stage process from any status that is marked as _IsEligibleForQuotation_ in the workflow.
 The _AmountNet_ and _Notes_ properties are mandatory, and if a document is to be uploaded then the metadata should be populated too.
@@ -495,7 +495,7 @@ Indicates that the quote was successfully created.
 
 # Update Task Inspection
 
-_/task/{tenant}/{identifier}/inspection_
+PUT _/task/{tenant}/{identifier}/inspection_
 
 Scheduled Task Inspections can only be updated when the supplier user is on site, typically from an Attended or Arrived status.
 If the instruction has assets associated with it then you must provide a result for each one and are not required to provide one for the instruction as a whole.
@@ -537,7 +537,7 @@ Indicates that the inspection was successfully updated.
 
 # Add Note
 
-_/task/{tenant}/{identifier}/notes_
+POST _/task/{tenant}/{identifier}/notes_
 
 Adding a note to a task is simple. These notes go alongside the Swagger documentation.
 
@@ -568,7 +568,7 @@ Adding a note to a task is simple. These notes go alongside the Swagger document
 
 # Change Task Service Level
 
-_/task/{tenant}/{identifier}/servicelevel_
+PUT _/task/{tenant}/{identifier}/servicelevel_
 
 This method allows the user to update the Service Level Agreement or SLA of a give Task.
 
@@ -598,7 +598,7 @@ This method allows the user to update the Service Level Agreement or SLA of a gi
 
 # Change Task Supplier
 
-_/task/{tenant}/{identifier}/supplier_
+PUT _/task/{tenant}/{identifier}/supplier_
 
 This method allows the user to change the Supplier assigned to complete the Task.
 
@@ -627,7 +627,7 @@ This method allows the user to change the Supplier assigned to complete the Task
 
 # Chase Task
 
-_/task/{tenant}/{identifier}/chase_
+POST _/task/{tenant}/{identifier}/chase_
 
 This method allows a user to Chase a task if the Supplier is behind in dealing with it.
 
@@ -656,7 +656,7 @@ This method allows a user to Chase a task if the Supplier is behind in dealing w
 
 # Update Task Purchase Order
 
-_/task/{tenant}/{identifier}/purchaseorder_
+PUT _/task/{tenant}/{identifier}/purchaseorder_
 
 This method allows you to update the purchase order of a given task. Optionally, via a tenant setting, this will also update the purchase order of the associated invoice
 
