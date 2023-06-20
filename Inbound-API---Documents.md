@@ -8,7 +8,7 @@ Documents are uploaded in a two-stage process.
 
 # Upload Document Metadata
 
-_/documents/{tenant}/{type}/{identifier}_ 
+POST _/documents/{tenant}/{type}/{identifier}_ 
 
 Details the properties used when adding document metadata to the platform.
 The URL _type_ parameter must be one of _task_ or _quote_ and the _identifier_ parameter is the task reference number.
@@ -76,6 +76,6 @@ A list of categories can be read using the [Reference List method passing in _do
 
 # Download Document
 
-_/documents/{tenant}/{documentIdentifier}_
+GET _/documents/{tenant}/{documentIdentifier}_
 
 This method downloads the binary of the specified document if you have the correct permissions. The _documentIdentifier_ variable is the identifying variable returned from the [Meta Data](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Documents#upload-document-metadata) stage of the document upload process.
