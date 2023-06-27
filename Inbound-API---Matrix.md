@@ -89,7 +89,7 @@ The optional includeInActive query string parameter is used to specify whether i
 
 
 # Read All Matrices by Tenant by Name
-GET _/matrices/{tenant}/{name}_
+GET _/matrices/{tenant}/{type}/{name}_
 
 If you know the exact name of the matrix you are after, in your local language, you can use this method to retrieve it and only it. This method returns the name and the active flag for the named matrix within a tenant, and for each item within the matrix, the text, a unique code and the active flag which is used throughout the platform, for example, when creating a reactive task. It is more targeted than the previous request allowing you to return and process less data.
 
