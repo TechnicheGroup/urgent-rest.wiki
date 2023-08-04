@@ -336,7 +336,30 @@ Details on each of the properties that can be returned when reading a task via t
         "SiteCode": "001"
     },
     "Notes": [],
-    "Assets": [],
+    "Assets": [{
+            "AssetTag": "TEST-01-01",
+            "SerialNumber": "SN-123456789",
+            "Model": "T-Model 01",
+            "Manufacturer": "Manufacturer 01",
+            "Description": "Test Assert for Examples",
+            "Location": "Forecourt",
+            "LocationDetail": null,
+            "Category": "Parts",
+            "AssetIdentifier": "845B3FB1-B4DA-493B-9B8E-281EC47BE6B7",
+            "MatrixItemCode": "01-11-06"
+        },
+        {
+            "AssetTag": "TEST-01-02",
+            "SerialNumber": "SN-987654321",
+            "Model": "T-Model 02",
+            "Manufacturer": "Manufacturer 01",
+            "Description": "Test Assert for Examples",
+            "Location": "Forecourt",
+            "LocationDetail": null,
+            "Category": "Parts",
+            "AssetIdentifier": "845B3FB1-B4DA-493B-9B8E-281EC47BE6B7",
+            "MatrixItemCode": "01-10-07"
+        }],
     "AssetDowntimeInHours": null,
     "AssetDowntimeInMinutes": null,
     "CustomFields": [
