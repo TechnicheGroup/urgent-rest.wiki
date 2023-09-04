@@ -69,7 +69,7 @@ The following HTTP Status Codes are used by the API
 | 405  	| Method Not Allowed 	| Using an incorrect HTTP Verb when accessing a method.        	|
 
 # Rate Limiting
-For the health of the platform rate limiting is enabled on the API, with each method having its own setting. An HTTP 429 status code and a Retry-After header (V33) specifying how long the lockout is, is returned if the user exceeds the rate limit.
+For the health of the platform rate limiting is enabled on the API, with each method having its own setting. An HTTP 429 status code and a Retry-After header specifying how long the lockout is, is returned if the user exceeds the rate limit.
 The limits are tenant-wide and cannot be amended or disabled for a specific user.
 
 # Swagger
