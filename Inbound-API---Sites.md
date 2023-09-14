@@ -146,6 +146,7 @@ This method returns either a list of sites for a given Tenant or a single site i
 | Notes[].Note          	| The text of the note                                                                                                                                                           	|
 | CustomFields[]        	| Custom fields for the Sites. See the Custom Field documentation for more   information.                                                                                        	|
 | WorkingHours          	| The name of the Operating Hours object that defines the site's opening   hours. See the [Working Hours](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Sites#read-working-hours) method                                                                   	|
+| IsActive          	| Is the site currently active or not? (V36.1)                                                                   	|
 
 # Read Working Hours
 
