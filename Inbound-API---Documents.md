@@ -11,13 +11,13 @@ Documents are uploaded in a two-stage process.
 POST _/documents/{tenant}/{type}/{identifier}_ 
 
 Details the properties used when adding document metadata to the platform.
-The URL _type_ parameter must be one of _task_ or _quote_ and the _identifier_ parameter is the task reference number.
+The URL _type_ parameter must be one of _task_, _site_ or _quote_ and the _identifier_ parameter is the task reference number.
 
 | Property           	| Notes                                                                                                                                                                                                      	|
 |--------------------	|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
 | Filename           	| The original name of the file.                                                                                                                                                                             	|
 | MimeType           	| The file's Mime Type                                                                                                                                                                                       	|
-| FolderPath         	| Optional, if the destination has folders then the path can be specified   here, with each level separated by >. If not specified the file will be   uploaded into the root. Not applicable for Quotations. 	|
+| FolderPath         	| Optional, if the destination has folders then the path can be specified   here, with each level separated by >. If not specified the file will be uploaded into the root. For a [Task](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Documents/_edit#tasks) path only the folders are required, for a [Site](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Documents#sites) it must begin with the Site Name. See examples below.  Not applicable for Quotations. All folder names can be found via the Web UI there is currently no method to retrieve them via the API. 	|
 | ByteSize           	| The size of the document in bytes. The maximum size is determined on a tenant-by-tenant basis, although all tenants support at least 10MB documents.                                                                                                                                                                          	|
 | DocumentCategories 	| The list of categories that should be applied to the document. The categories can be read using the [Reference List](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Reference-Lists#reference-lists) endpoint and the document group. Most documents will require at least one category assigned however this is not application for Quotations.                                                               	|
 | Description 	| Optional, the file's description                                                               	|
@@ -26,7 +26,7 @@ The URL _type_ parameter must be one of _task_ or _quote_ and the _identifier_ p
 
 ## Request Examples
 ### Quotations
-Added through the _/task/{tenant}/{identifier}/quotes_ method.
+Added through the _/task/{tenant}/{identifier}/quotes_ method. The Identifier is the Task Reference.
 ```js
 {
   "AmountNet": 1000,
@@ -42,12 +42,13 @@ Added through the _/task/{tenant}/{identifier}/quotes_ method.
 ```
 
 ### Tasks
-Added through the _/documents/{tenant}/task/{identifier}_ method.
+Added through the _/documents/{tenant}/task/{identifier}_ method. The Identifier is the Task Reference.
 ```js
 {
   "Filename": "IMG_3394.png",
   "MimeType": "image/png",
   "ByteSize": 351534,
+  "FolderPath": "Test Folder > Sub Folder",
   "DocumentCategories": [
     "General"
   ],
@@ -57,12 +58,13 @@ Added through the _/documents/{tenant}/task/{identifier}_ method.
 ```
 
 ### Sites
-Added through the _/documents/{tenant}/site/{identifier}_ method.
+Added through the _/documents/{tenant}/site/{identifier}_ method. The Identifier is the Site Code.
 ```js
 {
   "Filename": "IMG_3395.png",
   "MimeType": "image/png",
   "ByteSize": 351534,
+  "FolderPath": "Test Site Name > Test Folder > Sub Folder",
   "DocumentCategories": [
     "General"
   ],
