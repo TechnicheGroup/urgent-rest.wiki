@@ -9,7 +9,7 @@ The API supports JSON payloads and responses.
 The endpoints for the staging and production systems will be supplied to you depending on your user & tenant that you are connecting to.
 
 # Authentication & Authorization
-Authentication uses HMAC. Each API user has a [token and secret](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Token-and-Secret) associated to their account, this is submitted in a header after being hashed with several other items and converted to base64 to create a _digest_. The _digest_ is recomputed on the server side and if it matches, the user is authenticated and the process moves on to the _authorization_ stage.
+Authentication uses HMAC. Each API user has a [token and secret](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Token-and-Secret) associated to their account, this is submitted in a header after being hashed with several other items and converted to base64 to create a _digest_. The _digest_ is re-computed on the server side and if it matches, the user is authenticated and the process moves on to the _authorization_ stage.
 
 Our specific HMAC digest implementation will require the following elements:
 | Item                   	| Purpose                                                                                                                                                                   	| Notes                                                                                                                                                                                                                                                                                                           	|
@@ -19,7 +19,7 @@ Our specific HMAC digest implementation will require the following elements:
 | UTC Date & Time        	| Reduces the window in which the digest can be used in replay attacks. It is used in place of a  cryptographic nonce as it does not require us to maintain a list of  previously used nonces. 	| ISO-8601  format (yyyy-mm-ddThh:mm:ssZ). Requires that the server times are  accurate. There will be a grace window, which will be governed by a  setting. This increases the possibility that the method can be used in a  replay attack, but only within a small defined window, which is deemed  acceptable. 	|
 | The user's API secret. 	| Used as a component to identify the user.                                                                                                                                 	| [Rotated via the Urgent platform User Profile](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Token-and-Secret)                                                                                                                                                                                    	|
 
-The first three should be concatenated as a single string using UTF-8 with the "+" character as a seperator, and then hashed using HMAC-SHA256 with the API Secret as the key and base-64 encoded, which will create the digest.
+The first three should be concatenated as a single string using UTF-8 with the "+" character as a separator, and then hashed using HMAC-SHA256 with the API Secret as the key and base-64 encoded, which will create the digest.
 
 The following HTTP headers should be submitted in addition to the standard ones.
 | Header        	| Value                                                  	| Notes                                                                                                                                  	|
@@ -59,7 +59,7 @@ These examples are licensed under the MIT License and are provided "as is" witho
 
 # HTTP Status Codes.
 The following HTTP Status Codes are used by the API
-| Code 	| Meaning            	| Typicall reasons                                                        	|
+| Code 	| Meaning            	| Typical reasons                                                        	|
 |------	|--------------------	|--------------------------------------------------------------	|
 | 200  	| OK                 	| Success                                                      	|
 | 400  	| Bad Request        	| Data validation error, broken rules will have been returned. 	|
