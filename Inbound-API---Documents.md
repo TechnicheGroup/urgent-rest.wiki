@@ -75,6 +75,33 @@ Added through the _/documents/{tenant}/site/{identifier}_ method. The Identifier
 
 A list of categories can be read using the [Reference List method passing in _document_ as the _type_ parameter](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Reference-Lists#document)
 
+## Response Examples
+### Success
+```js
+{
+    "DocumentIdentifier": "75017e93-bfea-420a-90a6-b0bc00ac0011",
+    "Messages": []
+}
+```
+
+### Failure
+```js
+{
+    "DocumentIdentifier": null,
+    "Messages": [
+        {
+            "Key": "BrokenRule_DocumentLibrary_FileAlreadyExists",
+            "Value": "A document UrgentTaskDocument.docx already exists in this folder."
+        }
+    ]
+}
+```
+
+# Upload Document
+
+POST /documents/{tenant}/{identifier} 
+
+To upload the actual document you've received the meta data for before you must user the Document Identifier returned from the Meta Data endpoint in the URL as the {identifier} value. The Document itself must be sent as a Binary stream within the request body.
 
 # Download Document
 
