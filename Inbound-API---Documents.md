@@ -103,6 +103,26 @@ POST /documents/{tenant}/{identifier}
 
 To upload the actual document you've received the meta data for before you must user the Document Identifier returned from the Meta Data endpoint in the URL as the {identifier} value. The Document itself must be sent as a Binary stream within the request body.
 
+## Response Examples
+### Success
+```js
+{
+    "Messages": []
+}
+```
+
+### Failure
+```js
+{
+    "Messages": [
+        {
+            "Key": "BBrokenRule_DocumentLibrary_FileDoesntExist",
+            "Value": "The file does not exist"
+        }
+    ]
+}
+```
+
 # Download Document
 
 GET _/documents/{tenant}/{documentIdentifier}_
