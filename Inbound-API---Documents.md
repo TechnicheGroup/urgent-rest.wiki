@@ -116,7 +116,7 @@ To upload the actual document you've received the meta data for before you must 
 {
     "Messages": [
         {
-            "Key": "BBrokenRule_DocumentLibrary_FileDoesntExist",
+            "Key": "BrokenRule_DocumentLibrary_FileDoesntExist",
             "Value": "The file does not exist"
         }
     ]
