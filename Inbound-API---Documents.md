@@ -101,7 +101,7 @@ A list of categories can be read using the [Reference List method passing in _do
 
 POST /documents/{tenant}/{identifier} 
 
-To upload the actual document you've received the meta data for before you must user the Document Identifier returned from the Meta Data endpoint in the URL as the {identifier} value. The Document itself must be sent as a Binary stream within the request body.
+To upload the actual document you've received the meta data for before you must user the Document Identifier returned from the [Meta Data](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Documents#upload-document-metadata) endpoint in the URL as the {identifier} value. The Document itself must be sent as a Binary stream within the request body.
 
 ## Response Examples
 ### Success
