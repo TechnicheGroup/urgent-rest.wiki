@@ -330,3 +330,51 @@ In Urgent the Manufacturers and Models are linked together so that you can only 
     ]
 }
 ```
+
+# Create Asset Model
+
+POST _/assets/assetmodels/{tenant}_
+
+This method allows for the creation of an asset model as well as it's manufacturer mappings and matrix mappings. MatrixCodes and Manufacturers are both required fields, if either are left empty an error message will be returned.
+
+## Example Request
+```js
+{
+  "Name": "1.8m Wall Chiller",
+  "MatrixCodes": [
+    "04-04-01-A0",
+    "04-04-01-A1"
+  ],
+  "Manufacturers": [
+    "ACME Inc",
+    "FridgeCo"
+  ],
+  "Code": "WC-001"
+}
+```
+
+## Response Examples
+### Success Example
+Indicates that the asset model was successfully created.
+```js
+{
+    "Messages": null
+}
+```
+
+### Failure Example
+Indicates that the asset model was not created.
+```js
+{
+    "Messages": [
+        {
+            "Key": "BrokenRule_Asset_Model_RestAPI_InvalidMatrixCodes",
+            "Value": "One or more provided matrix codes are invalid"
+        },
+        {
+            "Key": "BrokenRule_Asset_Model_RestAPI_InvalidManufacturers",
+            "Value": "One or more provided manufacturers are invalid"
+        }
+    ]
+}
+```
