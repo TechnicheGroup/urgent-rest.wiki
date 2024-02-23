@@ -7,7 +7,8 @@ This method allows for the creation of a company, in Urgent a company can be one
 * AssetSeller
 * AssetServiceFirm
 
-## Example Minimum Request
+## Requests
+### Example Minimum Request
 ```js
 {
   "Name": "ACME Inc",
@@ -22,7 +23,7 @@ This method allows for the creation of a company, in Urgent a company can be one
 ```
 These properties are required and must be provided, in the case of CompanyTypes at least one type must be provided.
 
-## Example Full Request
+### Example Full Request
 ```js
 {
   "Name": "ACME Inc",
