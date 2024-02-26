@@ -1,5 +1,5 @@
 # Documents
-Currently documents can be uploaded for Tasks, Quotations/Estimates and Sites. Other types will follow in a future update.
+When using the Metadata endpoint the only document types that can be uploaded are those for Tasks, Quotations/Estimates and Sites. For Invoices the process is detailed in the [Create Invoice](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Invoice#create-invoice) section. Other types will follow in a future update.
 
 Documents are uploaded in a two-stage process.
 1. First the document's metadata is uploaded (file name, size, mime type, etc)
