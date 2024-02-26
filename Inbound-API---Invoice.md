@@ -3,7 +3,7 @@ POST _/invoices/{tenant}_
 
 This endpoint allows users to create Invoices for the Tasks that are in a status that allows for the Invoice process to proceed.
 
-Any successful documents provided in the Document property will have their details temorarily uploaded to the system and you will be provided with identifiers in return which will then allow you to upload the actual documents against the Invoice using the [Upload Document](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Documents#upload-document) process.
+Any successful documents provided in the Document property will have their details temporarily uploaded to the system and you will be provided with identifiers in return which will then allow you to upload the actual documents against the Invoice using the [Upload Document](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Documents#upload-document) process.
 
 | Path                     | Notes                                                                                       |
 |--------------------------|---------------------------------------------------------------------------------------------|
