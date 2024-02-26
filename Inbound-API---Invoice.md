@@ -1,11 +1,13 @@
 # Create Invoice
 POST _/invoices/{tenant}_
 
-These notes go alongside the swagger definition to help the user determine the value of fields to submit
+This endpoint allows users to create Invoices for the Tasks that are in a status that allows for the Invoice process to proceed.
+
+Any successful documents provided in the Document property will be uploaded to the system and you will be provided with identifiers in return which will then allow you to upload the actual documents against the Invoice using the [Upload Document](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Documents#upload-document) process.
 
 | Path                     | Notes                                                                                       |
 |--------------------------|---------------------------------------------------------------------------------------------|
-| PurchaseOrderNumber      | May be nmandatory depending on tenant configuration                                         |
+| PurchaseOrderNumber      | May be mandatory depending on tenant configuration                                         |
 | SupplierReference        | A supplier's reference for the invoice. Must be unique for that   contractor on that tenant |
 | SupplierName             | The name of the supplier. Must match the record in Urgent.                                  |
 | Lines[]                  | An array of lines in the invoice                                                            |
@@ -19,7 +21,7 @@ These notes go alongside the swagger definition to help the user determine the v
 | Lines[].TotalAmountGross | Gross value of the line                                                                     |
 | Lines[].TotalAmountTax   | Tax value of the line                                                                       |
 | Lines[].TaskReference    | Urgent task invoice, must be eligible to invoice for the current api user                   |
-| Documents[]              | An array of documents being uploaded. May be mandatory depending on   tenant configuration  |
+| Documents[]              | An array of documents being uploaded. May be mandatory depending on tenant configuration. Successful documents can be then uploaded using the [Upload Document](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Documents#upload-document) process and the provided identifier. These documents will then be present in the Invoice Documents tab.  |
 | Documents[].Filename     |                                                                                             |
 | Documents[].MimeType     |                                                                                             |
 | Documents[].ByteSize     |                                                                                             |
