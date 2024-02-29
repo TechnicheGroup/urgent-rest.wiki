@@ -24,7 +24,7 @@ These notes go alongside the swagger definition to help the user determine the v
 ## Request Examples
 ### Minimum Request
 
-The following request shows the minimum data required to create a task via the REST api. The _InitiatorName_, _SiteCode_, _Description_ and _MatrixItemCode_ properties are all that is required. The assignments rules engine in Urgent will then make the determination for the remainder of the properties. Please note that individual tenants may have differing requirements for the _CustomFields_ property.
+The following request shows the minimum data required to create a task via the REST API. The _InitiatorName_, _SiteCode_, _Description_ and _MatrixItemCode_ properties are all that is required. The assignments rules engine in Urgent will then make the determination for the remainder of the properties. Please note that individual tenants may have differing requirements for the _CustomFields_ property.
 Requests with this level of information could be made by a Site or Supplier user.
 
 ```js
@@ -37,7 +37,7 @@ Requests with this level of information could be made by a Site or Supplier user
 ```
 
 ### Full Request
-The following request shows all properties that can be used to create a task via the REST api.
+The following request shows all properties that can be used to create a task via the REST API.
 Requests with this level of information would usually be made by a Management user.
 
 ```js
@@ -196,7 +196,7 @@ Details on each of the properties that can be returned when reading a task via t
 | Matrix                                         	| Properties relating to the matrix item associated with the task                                                                                                                                                          	|
 | Matrix.Name                                    	| The name of the matrix                                                                                                                                                                                                   	|
 | Matrix.Code                                    	| The code of the matrix item, unique to the tenant                                                                                                                                                                        	|
-| Matrix.Text                                    	| The full text of the matrix item, unqiue to the tenant. For reactive   tasks this categorises the problem. For scheduled tasks it is a general   category                                                                	|
+| Matrix.Text                                    	| The full text of the matrix item, unique to the tenant. For reactive   tasks this categorises the problem. For scheduled tasks it is a general   category                                                                	|
 | Chargeability                                  	| Indicates whether the task is chargeable or not. While tenants can have   their own values, this is typically Chargeable or Contract                                                                                     	|
 | Workflow                                       	| The name of the workflow associated with the task. See Workflows for more   info.                                                                                                                                        	|
 | Type                                           	| The type of the task, either Reactive or Scheduled                                                                                                                                                                       	|
@@ -228,7 +228,7 @@ Details on each of the properties that can be returned when reading a task via t
 | Assets[].Location                              	| The location of the asset                                                                                                                                                                                                	|
 | Assets[].LocationDetail                        	| Free text location of the asset                                                                                                                                                                                          	|
 | Assets[].Category                              	| Category of the asset                                                                                                                                                                                                    	|
-| Assets[].AssetIdentifier                       	| The GUID representing the asseet. Unique across the platform                                                                                                                                                             	|
+| Assets[].AssetIdentifier                       	| The GUID representing the asset. Unique across the platform                                                                                                                                                             	|
 | Assets[].MatrixItemCode                        	| The asset's matrix item code that categorises it. Unique to the tenant.   See Matrix for more info.                                                                                                                      	|
 | AssetDowntimeInHours                        	        | The amount of time in Hours any Assets assigned to the task have been down for. Combined with AssetDowntimeInMinutes to give an overall hh:mm total |
 | AssetDowntimeInMinutes                       	        | The amount of time in Minutes any Assets assigned to the task have been down for. Combined with AssetDowntimeInMinutes to give an overall hh:mm total |
@@ -247,7 +247,7 @@ Details on each of the properties that can be returned when reading a task via t
 | Reactive.ServiceLevel                          	| Information about the service level associated with the task                                                                                                                                                             	|
 | Reactive.ServiceLevel.Name                     	| The name of the service level. Service levels have a Respond component, a   Complete component or both components.                                                                                                       	|
 | Reactive.ServiceLevel.RespondByDateTimeUtc     	| The date and time that the supplier must respond to the task by. This   varies per tenant and workflow but is usually a status where the technician   would be on site                                                   	|
-| Reactive.ServiceLevel.CompleteByDateTimeUtc    	| The date and time that the supplier must completethe task by. This varies   per tenant and workflow but is usually a status where the technician has   completed the work required of them                               	|
+| Reactive.ServiceLevel.CompleteByDateTimeUtc    	| The date and time that the supplier must complete the task by. This varies   per tenant and workflow but is usually a status where the technician has   completed the work required of them                               	|
 | Reactive.ServiceLevel.IsRespondOverdue         	| Boolean that determines if the respond component has been breached                                                                                                                                                       	|
 | Reactive.ServiceLevel.IsCompleteOverdue        	| Boolean that determines if the complete component has been breached                                                                                                                                                      	|
 | Scheduled                                      	| Properties that are specific to Scheduled tasks. Populated when the Type   property is Scheduled                                                                                                                         	|
@@ -366,14 +366,14 @@ Details on each of the properties that can be returned when reading a task via t
     "CustomFields": [
         {
             "Name": "CustomField1",
-            "Text": "Has the are abene made safe?",
+            "Text": "Has the area been made safe?",
             "Answer": false,
             "DataType": "Boolean",
             "Parent": null
         },
         {
             "Name": "CustomField2",
-            "Text": "Please indicate the condiation of the area on arrival",
+            "Text": "Please indicate the condition of the area on arrival",
             "Answer": "",
             "DataType": "Text",
             "Parent": "CustomField1"
