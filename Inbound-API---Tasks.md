@@ -414,7 +414,7 @@ Details on each of the properties that can be returned when reading a task via t
 
 POST _/tasks/{tenant}/searches_
 
-When searching for tasks all properties are optional, but at least one must be supplied.
+When searching for tasks all properties are optional, but at least one must be supplied. Output is the same fields as [Read Tasks example](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Tasks/_edit#response-example) but with possible multiple results as a list.
 
 | Path                   	| Notes                                                                                                                                                                                                                                                                	|
 |------------------------	|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
