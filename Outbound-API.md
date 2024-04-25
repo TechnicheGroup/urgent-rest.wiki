@@ -44,7 +44,7 @@ Note, notifications for tasks in a NEW status are not sent via the API.
 
 Method: POST
 Request
-The JSON response from the Read Task API will be sent.
+The JSON response from the [Read Task](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Tasks#read-task) API will be sent.
 
 
 ## Task Status Changed
