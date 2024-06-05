@@ -49,6 +49,9 @@ The JSON response from the [Read Task](https://github.com/TechnicheGroup/urgent-
 
 ## Task Status Changed
 Purpose: Notify a user when a task's status has been changed.
+
+Please note: If you have both a Task Create and a Task Status Changed endpoint set then you will receive the details through both endpoints for a new task or one that the Urgent system has determined it has not sent to your system before. This can cause multiple versions of the data (one containing the full data set of the Task for the Create and one smaller update for the Status Update) being sent to your system. 
+
 Method: PUT
 
 ### Request
