@@ -35,6 +35,7 @@ When the _group_ parameter is _task_ the following _types_ will be returned:
 
 | Type                 	| Notes                                                                                           	|
 |----------------------	|-------------------------------------------------------------------------------------------------	|
+| Defect Source 	| If enabled, a list of possible issues that caused the Task to occur 	|
 | Generic Asset Number 	| A list of numbers to use in place of selecting an asset. Often used with   pumps and dispensers 	|
 
 ## Scheduled
