@@ -73,6 +73,20 @@ Added through the _/documents/{tenant}/site/{identifier}_ method. The Identifier
 }
 ```
 
+```js
+{
+  "Filename": "IMG_3395.png",
+  "MimeType": "image/png",
+  "ByteSize": 351534,
+  "FolderPath": "Test Global Folder > Sub Global Folder",
+  "DocumentCategories": [
+    "General"
+  ],
+  "Description": "Test for Sites",
+  "ValidFrom": "2022-03-03"
+}
+```
+
 A list of categories can be read using the [Reference List method passing in _document_ as the _type_ parameter](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Reference-Lists#document)
 
 ## Response Examples
