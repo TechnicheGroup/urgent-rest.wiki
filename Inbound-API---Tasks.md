@@ -24,7 +24,7 @@ These notes go alongside the swagger definition to help the user determine the v
 ## Request Examples
 ### Minimum Request
 
-The following request shows the minimum data required to create a task via the REST API. The _InitiatorName_, _SiteCode_, _Description_ and _MatrixItemCode_ properties are all that is required. The assignments rules engine in Urgent will then make the determination for the remainder of the properties. Please note that individual tenants may have differing requirements for the _CustomFields_ property.
+The following request shows the minimum data required to create a task via the REST API. The _InitiatorName_, _SiteCode_, _Description_ and _MatrixItemCode_ properties are all that is required. The assignments rules engine in Urgent will then make the determination for the remainder of the properties. Please note that individual tenants may have differing requirements for the _CustomFields_ and/or _Assets_ properties.
 Requests with this level of information could be made by a Site or Supplier user.
 
 ```js
