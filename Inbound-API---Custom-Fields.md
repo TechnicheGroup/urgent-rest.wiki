@@ -36,7 +36,7 @@ The response should contain the name of the Custom Field which you will need to 
         },
         {
             "Name": "Custom_Question_2",
-            "Text": "What is the time the incident occured?",
+            "Text": "What is the time the incident occurred?",
             "IsMandatory": false,
             "Parent": {
                 "Name": "",
@@ -59,6 +59,24 @@ The response should contain the name of the Custom Field which you will need to 
                 "DataType": "Text"
             },
             "AnswerList": []
+        },
+        {
+            "Name": "Custom_Question_4",
+            "Text": "Fault",
+            "IsMandatory": true,
+            "Parent": {
+                "Name": "",
+                "TriggerValue": ""
+            },
+            "Answer": {
+                "DataType": "List"
+            },
+            "AnswerList": [
+                "Option 1",
+                "Option 2",
+                "Option 3",
+                "Option 4"
+            ]
         }
     ]
 }
