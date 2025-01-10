@@ -25,7 +25,7 @@ The following HTTP headers should be submitted in addition to the standard ones.
 | Header        	| Value                                                  	| Notes                                                                                                                                  	|
 |---------------	|--------------------------------------------------------	|----------------------------------------------------------------------------------------------------------------------------------------	|
 | X-Timestamp   	| The UTC date & time used in construction of the digest 	| To allow the receiving party to reconstruct the digest.                                                                                	|
-| Authorization 	| TCN {API_TOKEN}:digest                                 	| TCN  is the service marker, {API_TOKEN} is user-specific, but is not the  username so that it can be revoked or rotated as applicable. 	|
+| Authorization 	| TCN {API_TOKEN}:digest                                 	| TCN is a unique marker added to the Auth header to the inbound process for Urgent to allow us to guide the login correctly<br> {API_TOKEN} is user-specific and you can get this from the API tab in the User Details of your Urgent login. It is not the  username so that it can be revoked or rotated as applicable.<br>The digest is the calculated digest of information as calculated below  	|
 ### Example
 In this example the user is sending a request to read the working hours for the tenant "Urgent SI". The user has the token _"c3f132d2-fdaa-4c8c-825d-b33482ffc195"_ and the secret _"JKQby5i3bC4vr8PS0Rp7gk52vV6IBa"_. Note, that this is not a functional method and is purely for example purposes.
 
