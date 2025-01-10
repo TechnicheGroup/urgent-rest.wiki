@@ -12,7 +12,7 @@ The endpoint for each method is configured in the user's profile in the API tab.
 ![API tab on User Profile](https://github.com/TechnicheGroup/urgent-rest/blob/main/wiki-content/authorization/APITab.png)
 
 # Authentication
-The same HMAC digest format, tokens and secrets will be used when sending API requests to the end users. If you do not want to use the digest system you must still provide a dummy token and secret otherwise the system will not work.
+The outbound process uses the same HMAC digest format as the inbound process ([guide](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API#authentication--authorization)) where tokens and secrets will be used when sending API requests to the end users. If you are not using the HMAC system to secure your endpoint the system currently requires something added to the token and secret fields.
 ![API Token and Secret for Outbound API requests](https://github.com/TechnicheGroup/urgent-rest/blob/main/wiki-content/authorization/APITokeSecretpng.png)
 
 # SSL Certificates
