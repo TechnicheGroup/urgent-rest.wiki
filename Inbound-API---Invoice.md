@@ -11,8 +11,8 @@ Any successful documents provided in the Document property will have their detai
 | SupplierReference        | A supplier's reference for the invoice. Must be unique for that   contractor on that tenant |
 | SupplierName             | The name of the supplier. Must match the record in Urgent.                                  |
 | Lines[]                  | An array of lines in the invoice                                                            |
-| Lines[].Description      |                                                                                             |
-| Lines[].Name             |                                                                                             |
+| Lines[].Description      | Free text, max 255 characters                                                                                            |
+| Lines[].Name             | Free text, max 100 characters                                                                                            |
 | Lines[].LineType         | One of "labour", "labor", "materials",   "travel", "other"                                  |
 | Lines[].Quantity         | Decimal                                                                                     |
 | Lines[].UnitCost         | Net value of a single unit                                                                  |
