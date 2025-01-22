@@ -26,6 +26,6 @@ This method allows you to get a singular Workflow if you know the name of the wo
 | Statuses[]  	| IsTaskResolutionCauseEnabled          | If TRUE then the Task Resolution Cause information must be populated                            	|
 | Statuses[]  	| IsTaskResolutionRemedyEnabled         | If TRUE then the Task Resolution Remedy information must be populated                            	|
 | Statuses[]  	| UpdateAssetCondition            | If TRUE then the Asset Condition Survey information must be populated                            	|
-| Statuses[]  	| SupplierOnSite | If TRUE then the Supplier has arrived at the site when this status is selected (V36.1)                            	|
-| Statuses[]  	| CreateTaskPermit| If TRUE then triggers the Create Task Permit steps as part of the status change in Urgent (V37)                            	|
-| Statuses[]  	| CloseTaskPermit | If TRUE then triggers the Close Task Permit steps as part of the status change in Urgent (V37)                            	|
+| Statuses[]  	| SupplierOnSite | If TRUE then the Supplier has arrived at the site when this status is selected                            	|
+| Statuses[]  	| CreateTaskPermit| If TRUE then triggers the Create Task Permit steps as part of the status change in Urgent                            	|
+| Statuses[]  	| CloseTaskPermit | If TRUE then triggers the Close Task Permit steps as part of the status change in Urgent                           	|
