@@ -122,7 +122,7 @@ This method allows you to update the Status of a given Task.
 | AssetConditionSurveyResponses[]                 | Array of Asset Condition Survey Responses
 | AssetConditionSurveyResponses.AssetIdentifier   | The Asset identifier from the list of assets from any Read Task output
 | AssetConditionSurveyResponses.OperationalCondition   | Text response from any of the Asset Condition group from the Asset Reference List output
-| AssetConditionSurveyResponses.VisualCondition   | Text response from any of the Asset Condition group from the Asset Reference List output
+| AssetConditionSurveyResponses.VisualCondition   | Text response from any of the Asset Condition group from the Asset [Reference List](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Reference-Lists#reference-lists) output
 | AssetConditionSurveyResponses.ConditionNotes  | Any notes to go along with the Condition updates
 
 If the Task Resolution Cause or Remedy feature has been turned on and the data hasn't been supplied, the request will be rejected with a broken rule.
