@@ -219,6 +219,10 @@ Details on each of the properties that can be returned when reading a task via t
 | Notes[].Text                                   	| The text of the note                                                                                                                                                                                                     	|
 | Notes[].DateTimeCreatedUtc                     	| The date and time that the note was created                                                                                                                                                                              	|
 | Notes[].Author                                 	| The name of the note's author                                                                                                                                                                                            	|
+| Notes[].NoteType|  The type of note. One of four of General, GeneralManagementSite, GeneralManagementSupplier or GeneralManagement. Coming in V44.0.0.0                                                                                          	|
+| Notes[].IsActioned|  If the Action Notes is enabled this will be TRUE or FALSE. If disabled it will always be FALSE. Coming in V44.0.0.0                                                                                          	|
+| Notes[].DateActionedUtc|  If the note has been actioned, this will show the date and time it was actioned. If the note cannot be actioned or is yet to be actioned this will be blank. Coming in V44.0.0.0                                                                                          	|
+| Notes[].ActionedBy|  If the note has been actioned, this will show the user who actioned the note. If the note cannot be actioned or is yet to be actioned this will be blank. Coming in V44.0.0.0                                                                                          	|
 | Assets[]                                       	| Information about the assets associated with the task.                                                                                                                                                                   	|
 | Assets[].AssetTag                              	| The asset's tag number. If not empty should be unique to the teannt.                                                                                                                                                     	|
 | Assets[].SerialNumber                          	| The asset's serial number                                                                                                                                                                                                	|
@@ -452,6 +456,10 @@ This method returns the list of Notes logged against a Task.
 | Notes[].Text |  The note itself                                                                                         	|
 | Notes[].DateTimeCreatedUtc |  The date and time the Note was created in system in Coordinated Universal Time.                                                                                         	|
 | Notes[].Author|  Username of the author of the note.                                                                                         	|
+| Notes[].NoteType|  The type of note. One of four of General, GeneralManagementSite, GeneralManagementSupplier or GeneralManagement. Coming in V44.0.0.0                                                                                          	|
+| Notes[].IsActioned|  If the Action Notes is enabled this will be TRUE or FALSE. If disabled it will always be FALSE. Coming in V44.0.0.0                                                                                          	|
+| Notes[].DateActionedUtc|  If the note has been actioned, this will show the date and time it was actioned. If the note cannot be actioned or is yet to be actioned this will be blank. Coming in V44.0.0.0                                                                                          	|
+| Notes[].ActionedBy|  If the note has been actioned, this will show the user who actioned the note. If the note cannot be actioned or is yet to be actioned this will be blank. Coming in V44.0.0.0                                                                                          	|
 
 # Read Task Status History
 
@@ -568,6 +576,27 @@ Adding a note to a task is simple. These notes go alongside the Swagger document
 | Path                                       	| Notes                                                                                                                                                                 	|
 |--------------------------------------------	|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
 | Note               	| The note you wish to add                                                                                                               	|
+| NoteType               	| The note type you wish to add. One of General, GeneralManagementSite, GeneralManagementSupplier or GeneralManagement. If not provided it will default to General. Coming in V44.0.0.0                                                                                                               	|
+| RequiresAction | If the client has Action Notes enabled you can set this as TRUE or FALSE. if it's not enabled this will always default to FALSE even if passed in as TRUE. Certain note types, client requested, will also always default to TRUE no matter the setting here.  Coming in V44.0.0.0                                                                                                               	|
+
+## Request Examples
+
+### Minimum Example
+```js
+{
+  "Note": "This is a new note"
+}
+```
+
+
+### Full Example
+```js
+{
+  "Note": "This is a new note for Management only",
+  "NoteType" : "GeneralManagement",
+  "RequresAction": false
+}
+```
 
 ## Response Examples
 
