@@ -292,6 +292,7 @@ Details on each of the properties that can be returned when reading a task via t
 | PossibleTaskResolutionCauses[].Text            | Text of the possible Task Resolution Cause matrix item
 | PossibleTaskResolutionRemedies[].Code           | Code of the possible Task Resolution Remedy matrix item
 | PossibleTaskResolutionRemedies[].Text           | Text of the possible Task Resolution Remedy matrix item
+| DefectSource           | Text of the defect source if the client has this option enabled. Blank if not. Coming in V44.0.0.0
 
 
 ## Response Example
