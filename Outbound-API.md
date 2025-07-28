@@ -4,6 +4,7 @@ The Urgent platform also communicates outbound to send details of four operation
 * [task Note Added](https://github.com/TechnicheGroup/urgent-rest/wiki/Outbound-API#task-note-added)
 * [Task Chased](https://github.com/TechnicheGroup/urgent-rest/wiki/Outbound-API#task-chased)
 * [Task Changed](https://github.com/TechnicheGroup/urgent-rest/wiki/Outbound-API#task-changed)
+* [Task Document Added](https://github.com/TechnicheGroup/urgent-rest/wiki/Outbound-API/#task-document-added) - v44.0.0.0
 
 ![List of Outbound API fields](https://github.com/TechnicheGroup/urgent-rest/blob/main/wiki-content/authorization/APIEndpoints.png)
 
@@ -45,6 +46,7 @@ Note, notifications for tasks in a NEW status are not sent via the API.
 Method: POST
 Request
 The JSON response from the [Read Task](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Tasks#read-task) API will be sent.
+
 
 
 ## Task Status Changed
@@ -91,6 +93,7 @@ Method: PUT
 }
 ```
 
+
 ## Task Note Added
 Purpose: Notify a user when a note has been added to a task
 Method: POST
@@ -114,6 +117,7 @@ Method: POST
   "TaskIdentifier": "21a2c19e-7317-4b64-bf4e-6bbf1f51c4e8"
 }
 ```
+
 
 ## Task Chased
 Purpose: Notify a user when a task has been chased
@@ -146,3 +150,34 @@ Purpose: Notify a user when a new task is changed via the Change Task process.
 Method: POST
 Request
 The JSON response from the [Read Task](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Tasks#read-task) API will be sent.
+
+
+
+## Task Document Added
+Purpose: Notify a user when a new task document they can view has been uploaded against the Task.
+
+Method: POST
+### Request
+| Property          	| Type     	| Max Length 	| Mandatory 	| Notes 	|
+|-------------------	|----------	|------------	|-----------	|-------	|
+| DocumentIdentifier    | Guid          |         	| Y         	| The unique document identifier for use in the [Download Document](https://github.com/TechnicheGroup/urgent-rest/wiki/Outbound-API/#task-document-added) endpoint 	|
+| DocumentName          | string        | 250         	| Y         	| The document file name      	|
+| DocumentMimeType      | string        | 150        	| Y         	| The MIME type of the document      	|
+| DocumentCategories    | Array         | (max)       	| Y         	| A list of categories assigned to the document, each individual one can max out the character limit.      	|
+| TaskReference         | long  	|            	| Y         	| The Task Reference that the document belongs to       	|
+| TaskIdentifier        | GUID     	|            	| Y         	| The Task unique identifier that the document belongs to      	|
+| DateCreatedUtc        | DateTime      |            	| Y         	| The date the document was uploaded in UTC      	|
+| CreatedBy             | string     	|            	| Y         	| The user that uploaded the document      	|
+
+### Example
+```js
+{
+  "DocumentIdentifier": "58259A9D-4E96-4B6A-853E-26B6F145843C",
+  "DocumentName": "Test Document 1.docx",
+  "DocumentMimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "DocumentCategories": ["General","Management Only","Sensitive","Reactive"],
+  "TaskIdentifier": 1234567,
+  "DateCreatedUtc": "2025-07-28 13:31:14.683",
+  "CreatedBy": "Test User 1 (usertest01)"
+}
+```
