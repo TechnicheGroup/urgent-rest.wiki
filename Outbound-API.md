@@ -160,6 +160,7 @@ Method: POST
 ### Request
 | Property          	| Type     	| Max Length 	| Mandatory 	| Notes 	|
 |-------------------	|----------	|------------	|-----------	|-------	|
+| Tenant             | string     	|            	| Y         	| The tenant the document belongs to     	|
 | DocumentIdentifier    | Guid          |         	| Y         	| The unique document identifier for use in the [Download Document](https://github.com/TechnicheGroup/urgent-rest/wiki/Outbound-API/#task-document-added) endpoint 	|
 | DocumentName          | string        | 250         	| Y         	| The document file name      	|
 | DocumentMimeType      | string        | 150        	| Y         	| The MIME type of the document      	|
@@ -172,6 +173,7 @@ Method: POST
 ### Example
 ```js
 {
+  "Tenant": "Test Tenant",
   "DocumentIdentifier": "58259A9D-4E96-4B6A-853E-26B6F145843C",
   "DocumentName": "Test Document 1.docx",
   "DocumentMimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
