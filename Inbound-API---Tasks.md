@@ -412,7 +412,7 @@ Details on each of the properties that can be returned when reading a task via t
     "TaskResolutionRemedy": null,
     "PossibleTaskResolutionCauses": [],
     "PossibleTaskResolutionRemedies": [],
-    "DefectSource": "Unknonw"
+    "DefectSource": "Unknown"
 }
 ```
 
