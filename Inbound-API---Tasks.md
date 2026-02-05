@@ -731,3 +731,45 @@ This method allows you to update the purchase order of a given task. Optionally,
 GET _/task/{tenant}/{taskReference}/{noteIdentifier}/actionnote_
 
 In Urgent it is possible to have notes that require some form of action to acknowledge that the note has been seen and potentially actioned on. Some clients have this option enabled while others do not. If your client has this enabled then this is the endpoint you can use to action notes that require them. There is no body required, all that is needed is the Task Reference and the Note Identifier which can be found from the [Read Task Notes](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Tasks#read-task-notes) endpoint or from the notes section in the results for [Read](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Tasks#read-task) or [Search Tasks](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Tasks#search-tasks) Coming in V44.0.0.0   
+
+# Read Financial Details
+
+GET _/task/{tenant}/{taskreference}/financial_
+
+Returns the financial details for a task - to be released as part of v44.2.1 in Q1 2026
+|  Property |  Notes |
+|---|---|
+|  Chargeability |  string - indicates if a task is chargeable or not |
+|  GlCode |  string - the general ledger code for the task |
+|  FinancialType |  string - the financial type of the work order, typically OPEX, CAPEX or INSURANCE, but can vary |
+|  AccrualValue |  decimal - the current value of the task |
+|        Invoice Reference       |  integer, nullable - if the task has been invoiced inside Urgent this is the invoice reference |
+|  PurchaseOrderNumber |  string, nullable -  the purchase order number of the task |
+|           FinancialCode           |  string, nullable - the financial code of the task |
+|                  SiteCostCentre                 |  string, nullable - the cost centre of the site the task is associated with |
+|                         SupplierInvoiceReference                        |  string, nullable - if the task has been invoiced inside Urgent this is the supplier's own reference  |
+|                                     SupplierVendorCode                                    |  string, nullable - the vendor code of the supplier assigned to the work order |
+|                                              SupplierTaxCode                                             |  string, nullable - the tax code of the supplier assigned to the work order |
+|                                                     Quotation                                                     |  Node, nullable - If a quotation has been supplied for the work order then this will be populated. In the event that multiple quotations have been supplied this will contain the active quotation. |
+|                                                          Quotation.IsApproved                                                         |  bool - Indicates whether the quote has been approved. If both IsApproved and IsDeclined are false then the quotation is under reviewed. |
+|                                                                    Quotation.IsDeclined                                                                   |  bool - Indicates whether the quote has been declined. If both IsApproved and IsDeclined are false then the quotation is under reviewed. |
+|                                                                              Quotation.ManagementNotes                                                                             |  string, nullable - notes included while approving or declining a quote |
+|                                                                                          Quotation.Notes                                                                                          |  string, nullable - notes included while adding a quote |
+|                                                                                                  Quotation.TotalAmountNet                                                                                                 |  decimal, the amount of the quote without tax |
+|                                                                                                              Quotation.Document                                                                                                             |  Node, nullable - if a document was uploaded alongside the quotation it will be included here |
+|                                                                                                                       Quotation.Document.DocumentIdentifier                                                                                                                      |  Guid - the identifier of the quotation document, can be used with the [Download Document](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Documents#download-document) |
+|                                                                                                                                         Quotation.Documnent.DocumentName                                                                                                                                         |  string - the original file name of the document |
+|                                                                                                                                                         Quotation.Document.MimeType                                                                                                                                                         |  string - the Mime Type of the document |
+|                                                                                                                                                                       Quotation.Document.FileSize                                                                                                                                                                      |  double - the size of the document in bytes |
+
+# Read Related Tasks
+
+GET _/task/{tenant}/{taskreference}/related_
+
+Returns a list of all the tasks that are related to the current task - to be released as part of v44.2.1 in Q1 2026
+
+|  Property |  Notes |
+|---|---|
+|  TaskReference |  integer - the reference of a task related to the input task reference |
+|  Type |  string - the type of the related task, either _reactive_ or _scheduled_ |
+
