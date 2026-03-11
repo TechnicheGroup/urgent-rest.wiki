@@ -762,6 +762,35 @@ Returns the financial details for a task - to be released as part of v44.2.1 in 
 |                                                                                                                                                         Quotation.Document.MimeType                                                                                                                                                         |  string - the Mime Type of the document |
 |                                                                                                                                                                       Quotation.Document.FileSize                                                                                                                                                                      |  double - the size of the document in bytes |
 
+## Response Example
+```js
+{
+    "Chargeability": "Contract",
+    "GlCode": "1001004010",
+    "FinancialType": "CAPEX",
+    "AccrualValue": 7500.0000,
+    "InvoiceReference": null,
+    "PurchaseOrderNumber": "1100275914",
+    "FinancialCode": "JB3008503",
+    "SiteCostCentre": "CC0108335",
+    "SupplierInvoiceReference": null,
+    "SupplierVendorCode": "ABCD123",
+    "SupplierTaxCode": "00008765",
+    "Quotation": {
+        "IsApproved": true,
+        "IsDeclined": false,
+        "ManagementNotes": "",
+        "Notes": "Quote for task attached",
+        "TotalAmountNet": 7500.00,
+        "Document": {
+            "DocumentIdentifier": "475597d4-39ec-43cb-976a-b4090089b196",
+            "DocumentName": "Document - quotation 1.pdf",
+            "DocumentMimeType": "application/pdf",
+            "FileSize": 927398
+        }
+    }
+}
+```
 # Read Related Tasks
 
 GET _/task/{tenant}/{taskreference}/related_
