@@ -773,3 +773,13 @@ Returns a list of all the tasks that are related to the current task - to be rel
 |  TaskReference |  integer - the reference of a task related to the input task reference |
 |  Type |  string - the type of the related task, either _reactive_ or _scheduled_ |
 
+## Response Example
+```js
+[
+    {
+        "Type": "reactive",
+        "TaskReference": 299893
+    }
+]
+```
+
