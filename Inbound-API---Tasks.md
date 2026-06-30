@@ -281,8 +281,6 @@ Details on each of the properties that can be returned when reading a task via t
 | Scheduled.Window.EarlyAttendanceStartDateTimeUtc| If the client allows you to attend a task earlier than their actual selected Start Date then this value will have the absolute earliest you can attend and star this task. If NULL then the StartDateTimeUtc is used. (V36)                                            	|
 | Scheduled.Window.StartDateTimeUtc              	| The client selected date and time that the task cannot be started before, Early Attendance settings may allow you to attend earlier.                                                                                                                                                                 	|
 | Scheduled.Window.EndDateTimeUtc                	| The date and time that the task must be completed by                                                                                                                                                                     	
-| Scheduled.Window.PlannedAttendaceDateUtc                	| The date that the supplier/contractor has indicated that they will turn up to do the task on - V44.4.0                                                                                                                                                                     
-| Scheduled.Window.PlannedAttendanceNote                	| Any note included with the last update to the Planned Attendance Date - V44.4.0                                                                                                                                                                     	
 | DocumentCategories[]                	                | List of document categories                                                                                                                                                                     	
 | TaskResolutionCause[].Name               	| Matrix name of the Task Resolution Cause matrix item                                                                                                                                                                     	
 | TaskResolutionCause[].Code             	| Code of the Task Resolution Cause matrix item                                                                                                                                                                     	
@@ -294,7 +292,9 @@ Details on each of the properties that can be returned when reading a task via t
 | PossibleTaskResolutionCauses[].Text            | Text of the possible Task Resolution Cause matrix item
 | PossibleTaskResolutionRemedies[].Code           | Code of the possible Task Resolution Remedy matrix item
 | PossibleTaskResolutionRemedies[].Text           | Text of the possible Task Resolution Remedy matrix item
-| DefectSource           | Text of the defect source if the client has this option enabled. Blank if not. Coming in V44.0.0.0
+| DefectSource           | Text of the defect source if the client has this option enabled. Blank if not.
+| PlannedAttendaceDateUtc                	| The date that the supplier/contractor has indicated that they will turn up to do the task on - V44.4.0                                                                                                                                                                     
+| PlannedAttendanceNote                	| Any note included with the last update to the Planned Attendance Date - V44.4.0                                                                                                                                                                     	
 
 
 ## Response Example
@@ -414,7 +414,9 @@ Details on each of the properties that can be returned when reading a task via t
     "TaskResolutionRemedy": null,
     "PossibleTaskResolutionCauses": [],
     "PossibleTaskResolutionRemedies": [],
-    "DefectSource": "Unknown"
+    "DefectSource": "Unknown",
+    "PlannedAttendaceDateUtc": "2020-01-01T05:59:59",
+    "PlannedAttendaceNote": "This is a note"
 }
 ```
 
