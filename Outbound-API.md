@@ -4,7 +4,10 @@ The Urgent platform also communicates outbound to send details of four operation
 * [task Note Added](https://github.com/TechnicheGroup/urgent-rest/wiki/Outbound-API#task-note-added)
 * [Task Chased](https://github.com/TechnicheGroup/urgent-rest/wiki/Outbound-API#task-chased)
 * [Task Changed](https://github.com/TechnicheGroup/urgent-rest/wiki/Outbound-API#task-changed)
-* [Task Document Added](https://github.com/TechnicheGroup/urgent-rest/wiki/Outbound-API/#task-document-added) - v44.0.0.0
+* [Task Document Added](https://github.com/TechnicheGroup/urgent-rest/wiki/Outbound-API/#task-document-added)
+* [Parent Task Created](https://github.com/TechnicheGroup/urgent-rest/wiki/Outbound-API/#parent-task-createdd) - v44.3.0
+* [Child Linked](https://github.com/TechnicheGroup/urgent-rest/wiki/Outbound-API/#child-linked) - v44.3.0
+* [Child Unlined](https://github.com/TechnicheGroup/urgent-rest/wiki/Outbound-API/#child-unlinked) - v44.3.0
 
 ![List of Outbound API fields](https://github.com/TechnicheGroup/urgent-rest/blob/main/wiki-content/authorization/APIEndpoints.png)
 
@@ -181,5 +184,83 @@ Method: POST
   "TaskIdentifier": 1234567,
   "DateCreatedUtc": "2025-07-28 13:31:14.683",
   "CreatedBy": "Test User 1 (usertest01)"
+}
+```
+
+## Parent Task Created
+Purpose: When a group of Tasks are bundled together either through manual update or automatic bundling a Parent Task is generated. This endpoint will notify of the creation of this Task. A full Task output for the parent will be sent via the Task Created endpoint.
+
+Method: POST
+### Request
+| Property          	| Type     	| Max Length 	| Mandatory 	| Notes 	|
+|-------------------	|----------	|------------	|-----------	|-------	|
+| ParentAggregateId     | Guid     	|            	| Y         	| The unique Task identifier for the parent |
+| ParentReference       | long          |         	| Y         	| The Task Reference for the parent |
+| DateCreatedUtc        | string        |          	| Y         	| The date the parent Task was created on, in UTC |
+| ChildTasks            | Array         |         	| Y         	| List of currently assigned Child tasks      	|
+| ChildTasks.ChildAggregateId      | Guid          |        	| Y         	| The child Task aggregate id     	|
+| ChildTasks.ChildReference| long  	|            	| Y         	| The child Task Reference        	|
+
+### Example
+```js
+{
+  "ParentAggregateId": "D4C2D8D3-5121-46CF-85D3-7AC27002280C",
+  "ParentReference": 123456,
+  "DateCreatedUtc": "2025-07-28 13:31:14.683",
+  "ChildTasks": [{
+    "ChildAggregateId": "A7F9F4B1-F982-48F0-8855-6C356AE1DAD9",
+    "ChildReference": 78901
+  }, {
+    "ChildAggregateId": "ED86CCE3-2ACD-41D8-B5D0-CCF63729F8F3",
+    "ChildRef": "123456
+  }]
+}
+```
+
+## Child Linked
+Purpose: When a Task is added to a Parent Task this will trigger and provide the details of what Task was added to become a Child Task.
+
+Method: POST
+### Request
+| Property          	| Type     	| Max Length 	| Mandatory 	| Notes 	|
+|-------------------	|----------	|------------	|-----------	|-------	|
+| ParentAggregateId     | Guid     	|            	| Y         	| The unique Task identifier for the parent |
+| ParentReference       | long          |         	| Y         	| The Task Reference for the parent |
+| ChildAggregateId      | Guid          |        	| Y         	| The child Task aggregate id     	|
+| ChildReference| long  	|            	| Y         	| The child Task Reference        	|
+| DateLinkedUtc        | string |          	| Y         	| The date the child Task was linked to the parent, in UTC |
+
+### Example
+```js
+{
+  "ParentAggregateId": "D4C2D8D3-5121-46CF-85D3-7AC27002280C",
+  "ParentReference": 123456,
+  "ChildAggregateId": "A7F9F4B1-F982-48F0-8855-6C356AE1DAD9",
+  "ChildReference": 78901,
+  "DateLinkedUtc": "2025-07-28 13:31:14.683"
+}
+```
+
+## Child Unlinked
+Purpose: When a child Task is removed from a Parent Task this will trigger and provide the details of what Task was removed.
+
+Method: POST
+### Request
+| Property          	| Type     	| Max Length 	| Mandatory 	| Notes 	|
+|-------------------	|----------	|------------	|-----------	|-------	|
+| ParentAggregateId     | Guid     	|            	| Y         	| The unique Task identifier for the parent |
+| ParentReference       | long          |         	| Y         	| The Task Reference for the parent |
+| ChildAggregateId      | Guid          |        	| Y         	| The child Task aggregate id     	|
+| ChildReference| long  	|            	| Y         	| The child Task Reference        	|
+| DateUnlinkedUtc        | string |          	| Y         	| The date the child Task was unlinked from the parent, in UTC |
+
+### Example
+```js
+{
+  "ParentAggregateId": "D4C2D8D3-5121-46CF-85D3-7AC27002280C",
+  "ParentReference": 123456,
+  "ChildAggregateId": "A7F9F4B1-F982-48F0-8855-6C356AE1DAD9",
+  "ChildReference": 78901,
+  "DateUnlinkedUtc": "2025-07-28 13:31:14.683"
 }
 ```
