@@ -5,7 +5,7 @@ The Urgent platform also communicates outbound to send details of four operation
 * [Task Chased](https://github.com/TechnicheGroup/urgent-rest/wiki/Outbound-API#task-chased)
 * [Task Changed](https://github.com/TechnicheGroup/urgent-rest/wiki/Outbound-API#task-changed)
 * [Task Document Added](https://github.com/TechnicheGroup/urgent-rest/wiki/Outbound-API/#task-document-added)
-* [Parent Task Created](https://github.com/TechnicheGroup/urgent-rest/wiki/Outbound-API/#parent-task-createdd) - v44.3.0
+* [Parent Task Created](https://github.com/TechnicheGroup/urgent-rest/wiki/Outbound-API/#parent-task-created) - v44.3.0
 * [Child Linked](https://github.com/TechnicheGroup/urgent-rest/wiki/Outbound-API/#child-linked) - v44.3.0
 * [Child Unlined](https://github.com/TechnicheGroup/urgent-rest/wiki/Outbound-API/#child-unlinked) - v44.3.0
 
