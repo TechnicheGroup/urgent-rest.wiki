@@ -18,7 +18,7 @@ These notes go alongside the swagger definition to help the user determine the v
 | Assets             	| List of GUIDs of assets to   associate with the task.                                                                                                                                                     	|
 | IsAssetAvailable   	| Boolean to inform whether the   asset is still operational despite the fault. Can be null.                                                                                                                	|
 | CustomFields       	| List of custom fields required   by the tenant for this task. Can be determined by the [Custom Field](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API---Custom-Fields#custom-fields) methods                                                                                            	|
-| Relate             	| Can link the task being created   to an existing one. Type is either "child" or "related",   reference is the other task's reference number                                                               	|
+| Relate             	| Can link the task being created   to an existing one. Type is either "child" or "related",   reference is the other task's reference number. A child task must currently be same site, same supplier. Related tasks can be anything.                                                               	|
 
 
 ## Request Examples
