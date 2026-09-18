@@ -239,6 +239,18 @@ Assets are retrieved on a [Site](https://github.com/TechnicheGroup/urgent-rest/w
 | Document[].FileSize | File size of the document |
 | Document[].DocumentCategories | Document categories of the document |
 
+# Read Mapped Assets (Coming soon)
+
+GET _/mapped/assets/{tenant}/{site}/{reactivematrixCode}_
+
+Assets are retrieved which are mapped to a Reactive matrix code with the matrix code allowing for partial searches.  Details on each of the properties that can be returned when reading assets via the REST API for the site and matrix item.
+
+| Path                     	| Notes                                                                                                                                                                                                                                                                               	|
+|--------------------------	|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
+| AssetIdentifier              | GUID representing the asset     |   
+| SerialNumber                 | The asset's serial number       |
+| AssetTag                     | The asset's tag number          |
+
 
 # Read Asset Models
 
