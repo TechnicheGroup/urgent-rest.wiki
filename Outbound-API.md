@@ -5,9 +5,9 @@ The Urgent platform also communicates outbound to send details of four operation
 * [Task Chased](https://github.com/TechnicheGroup/urgent-rest/wiki/Outbound-API#task-chased)
 * [Task Changed](https://github.com/TechnicheGroup/urgent-rest/wiki/Outbound-API#task-changed)
 * [Task Document Added](https://github.com/TechnicheGroup/urgent-rest/wiki/Outbound-API/#task-document-added)
-* [Parent Task Created](https://github.com/TechnicheGroup/urgent-rest/wiki/Outbound-API/#parent-task-created) - v44.3.0
-* [Child Linked](https://github.com/TechnicheGroup/urgent-rest/wiki/Outbound-API/#child-linked) - v44.3.0
-* [Child Unlined](https://github.com/TechnicheGroup/urgent-rest/wiki/Outbound-API/#child-unlinked) - v44.3.0
+* [Parent Task Created](https://github.com/TechnicheGroup/urgent-rest/wiki/Outbound-API/#parent-task-created)
+* [Child Linked](https://github.com/TechnicheGroup/urgent-rest/wiki/Outbound-API/#child-linked)
+* [Child Unlined](https://github.com/TechnicheGroup/urgent-rest/wiki/Outbound-API/#child-unlinked)
 
 ![List of Outbound API fields](https://github.com/TechnicheGroup/urgent-rest/blob/main/wiki-content/authorization/APIEndpoints.png)
 
@@ -16,8 +16,19 @@ The endpoint for each method is configured in the user's profile in the API tab.
 ![API tab on User Profile](https://github.com/TechnicheGroup/urgent-rest/blob/main/wiki-content/authorization/APITab.png)
 
 # Authentication
+
+As of version 45.3.0, there are two types of authentication method for outbound processes. By default the Digest method is still the primary process, which is the existing process prior to this version. In this version, Auth Token authentication has been added which allows the user to configure their own authentication endpoint. Maintenance will create an outbound request to retrieve an authentication bearer token which will be added to the header of all subsequent outbound requests.
+
+## Digest
+
 The outbound process uses the same HMAC digest format as the inbound process ([guide](https://github.com/TechnicheGroup/urgent-rest/wiki/Inbound-API#authentication--authorization)) where tokens and secrets will be used when sending API requests to the end users. If you are not using the HMAC system to secure your endpoint the system currently requires something added to the token and secret fields.
 ![API Token and Secret for Outbound API requests](https://github.com/TechnicheGroup/urgent-rest/blob/main/wiki-content/authorization/APITokeSecretpng.png)
+
+## Auth Token - _v45.3.0_
+
+This process uses a client provided authentication endpoint, client ID and client secret to establish authentication.
+<img width="545" height="149" alt="image" src="https://github.com/user-attachments/assets/dcc72b81-0ed0-4120-880b-2a76f1053b7a" />
+
 
 # SSL Certificates
 All endpoints must be SSL secured. They must be a valid, trusted certificate. The following items will be checked:
